@@ -315,7 +315,7 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
 /* ------------------------------------------------------------------ Evidence */
 export function EvidenceGallery() {
   const hasImages = EVIDENCE.some((e) => e.src)
-  const [priv, setPriv] = useState(true)
+  const [priv, setPriv] = useState(false)
   return (
     <section id="evidence" className="sec">
       <SectionHead kicker="Evidence" title="Certificates and publications" sub="Originals carry personal identifiers, so they are shared on request instead of being posted publicly." />

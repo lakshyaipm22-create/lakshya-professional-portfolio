@@ -14,8 +14,8 @@ export const SITE = {
   github: '',
   /** Put a portrait at public/photo.jpg and set this to './photo.jpg'. Empty shows the monogram. */
   photo: '',
-  /** Name the advisory employer publicly? Off by default to respect confidentiality. */
-  showEmployerName: false,
+  /** Employer name is shown (Quest Profin). Client and investor names are never shown. */
+  showEmployerName: true,
   availability: 'Available from 10 April 2027 (MBA completes 31 March 2027)',
   cv: './Lakshya_Jain_CV.pdf',
 } as const

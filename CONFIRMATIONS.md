@@ -15,8 +15,10 @@
 
 ## Choices made on your behalf
 
-- **Employer name**: shown as "Investment Banking Advisory Firm" because the dossier is marked confidential. Set `showEmployerName: true` in `src/data/profile.ts` to show the name from your CV.
-- **Phone number** is not published. Add it only if you want it public.
+- **Employer name**: Quest Profin is named everywhere (your instruction). Client, investor and location details stay removed.
+- **Phone number** is not published (your instruction).
+- **Resolved by you**: volleyball is "National Finalist"; the valuation work is described as "supported"; `melakshyajain007@gmail.com` is the primary email.
+- **Proof images**: drop files into `public/evidence/` named `vb`, `cricket`, `snap` (png/jpg/webp). Redact the SNAP ID, barcode and photo first.
 - **Client sector detail**: sectors are named; client names, locations, sizes and investor names are removed.
 
 ## Missing content

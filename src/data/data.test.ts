@@ -20,7 +20,7 @@ describe('case studies', () => {
   })
   it('does not name confidential clients', () => {
     const text = JSON.stringify(CASES)
-    for (const bad of ['Rasayan', 'Rainmatter', 'Piramal', 'Premji', 'Goalpara', 'Assam', 'Zerodha', 'GK Energy', 'Quest Profin']) expect(text).not.toContain(bad)
+    for (const bad of ['Rasayan', 'Rainmatter', 'Piramal', 'Premji', 'Goalpara', 'Assam', 'Zerodha', 'GK Energy']) expect(text).not.toContain(bad)
   })
 })
 
