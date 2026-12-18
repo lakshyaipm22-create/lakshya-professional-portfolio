@@ -121,7 +121,7 @@ function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: 
   )
 }
 
-export function Rows({ profile, onOpenItem, onSkill }: { profile: Profile; onOpenItem: (i: Item) => void; onSkill: (id: string) => void }) {
+export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i: Item) => void }) {
   const toCard = (i: Item): RowCard => ({
     key: i.id, title: i.title, sub: i.sub, meta: i.meta, blurb: i.blurb, stat: i.stat, hue: i.hue,
     match: profile !== 'all' && i.tags[0] === profile, cta: i.caseId ? 'Case study' : 'Details',
@@ -134,9 +134,7 @@ export function Rows({ profile, onOpenItem, onSkill }: { profile: Profile; onOpe
         const def = ROWS.find((r) => r.id === rid)!
         let cards: RowCard[]
         if (rid === 'featured') cards = FEATURED[profile].map((id) => toCard(byId(id)))
-        else if (rid === 'skills') {
-          cards = SKILL_CATS.map((c) => ({ key: c.id, title: c.label, sub: `${c.skills.length} skills and tools`, meta: 'Skill universe', blurb: c.blurb, hue: 'ink', match: false, cta: 'Open', open: () => onSkill(c.id) }))
-        } else {
+        else {
           const list = def.ids.map(byId)
           const sorted = profile === 'all' ? list : [...list.filter((i) => i.tags.includes(profile)), ...list.filter((i) => !i.tags.includes(profile))]
           cards = sorted.map(toCard)

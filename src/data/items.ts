@@ -55,7 +55,6 @@ export const ROWS: RowDef[] = [
   { id: 'ib', title: 'Finance & Investment Banking', kicker: 'Mandates, valuation, research', ids: ['ib', 'cg', 'val', 'emh', 'cfarc', 'cfa'] },
   { id: 'projects', title: 'My projects', kicker: 'Products and analytics', ids: ['fintrinsic', 'cfabuddy', 'catalytics', 'emh', 'cg'] },
   { id: 'consulting', title: 'Strategy & Consulting', kicker: 'Research and strategy', ids: ['nafc', 'reach', 'capinv', 'reliance', 'lss'] },
-  { id: 'skills', title: 'My skill universe', kicker: 'Open a category', ids: [] },
   { id: 'leadership', title: 'Leadership & achievements', kicker: 'People and programmes', ids: ['fma', 'finquest', 'aikyam', 'sports-comm', 'nafc'] },
   { id: 'sports', title: 'Sports & competitions', kicker: 'Discipline and competition', ids: ['vb', 'cricket', 'aikyam-win', 'reliance', 'cfarc', 'tvs', 'lnt', 'airtel', 'enviro'] },
   { id: 'education', title: 'Education & certifications', kicker: 'Credentials', ids: ['scmhrd', 'iift', 'cfa', 'cma', 'lss', 'snap'] },
@@ -63,12 +62,12 @@ export const ROWS: RowDef[] = [
 
 /** Row order and the featured row differ by view. */
 export const ROW_ORDER: Record<Profile, string[]> = {
-  ib: ['featured', 'ib', 'projects', 'skills', 'consulting', 'education', 'leadership', 'sports'],
-  finance: ['featured', 'ib', 'education', 'projects', 'skills', 'consulting', 'leadership', 'sports'],
-  consulting: ['featured', 'consulting', 'ib', 'leadership', 'skills', 'projects', 'education', 'sports'],
-  analytics: ['featured', 'projects', 'skills', 'ib', 'consulting', 'education', 'leadership', 'sports'],
-  leadership: ['featured', 'leadership', 'sports', 'consulting', 'ib', 'projects', 'skills', 'education'],
-  all: ['featured', 'ib', 'projects', 'consulting', 'skills', 'leadership', 'sports', 'education'],
+  ib: ['featured', 'ib', 'projects', 'consulting'],
+  finance: ['featured', 'ib', 'education', 'projects'],
+  consulting: ['featured', 'consulting', 'ib', 'leadership'],
+  analytics: ['featured', 'projects', 'ib', 'consulting'],
+  leadership: ['featured', 'leadership', 'sports', 'ib'],
+  all: ['featured', 'ib', 'projects', 'consulting', 'leadership', 'sports'],
 }
 
 export const FEATURED: Record<Profile, string[]> = {

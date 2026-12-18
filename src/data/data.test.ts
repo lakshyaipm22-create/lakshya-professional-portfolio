@@ -3,6 +3,7 @@ import { SITE } from './profile'
 import { CASES } from './cases'
 import { ITEMS, ROWS, FEATURED, ROW_ORDER } from './items'
 import { SKILL_CATS } from './skills'
+import { TIMELINE } from './timeline'
 
 describe('profile facts', () => {
   it('uses the supplied contact details and no invented GitHub URL', () => {
@@ -34,8 +35,19 @@ describe('cards and rows', () => {
   it('every case link resolves', () => {
     for (const i of ITEMS) if (i.caseId) expect(caseIds.has(i.caseId)).toBe(true)
   })
-  it('every view orders every row', () => {
-    for (const o of Object.values(ROW_ORDER)) expect([...o].sort()).toEqual(ROWS.map((r) => r.id).sort())
+  it('every view shows a short, valid row list and links every case study', () => {
+    const rowIds = new Set(ROWS.map((r) => r.id))
+    const inTimeline = new Set(TIMELINE.map((m) => m.caseId).filter(Boolean))
+    for (const [profile, o] of Object.entries(ROW_ORDER)) {
+      expect(o[0]).toBe('featured')
+      expect(new Set(o).size).toBe(o.length)
+      expect(o.length).toBeLessThanOrEqual(profile === 'all' ? 6 : 4)
+      for (const r of o) expect(rowIds.has(r)).toBe(true)
+      const linked = new Set<string | undefined>(inTimeline)
+      for (const id of FEATURED[profile as keyof typeof FEATURED]) linked.add(ITEMS.find((i) => i.id === id)?.caseId)
+      for (const r of ROWS.filter((x) => o.includes(x.id))) for (const id of r.ids) linked.add(ITEMS.find((i) => i.id === id)?.caseId)
+      for (const c of CASES) expect(linked.has(c.id)).toBe(true)
+    }
   })
   it('has ten skill categories', () => expect(SKILL_CATS).toHaveLength(10))
 })

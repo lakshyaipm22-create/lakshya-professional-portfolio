@@ -60,7 +60,7 @@ export default function App() {
           ) : (
             <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               <Hero profile={profile} />
-              <Rows profile={profile} onOpenItem={setItem} onSkill={(id) => { setCat(id); toSection('skills') }} />
+              <Rows profile={profile} onOpenItem={setItem} />
               <IBRoom />
               <SkillUniverse cat={cat} onCat={setCat} />
               <Journey />

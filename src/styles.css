@@ -272,3 +272,11 @@ main:focus { outline: none; }
 .contact { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 40px; padding-block: clamp(48px, 7vw, 96px); }
 .contact::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0b0c 32%, #0b0b0ccc 60%, #0b0b0c33), var(--cbg) right center / cover no-repeat; }
 @media (max-width: 760px) { .contact::before { background: linear-gradient(180deg, #0b0b0cf0 40%, #0b0b0c99), var(--cbg) center / cover no-repeat; } }
+
+/* declutter: distinct major sections (full-bleed alternating tone, divider, more air) */
+.room, #skills, .journey, .beyond, #evidence { padding-block: clamp(80px, 11vw, 150px); border-top: 1px solid var(--line); clip-path: inset(0 -100vmax); }
+.room, .journey, #evidence { background: var(--bg2); box-shadow: 0 0 0 100vmax var(--bg2); }
+#skills, .beyond { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); }
+.journey .j-sticky { background: var(--bg2); }
+.contact { margin-top: clamp(40px, 6vw, 80px); }
+@media (max-width: 760px) { .room, #skills, .journey, .beyond, #evidence { padding-block: 64px; } .journey .j-sticky { background: var(--bg2); } }
