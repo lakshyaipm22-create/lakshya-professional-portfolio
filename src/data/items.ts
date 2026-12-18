@@ -67,7 +67,7 @@ export const ROW_ORDER: Record<Profile, string[]> = {
   consulting: ['featured', 'consulting', 'ib', 'leadership'],
   analytics: ['featured', 'projects', 'ib', 'consulting'],
   leadership: ['featured', 'leadership', 'sports', 'ib'],
-  all: ['featured', 'ib', 'projects', 'consulting', 'leadership', 'sports'],
+  all: ['featured', 'ib', 'projects', 'consulting', 'leadership', 'sports', 'education'],
 }
 
 export const FEATURED: Record<Profile, string[]> = {

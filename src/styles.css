@@ -279,4 +279,4 @@ main:focus { outline: none; }
 #skills, .beyond { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); }
 .journey .j-sticky { background: var(--bg2); }
 .contact { margin-top: clamp(40px, 6vw, 80px); }
-@media (max-width: 760px) { .room, #skills, .journey, .beyond, #evidence { padding-block: 64px; } .journey .j-sticky { background: var(--bg2); } }
+@media (max-width: 760px) { .room, #skills, .journey, .beyond, #evidence { padding-block: 92px; } .journey .j-sticky { background: var(--bg2); } }

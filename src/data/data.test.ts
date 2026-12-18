@@ -41,7 +41,7 @@ describe('cards and rows', () => {
     for (const [profile, o] of Object.entries(ROW_ORDER)) {
       expect(o[0]).toBe('featured')
       expect(new Set(o).size).toBe(o.length)
-      expect(o.length).toBeLessThanOrEqual(profile === 'all' ? 6 : 4)
+      expect(o.length).toBeLessThanOrEqual(profile === 'all' ? 7 : 4)
       for (const r of o) expect(rowIds.has(r)).toBe(true)
       const linked = new Set<string | undefined>(inTimeline)
       for (const id of FEATURED[profile as keyof typeof FEATURED]) linked.add(ITEMS.find((i) => i.id === id)?.caseId)
@@ -50,4 +50,14 @@ describe('cards and rows', () => {
     }
   })
   it('has ten skill categories', () => expect(SKILL_CATS).toHaveLength(10))
+  it('every item without a case study is still shown in some view\u2019s rows or featured list', () => {
+    for (const i of ITEMS) {
+      if (i.caseId) continue
+      const visible = Object.entries(ROW_ORDER).some(([profile, o]) => {
+        if (FEATURED[profile as keyof typeof FEATURED].includes(i.id)) return true
+        return ROWS.filter((r) => o.includes(r.id)).some((r) => r.ids.includes(i.id))
+      })
+      expect(visible, `item "${i.id}" is not reachable from any view`).toBe(true)
+    }
+  })
 })
