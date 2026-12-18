@@ -47,12 +47,13 @@ To add a portrait: put `photo.jpg` in `public/` and set `photo: './photo.jpg'`. 
 
 ## Deploy (GitHub Pages)
 
-Deployed from the \gh-pages\ branch (Settings, Pages, Source: Deploy from a branch, \gh-pages\ / root).
+Deployed from the `gh-pages` branch (Settings, Pages, Source: Deploy from a branch, `gh-pages` / root).
 
-\\ash
+```bash
 npm run build && npm run deploy   # pushes dist/ to the gh-pages branch of origin
-\
-A GitHub Actions alternative is in \deploy/github-actions-pages.yml.example\; copy it to \.github/workflows/deploy.yml\ using a token with the \workflow\ scope, then set Pages source to GitHub Actions. The site uses hash routing and a relative base, so it works under the \/lakshya-professional-portfolio/\ path and on any static host unchanged.
+```
+
+A GitHub Actions alternative is in `deploy/github-actions-pages.yml.example`: copy it to `.github/workflows/deploy.yml` (needs a token with the `workflow` scope) and set the Pages source to GitHub Actions. The site uses hash routing and a relative base, so it works under the `/lakshya-professional-portfolio/` path and on any static host unchanged.
 
 ## Confidentiality
 
