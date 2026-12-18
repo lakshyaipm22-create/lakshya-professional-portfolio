@@ -1,0 +1,78 @@
+import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import Gate from './Gate'
+import Nav from './Nav'
+import CaseStudy from './CaseStudy'
+import CvPrint from './CvPrint'
+import { Hero, Rows, SkillUniverse, IBRoom, Journey, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
+import { caseById } from './data/cases'
+import type { Item } from './data/items'
+import type { Profile } from './data/profile'
+
+const read = <T,>(k: string, d: T) => { try { return (localStorage.getItem(k) as T) || d } catch { return d } }
+
+function useRoute() {
+  const [h, setH] = useState(window.location.hash)
+  useEffect(() => {
+    const f = () => setH(window.location.hash)
+    window.addEventListener('hashchange', f)
+    return () => window.removeEventListener('hashchange', f)
+  }, [])
+  return h
+}
+
+export default function App() {
+  const hash = useRoute()
+  const [profile, setProfile] = useState<Profile>(() => read<Profile>('lj-profile', 'ib'))
+  const [gate, setGate] = useState(() => !sessionStorage.getItem('lj-gate') && !window.location.hash.startsWith('#/p/') && !window.location.hash.startsWith('#/cv'))
+  const [cat, setCat] = useState('ib')
+  const [item, setItem] = useState<Item | null>(null)
+
+  const choose = useCallback((p: Profile) => {
+    setProfile(p)
+    try { localStorage.setItem('lj-profile', p); sessionStorage.setItem('lj-gate', '1') } catch { /* storage disabled */ }
+    setGate(false)
+  }, [])
+
+  const caseId = hash.startsWith('#/p/') ? hash.slice(4) : ''
+  const c = caseId ? caseById(caseId) : undefined
+  const isCv = hash.startsWith('#/cv')
+  const home = !c && !isCv
+
+  const toSection = useCallback((id: string) => {
+    const run = () => (id === 'top' ? window.scrollTo({ top: 0 }) : document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+    if (!home) { window.location.hash = '#/'; setTimeout(run, 120) } else run()
+  }, [home])
+
+  useEffect(() => { if (home && !c) window.scrollTo(0, 0) }, [c, home])
+
+  if (isCv) return <CvPrint />
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
+      <AnimatePresence>{gate && home && <Gate key="gate" onPick={choose} />}</AnimatePresence>
+      <Nav profile={profile} onProfile={choose} onSection={toSection} home={home} />
+      <main id="main" tabIndex={-1}>
+        <AnimatePresence mode="wait">
+          {c ? (
+            <motion.div key={c.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}><CaseStudy c={c} /></motion.div>
+          ) : (
+            <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+              <Hero profile={profile} />
+              <Rows profile={profile} onOpenItem={setItem} onSkill={(id) => { setCat(id); toSection('skills') }} />
+              <IBRoom />
+              <SkillUniverse cat={cat} onCat={setCat} />
+              <Journey />
+              <Beyond onOpenItem={setItem} />
+              <EvidenceGallery />
+              <Contact />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+      <Footer />
+      <Detail item={item} onClose={() => setItem(null)} />
+    </MotionConfig>
+  )
+}
