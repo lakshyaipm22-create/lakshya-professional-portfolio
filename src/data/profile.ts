@@ -17,9 +17,12 @@ export const SITE = {
   photo: './photo.jpeg',
   /** Employer name is shown (Quest Profin). Client and investor names are never shown. */
   showEmployerName: true,
-  availability: 'Available from 10 April 2027 (MBA completes 31 March 2027)',
+  availability: 'MBA completes March 2027, open to opportunities before and after',
   cv: './Lakshya_Jain_CV.pdf',
 } as const
+
+/** CFA Level I result, confirmed by the owner. Use this constant wherever the result is stated. */
+export const CFA_SCORE = '1,700+ (out of 1,900 max)'
 
 export const EMPLOYER = SITE.showEmployerName ? 'Quest Profin Advisor Pvt. Ltd.' : 'Investment Banking Advisory Firm'
 

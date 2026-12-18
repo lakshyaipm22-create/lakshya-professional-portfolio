@@ -1,4 +1,4 @@
-import { EMPLOYER } from './profile'
+import { CFA_SCORE, EMPLOYER } from './profile'
 import { V } from './visuals'
 
 export interface Case {
@@ -22,8 +22,27 @@ export interface Case {
   learnings: string[]
   chart?: 'valuation' | 'emh'
   mandates?: { sector: string; summary: string; did: string[] }[]
+  deep?: Deep
   confidential?: string
   figs?: Record<string, Fig>
+}
+
+export interface DeepMandate {
+  tag: 'Mandate 1' | 'Mandate 2' | 'Mandate 3'
+  sector: string
+  business: string
+  did: string[]
+  signature: { title: string; text: string }
+  framing: string
+  notMine: string[]
+}
+
+/** Extra sections for the Quest Profin page. Sector descriptors only: no client, investor or peer names. */
+export interface Deep {
+  boundaries: { claim: string[]; notClaim: string[] }
+  scale: { v: string; l: string }[]
+  workstreams: { name: string; what: string; mandates: string }[]
+  mandates: DeepMandate[]
 }
 
 export interface Fig { src: string; w: number; h: number; alt: string }
@@ -119,6 +138,83 @@ export const CASES: Case[] = [
         ],
       },
     ],
+    deep: {
+      boundaries: {
+        claim: [
+          'Investment Banking Intern, 4 May to 10 July 2026, supporting three private capital-raising mandates.',
+          'Drafted and researched assigned investor memorandum sections from supplied templates.',
+          'Built investor universes and screening trackers that the managers used for outreach.',
+          'Selected peers and ran trading-comparables benchmarking.',
+          'Supported existing financial models by reviewing assumptions and incorporating research inputs.',
+          'Built Power BI dashboards on client sales data and on public scheme and tender data.',
+          'Researched incentive schemes on my own initiative and fed the estimates into an existing model.',
+        ],
+        notClaim: [
+          'Leading or closing any fundraise.',
+          'Building a complete financial model or a full DCF from scratch.',
+          'Personally contacting every investor or leading negotiations.',
+          'The working-capital ratio analysis on the first mandate.',
+          'Causing the valuation movement on the second mandate through my work alone.',
+        ],
+      },
+      scale: [
+        { v: '₹100 Cr+', l: 'raises supported, combined across the three mandates' },
+        { v: '50+', l: 'pages of investor memorandum content contributed, combined' },
+        { v: '120+', l: 'investors screened, combined' },
+        { v: '3 to 4', l: 'investor calls attended, approximate' },
+      ],
+      workstreams: [
+        { name: 'Investor memorandum sections', what: 'Researched and drafted assigned sections from templates supplied by the team, not from scratch.', mandates: 'All three' },
+        { name: 'Investor universe and screening', what: 'Built and maintained investor trackers for the managers\' outreach; I was not solely responsible for outreach or negotiation.', mandates: 'All three' },
+        { name: 'Trading comparables and peer benchmarking', what: 'Selected peers by business model and benchmarked them, flagging where comparables are imperfect.', mandates: 'All three' },
+        { name: 'Financial-model support', what: 'Reviewed assumptions and incorporated research inputs into existing models.', mandates: 'Mandates 1 and 2' },
+        { name: 'Power BI dashboards', what: 'A sales-register dashboard for one company and a market-intelligence dashboard built end to end for another.', mandates: 'Mandates 1 and 3' },
+        { name: 'Proactive incentive research', what: 'Read official scheme notifications, checked eligibility with company executives and helped turn the findings into estimates.', mandates: 'Mandate 2' },
+      ],
+      mandates: [
+        {
+          tag: 'Mandate 1',
+          sector: 'Specialty chemicals / pharma CDMO sourcing platform',
+          business: 'A catalogue-led plus bulk-sales sourcing and distribution platform serving pharma, biopharma, CROs and CDMOs, academia and analytical labs.',
+          did: [
+            'Researched and prepared about 15 pages of the investor memorandum: company overview, advantages and moat, operations and the financial forecast page.',
+            'Researched peers and ran trading comparables against specialty-chemical and life-science distributors and manufacturers.',
+            'Built the investor screening tracker, with about 65 populated investor rows for this mandate.',
+            'Built a Power BI dashboard on the company\'s sales-register data (8,702 transaction records for FY25-26).',
+          ],
+          signature: { title: 'Peer and investor groundwork', text: 'Peer analysis plus a structured investor universe that gave the managers a ready list to approach.' },
+          framing: 'I helped convert a complex early-stage specialty-chemical sourcing business into an investor-facing proposition, through financial and peer analysis and a structured investor universe.',
+          notMine: ['The working-capital ratio analysis.'],
+        },
+        {
+          tag: 'Mandate 2',
+          sector: 'Grain-based ethanol / biofuels',
+          business: 'An operating grain-based ethanol producer (maize and surplus rice) selling fuel-grade ethanol to oil marketing companies, plus co-products DDGS and corn oil, in commercial operation since July 2024.',
+          did: [
+            'Researched and screened investors end to end, both strategic and financial.',
+            'Contributed 5 to 10 pages of the investor memorandum.',
+            'Spent about 25% of my internship time on this mandate.',
+            'Separated received, approved, applied and potential incentive benefits before they reached any estimate.',
+          ],
+          signature: { title: 'Incentive research on my own initiative', text: 'Identified central and state incentive schemes, central interest subvention and PLI among them, read the official notifications, checked eligibility with company executives and helped translate the findings into estimates in an existing model.' },
+          framing: 'Proactively researched applicable central and state incentives and helped incorporate the findings into financial assumptions used in the client\'s capital-raise materials.',
+          notMine: ['Building the original financial model.', 'Calculating the valuation bridge.', 'Causing the valuation movement alone. The roughly 10% movement was observed, not attributed to my work.'],
+        },
+        {
+          tag: 'Mandate 3',
+          sector: 'Solar agricultural pumps (PM-KUSUM) and rooftop solar EPC',
+          business: 'A distributed solar EPC and execution platform covering solar agricultural pumps, mainly PM-KUSUM Component B tenders, and residential and commercial rooftop solar, plus operations and maintenance.',
+          did: [
+            'Researched peers and trading multiples, flagged as imperfect comparables.',
+            'Screened investors across equity and factoring or working-capital financing routes.',
+            'Built an end-to-end Power BI market-intelligence dashboard: installations by year, state, brand and pump type.',
+          ],
+          signature: { title: 'Component B market-share reconstruction', text: 'Built my own formula: a competitor\'s Component B installations divided by total national Component B installations, times 100. Where companies did not disclose Component B separately, I triangulated annual reports, company disclosures, earnings calls and tender-level data.' },
+          framing: 'Built a market-share methodology and Power BI dashboard to track competitor positioning in the PM-KUSUM solar-pump segment, reconciling inconsistent company disclosures with tender-level data.',
+          notMine: ['The company\'s own reported scale and project figures, which come from the investor material and are not my performance.'],
+        },
+      ],
+    },
     confidential: conf,
   },
   {
@@ -129,7 +225,7 @@ export const CASES: Case[] = [
     period: 'Jul 2026',
     role: 'Team member (team of 5)',
     scope: 'Team',
-    scopeNote: 'A joint report and deck by five MBA students. My contribution is listed below; the team owns the recommendation.',
+    scopeNote: '2nd runner-up in the SCMHRD college round. A joint report and deck by five MBA students. My contribution is listed below; the team owns the recommendation.',
     context:
       'CG Power is a Murugappa-group engineering company with Industrial Systems, Power Systems and a new Semiconductor business, trading at a large premium to peers after a strong re-rating.',
     problem:
@@ -267,8 +363,7 @@ export const CASES: Case[] = [
     evidence: [{ label: 'App screenshots', note: 'Available on request' }],
     deliverables: ['Company financials and ratio analysis', 'Screener and peer comparison', 'Explainable DCF and sensitivity matrix', 'Market heatmaps and index tracking'],
     outcomes: [
-      { v: '107', l: 'commits' },
-      { v: '10', l: 'days' },
+      { v: '9,000+', l: 'companies covered' },
     ],
     learnings: ['Directing agents works when the valuation logic is specified precisely.', 'Visible assumptions make a model more trustworthy than a precise-looking number.'],
   },
@@ -280,11 +375,12 @@ export const CASES: Case[] = [
     period: 'Jul to Nov 2026',
     role: 'Product owner and builder, directing AI coding agents',
     scope: 'Individual',
-    scopeNote: 'Built while preparing for CFA Level I, which I passed in August 2026.',
+    scopeNote: `Built while preparing for CFA Level I, which I passed in August 2026 with a score of ${CFA_SCORE}.`,
     context: 'Level I candidates juggle question banks, flashcards, formula sheets and revision plans across separate tools.',
     problem: 'Study time is lost to switching tools and to not knowing which topics are weak.',
     objective: 'One app for practice, confidence tracking, mock exams, spaced repetition and revision planning.',
     responsibilities: [
+      'Built a bank of 1,500+ questions, each with a confidence-level tag (High, Medium or Low), so a candidate can tell sound conceptual decisions from guesses.',
       'Defined the product: question practice with confidence tracking, timed mock exams, SM-2 spaced-repetition flashcards, formula centre, revision planner.',
       'Designed a 22-model Prisma schema and Zod-validated API routes.',
       'Added a streaming AI explanation feature using the OpenAI API.',
@@ -298,8 +394,9 @@ export const CASES: Case[] = [
     ],
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Prisma', 'Zod', 'OpenAI API', 'Vitest', 'fast-check', 'Playwright'],
     evidence: [{ label: 'App screenshots', note: 'Available on request' }],
-    deliverables: ['Practice and mock exam modules', 'SM-2 flashcards', 'Formula centre', 'Revision planner'],
+    deliverables: ['Practice and mock exam modules with 1,500+ confidence-tagged questions', 'SM-2 flashcards', 'Formula centre', 'Revision planner'],
     outcomes: [
+      { v: '1,500+', l: 'practice questions with High / Medium / Low confidence tags' },
       { v: '288', l: 'commits through reviewed PRs' },
       { v: '22', l: 'database models' },
       { v: '4', l: 'months' },
@@ -455,7 +552,7 @@ export const CASES: Case[] = [
     role: 'Project Manager',
     scope: 'Team',
     scopeNote: 'I led a 3-member project team and directed a 12-member consulting team.',
-    context: 'A healthcare-sector client, referred to here as NAFC as in the engagement.',
+    context: 'A healthcare-sector client of 180 Degrees Consulting, the world\'s largest student-led consultancy for non-profit organisations, referred to here as NAFC as in the engagement.',
     problem: 'Which telehealth and behavioural strategy, partnerships and growth avenues fit the client?',
     objective: 'Deliver a strategy with partnership recommendations and growth avenues.',
     responsibilities: [

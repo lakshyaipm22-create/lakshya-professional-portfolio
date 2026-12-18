@@ -1,10 +1,10 @@
-import { EMPLOYER, SITE } from './profile'
+import { CFA_SCORE, EMPLOYER, SITE } from './profile'
 
 export interface Entry { head: string; role?: string; when: string; bullets: string[] }
 
 export const CV = {
   summary:
-    'MBA (Finance) candidate at SCMHRD, Pune with a BBA in Business Analytics from IIFT. Hands-on DCF, trading-comparables and peer-benchmarking valuation from an investment banking internship (3 private equity mandates, INR 100 Cr+) and equity research projects. CFA Level I passed; CMA Intermediate (Group II). Python, SQL, Power BI, Excel, S&P Capital IQ, Bloomberg and Thomson Reuters.',
+    'MBA (Finance) candidate at SCMHRD, Pune with a BBA in Business Analytics from IIFT. Hands-on DCF, trading-comparables and peer-benchmarking valuation from an investment banking internship (3 private equity mandates, INR 100 Cr+) and equity research projects. CFA Level I passed (score 1,700+ of 1,900 max); CMA Intermediate (Group II). Python, SQL, Power BI, Excel, S&P Capital IQ, Bloomberg and Thomson Reuters.',
   education: [
     { head: 'Symbiosis Centre for Management and Human Resource Development (SCMHRD), Pune', role: 'MBA (Finance), 75.5% (current). Expected completion March 2027', when: '2025 - 2027', bullets: ['Coursework: Corporate Finance, Financial Management, Investment Analysis, Valuation, Financial Markets, Business Strategy, Analytics'] },
     { head: 'Indian Institute of Foreign Trade (IIFT)', role: 'BBA (Business Analytics), 70.2%', when: '2022 - 2025', bullets: ['Coursework: Quantitative Methods, Statistics, Economics, Market Research, Business Analytics'] },
@@ -47,8 +47,8 @@ export const CV = {
     ] },
     { head: 'Equity Valuation: Tata Motors and Sun Pharma (DCF)', when: '', bullets: ['Forecast revenue, profitability and free cash flows from historical statements; tested terminal-value and growth assumptions'] },
     { head: 'Research Paper: Efficient Market Hypothesis in Crypto Markets', role: 'NDIM Anusandhaan', when: 'Dec 2024', bullets: ['Co-authored a published study on Bitcoin, Ethereum and Binance Coin daily returns (Apr 2021 - Mar 2024) using log returns and variance-ratio tests'] },
-    { head: 'Fintrinsic: Equity Research Web App', role: 'Personal project', when: 'Jun 2026', bullets: ['Python, FastAPI, pandas; Next.js, TypeScript; ratio analysis, screening, peer comparison, explainable DCF with sensitivity matrix', 'Built with AI coding agents (Kiro): 107 commits in 10 days'] },
-    { head: 'CFA Buddy: CFA Level I Study Web App', role: 'Personal project', when: 'Jul - Nov 2026', bullets: ['Next.js, React, TypeScript, Tailwind; SM-2 spaced repetition, timed mocks, formula centre, revision planner', '22-model Prisma schema, Zod-validated APIs, streaming AI explanations; 288 commits through reviewed pull requests with unit, property-based and end-to-end tests'] },
+    { head: 'Fintrinsic: Equity Research Web App', role: 'Personal project', when: 'Jun 2026', bullets: ['Python, FastAPI, pandas; Next.js, TypeScript; ratio analysis, screening, peer comparison, explainable DCF with sensitivity matrix', 'Screener and DCF/relative-valuation platform covering 9,000+ companies, built with AI coding agents (Kiro) on free data'] },
+    { head: 'CFA Buddy: CFA Level I Study Web App', role: 'Personal project', when: 'Jul - Nov 2026', bullets: ['Next.js, React, TypeScript, Tailwind; SM-2 spaced repetition, timed mocks, formula centre, revision planner', '1,500+ practice questions, each with a High/Medium/Low confidence tag; 22-model Prisma schema, Zod-validated APIs, streaming AI explanations; 288 commits through reviewed pull requests with unit, property-based and end-to-end tests'] },
   ] as Entry[],
   leadership: [
     { head: 'Financial Management Association (FMA), IIFT', role: 'President', when: 'Sep 2023 - Dec 2024', bullets: ['Led a 22-member team across 3 verticals; 15+ expert sessions for 500+ students', 'Trained 30 juniors in modelling, DCF and fundamental analysis; won 3 live finance consulting projects', 'Launched FinQuest case competition: INR 60K budget, 300+ teams, 32K+ digital impressions'] },
@@ -56,9 +56,9 @@ export const CV = {
     { head: 'Sports Committee, SCMHRD, Pune', role: 'Member', when: 'Jul 2025 - Present', bullets: ['Plan and run inter-college, intra-college and corporate sports events; player selection for university teams'] },
     { head: 'Aikyam Club, IIFT', role: 'Co-Founder', when: '2023', bullets: ['Co-founded a student sports club; raised female sports participation from 10% to 38%; trained 20+ volunteers'] },
   ] as Entry[],
-  certifications: ['CFA Level I Passed, CFA Institute (August 2026)', 'CMA Intermediate Group II Passed, ICMAI (June 2024); CMA Foundation (330/400)', 'Lean Six Sigma Green Belt, Grant Thornton Bharat (2026)'],
+  certifications: [`CFA Level I Passed, CFA Institute (August 2026), score ${CFA_SCORE}`, 'CMA Intermediate Group II Passed, ICMAI (June 2024); CMA Foundation (330/400)', 'Lean Six Sigma Green Belt, Grant Thornton Bharat (2026)'],
   achievements: [
-    "Winner, People's Choice Award and National Finalist, Reliance The Ultimate Pitch Season XI (11,000+ teams) (2026)",
+    "Winner, People's Choice Award and National Finalist, Reliance The Ultimate Pitch Season XI (21,000+ registrations) (2026)",
     '2nd Runner-Up, CFA Research Challenge, SCMHRD College Round (2026)',
     'National Semi-Finalist, TVS Credit E.P.I.C 8.0 Finance (2026)',
     'National Semi-Finalist, L&T OutThink (2026)',

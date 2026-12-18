@@ -12,7 +12,7 @@ import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
 
 const PITCH: Record<Profile, string> = {
   ib: 'Valuation, peer benchmarking and investor targeting for private capital raises.',
-  finance: 'DCF, comps and sum-of-the-parts research, with earnings-quality checks and CFA Level I passed.',
+  finance: 'DCF, comps and sum-of-the-parts research, with earnings-quality checks and CFA Level I passed (1,700+ of 1,900 max).',
   consulting: 'Market sizing, go-to-market research and consulting project leadership.',
   analytics: 'Python, SQL and Power BI analysis, plus finance products built end to end.',
   leadership: 'Led 22-member and 12-member teams; national-level competitor in volleyball and case competitions.',
@@ -23,7 +23,7 @@ const STATS = [
   { v: '3', l: 'PE fundraising mandates', n: '₹100 Cr+ combined' },
   { v: '120+', l: 'investors screened', n: 'combined across mandates' },
   { v: '10+', l: 'peers benchmarked', n: 'growth, margins, multiples' },
-  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026' },
+  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900 max' },
 ]
 
 /* ------------------------------------------------------------------ Hero */
@@ -328,7 +328,7 @@ const NUMBERS = [
   { v: '560+', l: 'participants in a business case competition I organised' },
   { v: '22', l: 'members led as FMA President' },
   { v: '~20%', l: 'under budget across 180DC engagements' },
-  { v: '11,000+', l: 'teams in the Reliance pitch field; People\u2019s Choice winner' },
+  { v: '21,000+', l: 'registrations in the Reliance pitch competition; People\u2019s Choice winner' },
 ]
 const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration' }
 export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
