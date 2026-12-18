@@ -1,0 +1,268 @@
+﻿[
+    {
+        "repo":  "aceternity/ui",
+        "stars":  "ERR",
+        "forks":  "The remote server returned an error: (40"
+    },
+    {
+        "repo":  "magicuidesign/magicui",
+        "stars":  24297,
+        "forks":  1373,
+        "pushed":  "2026-12-15T10:36:49Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/magicuidesign/magicui"
+    },
+    {
+        "repo":  "shadcn-ui/ui",
+        "stars":  130963,
+        "forks":  11116,
+        "pushed":  "2026-12-18T17:26:13Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/shadcn-ui/ui"
+    },
+    {
+        "repo":  "motiondivision/motion",
+        "stars":  36910,
+        "forks":  1769,
+        "pushed":  "2026-12-15T11:20:14Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/motiondivision/motion"
+    },
+    {
+        "repo":  "mrdoob/three.js",
+        "stars":  121596,
+        "forks":  37354,
+        "pushed":  "2026-12-18T17:43:49Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/mrdoob/three.js"
+    },
+    {
+        "repo":  "pmndrs/react-three-fiber",
+        "stars":  34494,
+        "forks":  2205,
+        "pushed":  "2026-12-08T15:33:10Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/pmndrs/react-three-fiber"
+    },
+    {
+        "repo":  "greensock/GSAP",
+        "stars":  32499,
+        "forks":  2620,
+        "pushed":  "2026-11-04T00:56:41Z",
+        "lic":  null,
+        "arch":  false,
+        "url":  "https://github.com/greensock/GSAP"
+    },
+    {
+        "repo":  "darkroomengineering/lenis",
+        "stars":  17888,
+        "forks":  856,
+        "pushed":  "2026-12-18T16:23:08Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/darkroomengineering/lenis"
+    },
+    {
+        "repo":  "michalsnik/aos",
+        "stars":  28044,
+        "forks":  2621,
+        "pushed":  "2024-03-26T15:58:43Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/michalsnik/aos"
+    },
+    {
+        "repo":  "nolimits4web/swiper",
+        "stars":  41926,
+        "forks":  9562,
+        "pushed":  "2026-12-02T16:48:45Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/nolimits4web/swiper"
+    },
+    {
+        "repo":  "recharts/recharts",
+        "stars":  27943,
+        "forks":  2137,
+        "pushed":  "2026-12-18T13:38:44Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/recharts/recharts"
+    },
+    {
+        "repo":  "lucide-icons/lucide",
+        "stars":  26604,
+        "forks":  1804,
+        "pushed":  "2026-12-17T14:32:27Z",
+        "lic":  "NOASSERTION",
+        "arch":  false,
+        "url":  "https://github.com/lucide-icons/lucide"
+    },
+    {
+        "repo":  "vitejs/vite",
+        "stars":  84543,
+        "forks":  9375,
+        "pushed":  "2026-12-18T05:16:17Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/vitejs/vite"
+    },
+    {
+        "repo":  "react/react",
+        "stars":  251516,
+        "forks":  51918,
+        "pushed":  "2026-12-18T17:36:00Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/react/react"
+    },
+    {
+        "repo":  "pmndrs/drei",
+        "stars":  10297,
+        "forks":  917,
+        "pushed":  "2026-12-08T21:55:03Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/pmndrs/drei"
+    },
+    {
+        "repo":  "emilkowalski/sonner",
+        "stars":  13543,
+        "forks":  518,
+        "pushed":  "2026-12-13T12:39:53Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/emilkowalski/sonner"
+    },
+    {
+        "repo":  "tailwindlabs/tailwindcss",
+        "stars":  99226,
+        "forks":  5821,
+        "pushed":  "2026-12-09T17:44:28Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/tailwindlabs/tailwindcss"
+    },
+    {
+        "repo":  "GoogleChrome/lighthouse",
+        "stars":  31390,
+        "forks":  9828,
+        "pushed":  "2026-12-18T01:07:08Z",
+        "lic":  "Apache-2.0",
+        "arch":  false,
+        "url":  "https://github.com/GoogleChrome/lighthouse"
+    },
+    {
+        "repo":  "dequelabs/axe-core",
+        "stars":  8043,
+        "forks":  1036,
+        "pushed":  "2026-12-17T17:34:03Z",
+        "lic":  "MPL-2.0",
+        "arch":  false,
+        "url":  "https://github.com/dequelabs/axe-core"
+    },
+    {
+        "repo":  "juliangarnier/anime",
+        "stars":  76095,
+        "forks":  5194,
+        "pushed":  "2026-12-16T11:14:29Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/juliangarnier/anime"
+    },
+    {
+        "repo":  "motiondivision/motion",
+        "stars":  36910,
+        "forks":  1769,
+        "pushed":  "2026-12-15T11:20:14Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/motiondivision/motion"
+    },
+    {
+        "repo":  "airbnb/lottie-web",
+        "stars":  33151,
+        "forks":  3052,
+        "pushed":  "2025-09-01T09:01:31Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/airbnb/lottie-web"
+    },
+    {
+        "repo":  "apache/echarts",
+        "stars":  67980,
+        "forks":  19893,
+        "pushed":  "2026-12-15T19:12:25Z",
+        "lic":  "Apache-2.0",
+        "arch":  false,
+        "url":  "https://github.com/apache/echarts"
+    },
+    {
+        "repo":  "chartjs/Chart.js",
+        "stars":  67867,
+        "forks":  11986,
+        "pushed":  "2026-12-12T02:21:38Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/chartjs/Chart.js"
+    },
+    {
+        "repo":  "mui/material-ui",
+        "stars":  99505,
+        "forks":  32434,
+        "pushed":  "2026-12-18T13:01:03Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/mui/material-ui"
+    },
+    {
+        "repo":  "radix-ui/primitives",
+        "stars":  19834,
+        "forks":  1382,
+        "pushed":  "2026-12-17T23:42:27Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/radix-ui/primitives"
+    },
+    {
+        "repo":  "pqina/flip",
+        "stars":  1025,
+        "forks":  94,
+        "pushed":  "2026-07-13T11:42:28Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/pqina/flip"
+    },
+    {
+        "repo":  "lukeed/clsx",
+        "stars":  9853,
+        "forks":  194,
+        "pushed":  "2026-12-03T07:14:43Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/lukeed/clsx"
+    },
+    {
+        "repo":  "kenwheeler/slick",
+        "stars":  28497,
+        "forks":  5676,
+        "pushed":  "2026-09-14T12:47:41Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/kenwheeler/slick"
+    },
+    {
+        "repo":  "Dogfalo/materialize",
+        "stars":  38751,
+        "forks":  4563,
+        "pushed":  "2026-08-20T13:49:11Z",
+        "lic":  "MIT",
+        "arch":  false,
+        "url":  "https://github.com/Dogfalo/materialize"
+    }
+]
