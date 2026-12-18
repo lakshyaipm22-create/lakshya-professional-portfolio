@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+qa-shots/
+.env
+.env.*
+*.log
+.DS_Store
+# Private source documents must never be committed
+private/
+*.xlsx
+*.pbix
+docs-private/
