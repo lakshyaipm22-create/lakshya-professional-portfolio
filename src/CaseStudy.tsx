@@ -22,6 +22,16 @@ export default function CaseStudy({ c }: { c: Case }) {
   }, [c])
   const jump = (id: string) => document.getElementById(`s-${id}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 
+  const fig = (k: string) => {
+    const f = c.figs?.[k]
+    if (!f) return null
+    return (
+      <figure className={`fig ${f.h > f.w ? 'portrait' : ''}`}>
+        <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
+        <figcaption>Illustrative visual</figcaption>
+      </figure>
+    )
+  }
   return (
     <article className="case">
       <header className="case-hero">
@@ -42,14 +52,16 @@ export default function CaseStudy({ c }: { c: Case }) {
           {TOC.map(([id, l]) => <button key={id} onClick={() => jump(id)}>{l}</button>)}
         </nav>
         <div className="case-main">
-          <section id="s-context"><h2>Business context</h2><p>{c.context}</p></section>
+          {fig('top')}
+          <section id="s-context"><h2>Business context</h2><p>{c.context}</p>{fig('context')}</section>
           <section id="s-problem"><h2>Problem</h2><p>{c.problem}</p></section>
           <section id="s-objective"><h2>Objective</h2><p>{c.objective}</p></section>
-          <section id="s-role"><h2>My responsibilities</h2><ul className="ticks">{c.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul></section>
+          <section id="s-role"><h2>My responsibilities</h2><ul className="ticks">{c.responsibilities.map((r) => <li key={r}>{r}</li>)}</ul>{fig('role')}</section>
 
           <section id="s-method">
             <h2>Methodology and approach</h2>
             <ol className="flow">{c.method.map((s, k) => <li key={s.t}><span>{k + 1}</span><b>{s.t}</b><small>{s.d}</small></li>)}</ol>
+            {fig('method')}
           </section>
 
           {c.mandates && (
@@ -60,6 +72,7 @@ export default function CaseStudy({ c }: { c: Case }) {
                   <div key={m.sector} className="panel"><h3>{m.sector}</h3><p className="muted">{m.summary}</p><ul className="ticks">{m.did.map((d) => <li key={d}>{d}</li>)}</ul></div>
                 ))}
               </div>
+              {fig('mandates')}
             </section>
           )}
 
@@ -71,11 +84,12 @@ export default function CaseStudy({ c }: { c: Case }) {
             <div className="slots">{c.evidence.map((e) => <EvidenceSlot key={e.label} {...e} />)}</div>
           </section>
 
-          <section id="s-deliverables"><h2>Deliverables</h2><ul className="ticks">{c.deliverables.map((d) => <li key={d}>{d}</li>)}</ul></section>
+          <section id="s-deliverables"><h2>Deliverables</h2><ul className="ticks">{c.deliverables.map((d) => <li key={d}>{d}</li>)}</ul>{fig('deliverables')}</section>
 
           <section id="s-outcomes">
             <h2>Quantifiable outcomes</h2>
             <ul className="outcomes">{c.outcomes.map((o) => <li key={o.l}><b><Count value={o.v} /></b><span>{o.l}</span></li>)}</ul>
+            {fig('outcomes')}
           </section>
 
           <section id="s-learnings"><h2>Key learnings</h2><ul className="ticks">{c.learnings.map((l) => <li key={l}>{l}</li>)}</ul></section>

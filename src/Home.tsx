@@ -7,6 +7,7 @@ import { SKILL_CATS } from './data/skills'
 import { TIMELINE, type Moment } from './data/timeline'
 import { EVIDENCE } from './data/evidence'
 import { caseById } from './data/cases'
+import { V } from './data/visuals'
 import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
 
 const PITCH: Record<Profile, string> = {
@@ -331,6 +332,7 @@ const NUMBERS = [
   { v: '~20%', l: 'under budget across 180DC engagements' },
   { v: '11,000+', l: 'teams in the Reliance pitch field; People\u2019s Choice winner' },
 ]
+const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration' }
 export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
   const sport = ['vb', 'cricket', 'aikyam-win', 'sports-comm'].map(byId)
   return (
@@ -341,7 +343,7 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
       </ul>
       <ul className="sport-grid">
         {sport.map((s) => (
-          <li key={s.id}><Tilt><button className="sport" onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span></button></Tilt></li>
+          <li key={s.id}><Tilt><button className={`sport ${SPORT_IMG[s.id] ? 'has-img' : ''}`} style={SPORT_IMG[s.id] ? { backgroundImage: `linear-gradient(180deg, #0b0b0c10 25%, #0b0b0cf0), url(${V[SPORT_IMG[s.id]].src})` } : undefined} onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span>{SPORT_IMG[s.id] && <em className="ill">Illustrative visual</em>}</button></Tilt></li>
         ))}
       </ul>
     </section>
@@ -378,7 +380,7 @@ export function Contact() {
   const [copied, setCopied] = useState('')
   const copy = async (t: string) => { try { await navigator.clipboard.writeText(t); setCopied(t); setTimeout(() => setCopied(''), 1800) } catch { /* clipboard unavailable */ } }
   return (
-    <section id="contact" className="sec contact">
+    <section id="contact" className="sec contact" style={{ ['--cbg' as string]: `url(${V['contact-skyline'].src})` }}>
       <p className="kicker">Let&rsquo;s talk</p>
       <h2 className="big">If this looks useful for your team, I would like to hear from you.</h2>
       <p className="lede">{SITE.availability}. Based in {SITE.city}, open to relocation across India.</p>

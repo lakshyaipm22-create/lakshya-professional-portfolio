@@ -1,3 +1,4 @@
+import { V } from './visuals'
 export interface Moment { year: string; when: string; title: string; org: string; kind: string; text: string; caseId?: string; img?: string; imgAlt?: string }
 
 export const TIMELINE: Moment[] = [
@@ -10,7 +11,7 @@ export const TIMELINE: Moment[] = [
   { year: '2024', when: 'Jan to Mar 2024', title: 'Business research and market analytics', org: 'Reach Career Mentoring (USA, Remote)', kind: 'Consulting', text: 'Sized the market for career mentorship for people with disabilities.', caseId: 'reach' },
   { year: '2024', when: 'Mar to Apr 2024', title: 'Business and data analytics intern', org: 'Catalytics Datum, Bangalore', kind: 'Experience', text: '10+ Power BI dashboards and automated data-quality checks.', caseId: 'catalytics' },
   { year: '2024', when: 'Dec 2024', title: 'Research paper published', org: 'NDIM Anusandhaan', kind: 'Research', text: 'Efficient Market Hypothesis in crypto markets, co-authored.', caseId: 'emh-crypto' },
-  { year: '2025', when: '2025 to 2027', title: 'MBA (Finance)', org: 'SCMHRD, Pune', kind: 'Education', text: 'Corporate finance, valuation and investment analysis. Sports Committee member from Jul 2025.' },
+  { year: '2025', when: '2025 to 2027', title: 'MBA (Finance)', org: 'SCMHRD, Pune', kind: 'Education', text: 'Corporate finance, valuation and investment analysis. Sports Committee member from Jul 2025.', img: V['scmhrd-case-room'].src, imgAlt: 'Illustration of Lakshya discussing a printed business case with classmates' },
   { year: '2026', when: 'May to Jul 2026', title: 'Investment banking intern', org: 'Quest Profin Advisor Pvt. Ltd.', kind: 'Experience', text: 'Three PE capital-raising mandates: peers, valuation, investor screening, dashboards.', caseId: 'ib-internship' },
   { year: '2026', when: 'Jun 2026', title: 'Fintrinsic', org: 'Personal project', kind: 'Product', text: 'Equity research web app built in 10 days.', caseId: 'fintrinsic' },
   { year: '2026', when: 'Jul 2026', title: 'CFA Research Challenge', org: 'SCMHRD college round', kind: 'Research', text: 'CG Power equity research report, 2nd runner-up.', caseId: 'cg-power' },

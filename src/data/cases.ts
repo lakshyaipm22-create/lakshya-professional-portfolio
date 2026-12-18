@@ -1,4 +1,5 @@
 import { EMPLOYER } from './profile'
+import { V } from './visuals'
 
 export interface Case {
   id: string
@@ -22,7 +23,10 @@ export interface Case {
   chart?: 'valuation' | 'emh'
   mandates?: { sector: string; summary: string; did: string[] }[]
   confidential?: string
+  figs?: Record<string, Fig>
 }
+
+export interface Fig { src: string; w: number; h: number; alt: string }
 
 const conf =
   'Client and employer identities, investor names, client financials and source documents are withheld. Sector and method are shown; underlying files are not public.'
@@ -476,5 +480,25 @@ export const CASES: Case[] = [
     learnings: ['Tight financial planning keeps consulting scope realistic.'],
   },
 ]
+
+const F = (k: string, alt: string): Fig => ({ ...V[k], alt })
+const FIGS: Record<string, Record<string, Fig>> = {
+  'ib-internship': {
+    top: F('quest-corporate-environment', 'Illustration of Lakshya walking through a glass-fronted office atrium at dusk with a laptop bag'),
+    role: F('quest-financial-statements', 'Illustration of Lakshya highlighting a printed financial statement at his desk'),
+    method: F('quest-financial-model', 'Illustration of Lakshya building a valuation model on a laptop in an office after hours'),
+    mandates: F('quest-investor-screening', 'Illustration of Lakshya filtering an investor list on two monitors'),
+    deliverables: F('quest-pitch-preparation', 'Illustration of Lakshya arranging printed presentation pages beside a laptop'),
+    outcomes: F('quest-presenting', 'Illustration of Lakshya presenting a chart to colleagues in a conference room'),
+  },
+  reach: { context: F('reach-mentorship', 'Illustration of Lakshya in a mentorship conversation with a colleague who uses a wheelchair') },
+  nafc: { method: F('healthcare-research', 'Illustration of Lakshya reading an industry report beside a telehealth diagram') },
+  'cfa-buddy': { context: F('cfa-study', 'Illustration of Lakshya solving a problem at a night study desk') },
+  fma: {
+    context: F('leadership-addressing', 'Illustration of Lakshya addressing an audience from a lectern'),
+    role: F('leadership-team', 'Illustration of Lakshya delegating tasks on a whiteboard to teammates'),
+  },
+}
+CASES.forEach((c) => { c.figs = FIGS[c.id] })
 
 export const caseById = (id: string) => CASES.find((c) => c.id === id)

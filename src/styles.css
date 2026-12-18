@@ -260,3 +260,15 @@ main:focus { outline: none; }
 .ep-img { margin-top: 16px; max-width: 520px; }
 @media (max-width: 760px) { .season-head { grid-template-columns: 1fr; } .poster { max-width: 240px; } .season-copy .wide { display: none; } }
 
+
+/* case figures, sport cards, contact backdrop */
+.fig { margin: 22px 0 0; position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.fig img { display: block; width: 100%; height: auto; }
+.fig.portrait { max-width: 380px; }
+.fig figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .7rem; color: #fff; background: #000a; padding: 2px 8px; border-radius: 99px; }
+.case-main > .fig:first-child { margin: 0; }
+.sport.has-img { min-height: 230px; background-size: cover; background-position: center; position: relative; }
+.sport .ill { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: .68rem; color: #fff; background: #000a; padding: 2px 8px; border-radius: 99px; }
+.contact { position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 40px; padding-block: clamp(48px, 7vw, 96px); }
+.contact::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #0b0b0c 32%, #0b0b0ccc 60%, #0b0b0c33), var(--cbg) right center / cover no-repeat; }
+@media (max-width: 760px) { .contact::before { background: linear-gradient(180deg, #0b0b0cf0 40%, #0b0b0c99), var(--cbg) center / cover no-repeat; } }
