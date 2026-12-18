@@ -5,6 +5,7 @@ import Nav from './Nav'
 import CaseStudy from './CaseStudy'
 import CvPrint from './CvPrint'
 import JourneyPage from './JourneyPage'
+import Transition from './Transition'
 import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
 import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
@@ -54,6 +55,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <AnimatePresence>{gate && home && <Gate key="gate" onPick={choose} />}</AnimatePresence>
+      <Transition routeKey={routeKey(route)} />
       <Nav profile={profile} onProfile={choose} onSection={toSection} home={home} />
       <main id="main" tabIndex={-1}>
         <AnimatePresence mode="wait">

@@ -1,27 +1,26 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { Landmark, LineChart, Compass, Layers } from 'lucide-react'
+import { Landmark, LineChart, Compass, Layers, BarChart3 } from 'lucide-react'
 import { SITE, type Profile } from './data/profile'
-import { Tilt } from './ui'
+import Wordmark from './Wordmark'
 
 const CARDS: { id: Profile; title: string; line: string; Icon: typeof Landmark; cls: string }[] = [
-  { id: 'finance', title: 'Finance', line: 'Valuation, equity research, CFA', Icon: LineChart, cls: 'g-steel' },
-  { id: 'ib', title: 'Investment Banking', line: 'Capital raising, comps, DCF', Icon: Landmark, cls: 'g-red' },
-  { id: 'consulting', title: 'Strategy & Consulting', line: 'Market sizing, go-to-market', Icon: Compass, cls: 'g-gold' },
-  { id: 'all', title: 'All Access', line: 'The complete profile', Icon: Layers, cls: 'g-ink' },
+  { id: 'ib', title: 'Finance', line: 'Peer comps, pitch material and 120+ investors screened. Spreadsheets are my love language.', Icon: Landmark, cls: 'g-red' },
+  { id: 'finance', title: 'Equity Research', line: 'I will tell you exactly why CG Power is a Reduce, and show the DCF behind it.', Icon: LineChart, cls: 'g-steel' },
+  { id: 'consulting', title: 'Consulting', line: 'Frameworks that survive contact with a client: 12 consultants directed, about 20% under budget.', Icon: Compass, cls: 'g-gold' },
+  { id: 'analytics', title: 'Analytics', line: 'Python, SQL and Power BI, plus two finance apps I actually shipped.', Icon: BarChart3, cls: 'g-teal' },
+  { id: 'all', title: 'Complete Profile', line: "Can't pick? Neither could my CV. Watch everything.", Icon: Layers, cls: 'g-all' },
 ]
 
 export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
   const reduce = useReducedMotion()
   const [phase, setPhase] = useState<'intro' | 'pick'>(reduce ? 'pick' : 'intro')
   const [chosen, setChosen] = useState<Profile | null>(null)
-
   useEffect(() => {
     if (phase !== 'intro') return
-    const t = setTimeout(() => setPhase('pick'), 2300)
+    const t = setTimeout(() => setPhase('pick'), 3100)
     return () => clearTimeout(t)
   }, [phase])
-
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onPick('ib')
@@ -30,40 +29,32 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [phase, onPick])
-
   const pick = (p: Profile) => {
     setChosen(p)
     setTimeout(() => onPick(p), reduce ? 0 : 650)
   }
-
   return (
     <motion.div className="gate" role="dialog" aria-modal="true" aria-label="Choose how to explore this portfolio" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
       <div className="gate-glow" aria-hidden="true" />
       {phase === 'intro' ? (
         <button className="gate-intro" onClick={() => setPhase('pick')} aria-label="Continue">
-          <h1 className="wordmark" aria-label={SITE.name}>
-            {SITE.name.toUpperCase().split('').map((c, i) => (
-              <motion.span key={i} initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.15 + i * 0.07, duration: 0.6 }}>
-                {c === ' ' ? '\u00A0' : c}
-              </motion.span>
-            ))}
-          </h1>
+          <Wordmark text="JAINFLIX." pushIn />
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.8 }}>{SITE.tagline}</motion.p>
         </button>
       ) : (
         <div className="gate-pick">
-          <motion.p className="gate-brand" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>LAKSHYA JAIN</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>Who&rsquo;s exploring?</motion.h1>
+          <motion.p className="gate-brand" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>WHO&rsquo;S WATCHING?</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>Choose your role</motion.h1>
           <ul className="gate-cards">
             {CARDS.map(({ id, title, line, Icon, cls }, i) => (
-              <motion.li key={id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: chosen && chosen !== id ? 0 : 1, y: 0, scale: chosen === id ? 1.12 : 1 }} transition={{ delay: chosen ? 0 : 0.1 + i * 0.09, duration: 0.45 }}>
-                <Tilt>
-                  <button className={`gate-card ${cls}`} onClick={() => pick(id)} aria-label={`Explore as ${title}: ${line}`}>
-                    <Icon size={44} strokeWidth={1.4} aria-hidden="true" />
+              <motion.li key={id} className={id === 'all' ? 'gate-all-li' : undefined} initial={{ opacity: 0, y: 30 }} animate={{ opacity: chosen && chosen !== id ? 0 : 1, y: 0, scale: chosen === id ? 1.06 : 1 }} transition={{ delay: chosen ? 0 : 0.1 + i * 0.09, duration: 0.45 }}>
+                <button className={`gate-card ${cls}${id === 'all' ? ' gate-all' : ''}`} onClick={() => pick(id)} aria-label={`Explore as ${title}: ${line}`}>
+                  <span className="gc-ava"><Icon size={id === 'all' ? 56 : 48} strokeWidth={1.4} aria-hidden="true" /></span>
+                  <span className="gc-text">
                     <span className="gc-title">{title}</span>
                     <span className="gc-line">{line}</span>
-                  </button>
-                </Tilt>
+                  </span>
+                </button>
               </motion.li>
             ))}
           </ul>
