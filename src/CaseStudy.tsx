@@ -28,7 +28,6 @@ export default function CaseStudy({ c }: { c: Case }) {
     return (
       <figure className={`fig ${f.h > f.w ? 'portrait' : ''}`}>
         <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
-        <figcaption>Illustrative visual</figcaption>
       </figure>
     )
   }

@@ -4,10 +4,11 @@ import { PROFILES, SITE, mailto, type Profile } from './data/profile'
 
 export const SECTIONS = [
   { id: 'rows', label: 'Explore' },
-  { id: 'room', label: 'IB room' },
-  { id: 'skills', label: 'Skills' },
+  { id: 'room', label: 'IB project' },
   { id: 'journey', label: 'Journey' },
+  { id: 'competitions', label: 'Competitions' },
   { id: 'beyond', label: 'Beyond' },
+  { id: 'skills', label: 'Skills' },
   { id: 'evidence', label: 'Evidence' },
   { id: 'contact', label: 'Contact' },
 ]

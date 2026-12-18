@@ -1,4 +1,4 @@
-﻿"""Browser QA: screenshots, console errors, horizontal overflow, key interactions.
+"""Browser QA: screenshots, console errors, horizontal overflow, key interactions.
 Usage: python scripts/qa.py [base_url]   (site must be served, e.g. npm run preview)"""
 import sys, os
 from playwright.sync_api import sync_playwright
@@ -30,7 +30,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(600)
         page.screenshot(path=f'{OUT}/{name}-3-hero.png')
         check_overflow(page, f'{name} home')
-        for sec in ['rows', 'room', 'skills', 'journey', 'beyond', 'evidence', 'contact']:
+        for sec in ['rows', 'room', 'journey', 'competitions', 'beyond', 'skills', 'evidence', 'contact']:
             page.evaluate(f"document.getElementById('{sec}').scrollIntoView()")
             page.wait_for_timeout(500)
             page.screenshot(path=f'{OUT}/{name}-4-{sec}.png')
@@ -55,7 +55,7 @@ with sync_playwright() as p:
         if page.locator('.case h1').inner_text().strip() == '': problems.append(f'empty case {cid}')
     # every nav item scrolls
     page.goto(BASE + '#/'); page.wait_for_selector('.hero')
-    for label in ['Explore', 'IB room', 'Skills', 'Journey', 'Beyond', 'Evidence', 'Contact']:
+    for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Beyond', 'Skills', 'Evidence', 'Contact']:
         page.click(f'.nav-links >> text="{label}"'); page.wait_for_timeout(900)
     # every row card works
     cards = page.locator('.strip .card'); n = cards.count()
@@ -67,6 +67,7 @@ with sync_playwright() as p:
         elif page.locator('#u-panel').count() and 'skills' in str(page.evaluate('location.hash')) : pass
     print('cards tested', n)
     # profile switch reorders rows
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero')
     first_before = page.locator('.row h3').first.inner_text()
     page.goto(BASE + '#/'); page.click('.view-btn'); page.click('.view-menu >> text=Consulting & Strategy')
     page.wait_for_timeout(400)

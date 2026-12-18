@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck } from 'lucide-react'
 import { SITE, mailto, type Profile } from './data/profile'
-import { ROWS, ROW_ORDER, FEATURED, byId, type Item } from './data/items'
+import { viewRows, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
-import { TIMELINE, type Moment } from './data/timeline'
-import { EVIDENCE } from './data/evidence'
+import { TIMELINE, ERAS, eraOf, type Moment, type EraDef } from './data/timeline'
+import { COMPETITIONS } from './data/competitions'
+import { EVIDENCE, EVIDENCE_GROUPS } from './data/evidence'
 import { caseById } from './data/cases'
 import { V } from './data/visuals'
 import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
@@ -71,7 +72,7 @@ export function Hero({ profile }: { profile: Profile }) {
 }
 
 /* ------------------------------------------------------------------ Rows */
-interface RowCard { key: string; title: string; sub: string; meta: string; blurb: string; stat?: { v: string; l: string }; hue: string; match: boolean; cta: string; open: () => void }
+interface RowCard { key: string; title: string; sub: string; meta: string; blurb: string; stat?: { v: string; l: string }; hue: string; match: boolean; cta: string; open: () => void; logo?: string; wordmark?: string; lead?: boolean; badge?: string }
 
 function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: string; cards: RowCard[] }) {
   const sc = useRef<HTMLUListElement>(null)
@@ -103,9 +104,10 @@ function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: 
       </div>
       <ul className="strip" ref={sc} onScroll={upd}>
         {cards.map((c) => (
-          <li key={c.key}>
+          <li key={c.key} className={c.lead ? 'lead' : undefined}>
             <button className={`card hue-${c.hue} ${c.match ? 'match' : ''}`} onClick={c.open} aria-label={`${c.title}. ${c.cta}`}>
-              <span className="card-top"><span className="meta">{c.meta}</span>{c.match && <span className="badge">Top match</span>}</span>
+              {(c.logo || c.wordmark) && <span className="logo-chip">{c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span className="wm">{c.wordmark}</span>}</span>}
+              <span className="card-top"><span className="meta">{c.meta}</span>{c.match && <span className="badge">Top match</span>}{c.badge && <span className="badge">{c.badge}</span>}</span>
               <span className="card-title">{c.title}</span>
               <span className="card-sub">{c.sub}</span>
               <span className="card-blurb">{c.blurb}</span>
@@ -127,21 +129,32 @@ export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i
     match: profile !== 'all' && i.tags[0] === profile, cta: i.caseId ? 'Case study' : 'Details',
     open: () => (i.caseId ? go(`#/p/${i.caseId}`) : onOpenItem(i)),
   })
-  const order = ROW_ORDER[profile]
   return (
     <div id="rows" className="rows">
-      {order.map((rid) => {
-        const def = ROWS.find((r) => r.id === rid)!
-        let cards: RowCard[]
-        if (rid === 'featured') cards = FEATURED[profile].map((id) => toCard(byId(id)))
-        else {
-          const list = def.ids.map(byId)
-          const sorted = profile === 'all' ? list : [...list.filter((i) => i.tags.includes(profile)), ...list.filter((i) => !i.tags.includes(profile))]
-          cards = sorted.map(toCard)
-        }
-        return <Row key={profile + rid} id={rid} title={def.title} kicker={def.kicker} cards={cards} />
+      {viewRows(profile).map((def) => {
+        const list = def.ids.map(byId)
+        const sorted = def.id === 'featured' || profile === 'all' ? list : [...list.filter((i) => i.tags.includes(profile)), ...list.filter((i) => !i.tags.includes(profile))]
+        return <Row key={profile + def.id} id={def.id} title={def.title} kicker={def.kicker} cards={sorted.map(toCard)} />
       })}
     </div>
+  )
+}
+
+/* ------------------------------------------------------------------ Case competitions */
+export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
+  const cards: RowCard[] = COMPETITIONS.map((k) => {
+    const i = byId(k.itemId)
+    return {
+      key: k.id, title: k.name, sub: i.sub, meta: i.meta, blurb: k.note ?? i.blurb, stat: i.stat, hue: i.hue, match: false,
+      cta: k.caseId ? 'Case study' : 'Details', open: () => (k.caseId ? go(`#/p/${k.caseId}`) : onOpenItem(i)),
+      logo: k.logo, wordmark: k.wordmark, lead: k.lead, badge: k.badge,
+    }
+  })
+  return (
+    <section id="competitions" className="sec comp">
+      <SectionHead kicker="Case competitions" title="Competing at national level" sub="Six competitions entered and one that I organised." />
+      <Row id="competitions" title="Results" kicker="Entered and organised" cards={cards} />
+    </section>
   )
 }
 
@@ -250,12 +263,7 @@ export function IBRoom() {
 }
 
 /* ------------------------------------------------------------------ Timeline */
-const SEASONS = [
-  { n: 1, title: 'The Foundations', line: 'BBA (Business Analytics), IIFT Kakinada', span: '2022 to 2025', poster: './visuals/web/season1-keyart.webp', alt: 'Illustration of Lakshya on a university campus holding a notebook, with analytics charts in the sky', wide: './visuals/web/iift-campus-walk.webp', wideAlt: 'Illustration of Lakshya walking across a green campus path' },
-  { n: 2, title: 'The Management Chapter', line: 'MBA (Finance), SCMHRD Pune', span: '2025 to 2027', poster: './visuals/web/season2-keyart.webp', alt: 'Illustration of Lakshya in a navy blazer outside a management school with a rising chart behind him' },
-]
-
-function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[] }) {
+function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
   useEffect(() => {
@@ -269,7 +277,6 @@ function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[]
       <header className="season-head">
         <figure className="poster">
           <img src={s.poster} alt={s.alt} width={482} height={647} loading="lazy" />
-          <figcaption>Illustrative visual</figcaption>
         </figure>
         <div className="season-copy">
           <p className="kicker">Season {s.n} · {moments.length} episodes</p>
@@ -278,8 +285,7 @@ function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[]
           {s.wide && (
             <figure className="wide">
               <img src={s.wide} alt={s.wideAlt} width={1200} height={930} loading="lazy" />
-              <figcaption>Illustrative visual</figcaption>
-            </figure>
+                </figure>
           )}
         </div>
       </header>
@@ -300,8 +306,7 @@ function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[]
               {m.img && (
                 <figure className="ep-img">
                   <img src={m.img} alt={m.imgAlt} width={1200} height={800} loading="lazy" />
-                  <figcaption>Illustrative visual</figcaption>
-                </figure>
+                        </figure>
               )}
               {m.caseId && <button className="link-btn" onClick={() => go(`#/p/${m.caseId}`)}>Read the case study <ArrowRight size={14} aria-hidden="true" /></button>}
             </li>
@@ -313,14 +318,30 @@ function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[]
 }
 
 export function Journey() {
+  const eras = [0, 1, 2] as const
   return (
     <section id="journey" className="sec journey">
-      <SectionHead kicker="Career timeline" title="Two seasons, one story" sub="Dates are from my CV and documents. Pictures marked illustrative are generated scenes, not photographs of real events." />
-      {SEASONS.map((s) => <Season key={s.n} s={s} moments={TIMELINE.filter((m) => (Number(m.year) >= 2025 ? 2 : 1) === s.n)} />)}
+      <SectionHead kicker="Career timeline" title="Two seasons, one story" sub="Dates are from my CV and documents." />
+      <ul className="deeper" aria-label="Go deeper">
+        {eras.map((n) => {
+          const e = ERAS[n]
+          const count = TIMELINE.filter((m) => eraOf(m) === n).length
+          const href = n === 0 ? '#/snippets' : `#/season/${n}`
+          return (
+            <li key={n}>
+              <button className="deeper-card" onClick={() => go(href)}>
+                <img src={e.poster} alt="" width={96} height={96} loading="lazy" />
+                <span><small>Go deeper · {e.span}</small><b>{e.title}</b><em>{count} episodes</em></span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      {([1, 2] as const).map((n) => <Season key={n} s={ERAS[n]} moments={TIMELINE.filter((m) => (n === 2 ? eraOf(m) === 2 : eraOf(m) !== 2))} />)}
     </section>
   )
 }
-
 /* ------------------------------------------------------------------ Beyond the boardroom */
 const NUMBERS = [
   { v: '300+', l: 'teams in FinQuest, the case competition I launched' },
@@ -341,7 +362,7 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
       </ul>
       <ul className="sport-grid">
         {sport.map((s) => (
-          <li key={s.id}><Tilt><button className={`sport ${SPORT_IMG[s.id] ? 'has-img' : ''}`} style={SPORT_IMG[s.id] ? { backgroundImage: `linear-gradient(180deg, #0b0b0c10 25%, #0b0b0cf0), url(${V[SPORT_IMG[s.id]].src})` } : undefined} onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span>{SPORT_IMG[s.id] && <em className="ill">Illustrative visual</em>}</button></Tilt></li>
+          <li key={s.id}><Tilt><button className={`sport ${SPORT_IMG[s.id] ? 'has-img' : ''}`} style={SPORT_IMG[s.id] ? { backgroundImage: `linear-gradient(180deg, #0b0b0c10 25%, #0b0b0cf0), url(${V[SPORT_IMG[s.id]].src})` } : undefined} onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span></button></Tilt></li>
         ))}
       </ul>
     </section>
@@ -358,17 +379,22 @@ export function EvidenceGallery() {
       {hasImages && (
         <label className="switch"><input type="checkbox" checked={priv} onChange={(e) => setPriv(e.target.checked)} /> Privacy mode (blur scans)</label>
       )}
-      <ul className="ev-grid">
-        {EVIDENCE.map((e) => (
-          <li key={e.id} className={`ev ${priv ? 'priv' : ''}`}>
-            {e.src ? <img src={e.src} alt={e.title} loading="lazy" width={400} height={280} /> : <EvidenceSlot label={e.kind} note={e.date} />}
-            <h4>{e.title}</h4>
-            <p className="muted small">{e.issuer} · {e.date}</p>
-            <p className="small">{e.note}</p>
-            <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>
-          </li>
-        ))}
-      </ul>
+      {EVIDENCE_GROUPS.map((g, gi) => (
+        <div key={g.id} className="ev-group">
+          <div className="row-head ev-head"><div><p className="kicker">{String(gi + 1).padStart(2, '0')}</p><h3>{g.title}</h3></div></div>
+          <ul className="ev-grid pair">
+            {g.ids.map((id) => EVIDENCE.find((x) => x.id === id)!).map((e) => (
+              <li key={e.id} className={`ev ${priv ? 'priv' : ''}`}>
+                {e.src ? <img src={e.src} alt={e.title} loading="lazy" width={400} height={280} /> : <EvidenceSlot label={e.kind} note={e.date} />}
+                <h4>{e.title}</h4>
+                <p className="muted small">{e.issuer} · {e.date}</p>
+                <p className="small">{e.note}</p>
+                <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   )
 }
@@ -403,6 +429,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <p>© 2026 Lakshya Jain. Client and employer identities are withheld for confidentiality.</p>
+      <p>Illustrations on this site are AI-generated scenes, not photographs of real events.</p>
       <p><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href={SITE.cv} download>CV</a> · <a href={`mailto:${SITE.emails.primary}`}>Email</a></p>
     </footer>
   )

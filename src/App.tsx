@@ -4,13 +4,13 @@ import Gate from './Gate'
 import Nav from './Nav'
 import CaseStudy from './CaseStudy'
 import CvPrint from './CvPrint'
-import { Hero, Rows, SkillUniverse, IBRoom, Journey, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
+import JourneyPage from './JourneyPage'
+import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
+import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
 import type { Item } from './data/items'
 import type { Profile } from './data/profile'
-
 const read = <T,>(k: string, d: T) => { try { return (localStorage.getItem(k) as T) || d } catch { return d } }
-
 function useRoute() {
   const [h, setH] = useState(window.location.hash)
   useEffect(() => {
@@ -20,34 +20,36 @@ function useRoute() {
   }, [])
   return h
 }
-
 export default function App() {
   const hash = useRoute()
   const [profile, setProfile] = useState<Profile>(() => read<Profile>('lj-profile', 'ib'))
-  const [gate, setGate] = useState(() => !sessionStorage.getItem('lj-gate') && !window.location.hash.startsWith('#/p/') && !window.location.hash.startsWith('#/cv'))
+  const [gate, setGate] = useState(() => !sessionStorage.getItem('lj-gate') && parseRoute(window.location.hash).name === 'home')
   const [cat, setCat] = useState('ib')
   const [item, setItem] = useState<Item | null>(null)
-
   const choose = useCallback((p: Profile) => {
     setProfile(p)
     try { localStorage.setItem('lj-profile', p); sessionStorage.setItem('lj-gate', '1') } catch { /* storage disabled */ }
     setGate(false)
   }, [])
-
-  const caseId = hash.startsWith('#/p/') ? hash.slice(4) : ''
-  const c = caseId ? caseById(caseId) : undefined
-  const isCv = hash.startsWith('#/cv')
-  const home = !c && !isCv
-
+  const route = parseRoute(hash)
+  const c = route.name === 'case' ? caseById(route.id) : undefined
+  const isCv = route.name === 'cv'
+  const era = route.name === 'snippets' ? 0 : route.name === 'season' ? route.n : null
+  const home = !c && !isCv && era === null
   const toSection = useCallback((id: string) => {
     const run = () => (id === 'top' ? window.scrollTo({ top: 0 }) : document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
-    if (!home) { window.location.hash = '#/'; setTimeout(run, 120) } else run()
+    if (!home) {
+      window.location.hash = '#/'
+      const t0 = performance.now()
+      const poll = () => {
+        if (id === 'top' || document.getElementById(id)) run()
+        else if (performance.now() - t0 < 1500) requestAnimationFrame(poll)
+      }
+      requestAnimationFrame(poll)
+    } else run()
   }, [home])
-
-  useEffect(() => { if (home && !c) window.scrollTo(0, 0) }, [c, home])
-
+  useEffect(() => { if (home) window.scrollTo(0, 0) }, [home])
   if (isCv) return <CvPrint />
-
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
@@ -56,15 +58,18 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <AnimatePresence mode="wait">
           {c ? (
-            <motion.div key={c.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}><CaseStudy c={c} /></motion.div>
+            <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><CaseStudy c={c} /></motion.div>
+          ) : era !== null ? (
+            <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><JourneyPage era={era} /></motion.div>
           ) : (
-            <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
               <Hero profile={profile} />
               <Rows profile={profile} onOpenItem={setItem} />
               <IBRoom />
-              <SkillUniverse cat={cat} onCat={setCat} />
               <Journey />
+              <CaseCompetitions onOpenItem={setItem} />
               <Beyond onOpenItem={setItem} />
+              <SkillUniverse cat={cat} onCat={setCat} />
               <EvidenceGallery />
               <Contact />
             </motion.div>
