@@ -69,5 +69,5 @@ export const CV = {
     "National Volleyball Finalist, Atharv Ranbhoomi, IIM Indore",
     'District-level cricket representation; Aikyam Winter 2023 Champion: Cricket and Badminton',
   ],
-  contact: `${SITE.emails.primary} | ${SITE.emails.institute} | linkedin.com/in/lakshya-jain-scmhrd/ | ${SITE.city}`,
+  contact: `${SITE.emails.primary} | ${SITE.emails.institute} | ${SITE.phone.display} | linkedin.com/in/lakshya-jain-scmhrd/ | ${SITE.city}`,
 }

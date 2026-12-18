@@ -1,4 +1,4 @@
-# Items for Lakshya to confirm
+﻿# Items for Lakshya to confirm
 
 ## Discrepancies found between sources (not silently corrected)
 
@@ -16,7 +16,7 @@
 ## Choices made on your behalf
 
 - **Employer name**: Quest Profin is named everywhere (your instruction). Client, investor and location details stay removed.
-- **Phone number** is not published (your instruction).
+- **Phone number** is published (your instruction): contact section and CV.
 - **Resolved by you**: volleyball is "National Finalist"; the valuation work is described as "supported"; `melakshyajain007@gmail.com` is the primary email.
 - **Proof images**: drop files into `public/evidence/` named `vb`, `cricket`, `snap` (png/jpg/webp). Redact the SNAP ID, barcode and photo first.
 - **Client sector detail**: sectors are named; client names, locations, sizes and investor names are removed.
@@ -28,3 +28,4 @@
 - Scans of certificates (cards say "shared on request").
 - GitHub profile URL (hidden until supplied).
 - Verify "available from 10 April 2027" and "open to relocation across India" are what you want public.
+

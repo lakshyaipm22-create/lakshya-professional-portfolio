@@ -5,6 +5,7 @@ export const SITE = {
   intro:
     'MBA Finance candidate at SCMHRD Pune with a Business Analytics background. I build valuation models, benchmark peers, screen investors and turn research into investor-ready material.',
   city: 'Pune, India',
+  phone: { display: '+91 95304 87455', tel: '+919530487455' },
   linkedin: 'https://www.linkedin.com/in/lakshya-jain-scmhrd/',
   emails: {
     primary: 'melakshyajain007@gmail.com',
