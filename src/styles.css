@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #0b0b0c; --bg2: #111113; --panel: #17171a; --panel2: #1f1f23; --line: #2a2a2f;
   --text: #f4f4f5; --muted: #a6a6ad; --red: #e50914; --red2: #ff3b45; --gold: #d9a441; --steel: #5b7ea8;
   --r: 14px; --r-sm: 8px; --pad: clamp(18px, 4vw, 64px); --maxw: 1320px;
@@ -248,3 +248,15 @@ main:focus { outline: none; }
   .view-btn { max-width: 190px; } .strip li { flex-basis: 78vw; } .pn { grid-template-columns: 1fr; } .name { font-size: clamp(4.4rem, 22vw, 8rem); }
 }
 @media (max-width: 520px) { .gate-cards { gap: 10px; } .gate-card { padding: 14px 10px; } .gc-line { display: none; } .numbers, .sport-grid, .stats { grid-template-columns: 1fr 1fr; } .numbers { grid-template-columns: 1fr; } .meta-strip { grid-template-columns: 1fr; } .brand { font-size: 1.7rem; } .view-label { max-width: 110px; } }
+
+/* seasons */
+.season { margin-top: clamp(40px, 6vw, 80px); }
+.season-head { display: grid; grid-template-columns: 280px 1fr; gap: clamp(20px, 4vw, 56px); align-items: start; margin-bottom: 28px; }
+.poster, .wide, .ep-img { margin: 0; position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+.poster img, .wide img, .ep-img img { display: block; width: 100%; height: auto; }
+.poster figcaption, .wide figcaption, .ep-img figcaption { position: absolute; right: 8px; bottom: 8px; font-size: .7rem; color: #fff; background: #000a; padding: 2px 8px; border-radius: 99px; }
+.season-copy h3 { font: 400 clamp(2.6rem, 6vw, 5rem)/.95 var(--display); letter-spacing: .02em; margin: 6px 0 8px; }
+.season-copy .wide { margin-top: 20px; max-width: 560px; }
+.ep-img { margin-top: 16px; max-width: 520px; }
+@media (max-width: 760px) { .season-head { grid-template-columns: 1fr; } .poster { max-width: 240px; } .season-copy .wide { display: none; } }
+

@@ -1,4 +1,4 @@
-/** Single source of truth for contact facts and site-wide switches. Edit here, not in components. */
+﻿/** Single source of truth for contact facts and site-wide switches. Edit here, not in components. */
 export const SITE = {
   name: 'Lakshya Jain',
   tagline: 'Finance | Investment Banking | Strategy | Analytics',
@@ -13,7 +13,7 @@ export const SITE = {
   /** Leave empty until a real URL is supplied. Hidden everywhere while empty. */
   github: '',
   /** Put a portrait at public/photo.jpg and set this to './photo.jpg'. Empty shows the monogram. */
-  photo: '',
+  photo: './photo.jpeg',
   /** Employer name is shown (Quest Profin). Client and investor names are never shown. */
   showEmployerName: true,
   availability: 'Available from 10 April 2027 (MBA completes 31 March 2027)',
@@ -35,3 +35,4 @@ export const PROFILES: { id: Profile; label: string; gate?: string; blurb: strin
 
 export const mailto = (subject = 'Introduction') =>
   `mailto:${SITE.emails.primary}?cc=${SITE.emails.institute}&subject=${encodeURIComponent(subject)}`
+

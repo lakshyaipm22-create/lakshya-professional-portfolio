@@ -10,3 +10,5 @@ private/
 *.xlsx
 *.pbix
 docs-private/
+
+private/

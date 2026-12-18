@@ -205,7 +205,7 @@ W('VISUAL_STORYBOARD.md', """
 
 ## Balance
 
-Of the roughly 27 images, only about 12 should ship at first (all P1 and a few P2). More avatar images make the site feel like decoration. Start small and add later.
+Of the 28 files, only about 12 should ship at first (all P1, then the strongest P2). More avatar images make the site feel like decoration. Start small and add later.
 
 ## Alternatives to avatars
 
@@ -232,7 +232,7 @@ W('IMAGE_GENERATION_WORKFLOW.md', """
 
 ## 3. Generate scenes
 
-1. Start with P1 assets from `IMAGE_ASSET_REGISTER.md`: H1, Q1, Q2, Q3.
+1. Start with the P1 assets in `IMAGE_ASSET_REGISTER.md`: the reference sheet, then H1, Q1, Q2, Q3.
 2. For each: open a new message (or a new chat), **attach the same photographs again**, and paste the scene prompt.
 3. Generate one image at a time. Reject any image that fails the checklist in the identity guide.
 4. If the face drifts, reply: "Keep exactly the same face as the reference photographs; change only the scene."
@@ -261,6 +261,6 @@ Put the files in `public/visuals/` (or tell me their folder) and say "images are
 
 ## 7. Order of work
 
-P1 first (about 10 images), publish, then P2, then optional P3.
+P1 first (5 files), publish, then P2, then optional P3.
 """)
 print('docs written')

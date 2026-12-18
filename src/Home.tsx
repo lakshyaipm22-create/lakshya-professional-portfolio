@@ -4,7 +4,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, 
 import { SITE, mailto, type Profile } from './data/profile'
 import { ROWS, ROW_ORDER, FEATURED, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
-import { TIMELINE } from './data/timeline'
+import { TIMELINE, type Moment } from './data/timeline'
 import { EVIDENCE } from './data/evidence'
 import { caseById } from './data/cases'
 import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
@@ -251,7 +251,12 @@ export function IBRoom() {
 }
 
 /* ------------------------------------------------------------------ Timeline */
-export function Journey() {
+const SEASONS = [
+  { n: 1, title: 'The Foundations', line: 'BBA (Business Analytics), IIFT Kakinada', span: '2022 to 2025', poster: './visuals/web/season1-keyart.webp', alt: 'Illustration of Lakshya on a university campus holding a notebook, with analytics charts in the sky', wide: './visuals/web/iift-campus-walk.webp', wideAlt: 'Illustration of Lakshya walking across a green campus path' },
+  { n: 2, title: 'The Management Chapter', line: 'MBA (Finance), SCMHRD Pune', span: '2025 to 2027', poster: './visuals/web/season2-keyart.webp', alt: 'Illustration of Lakshya in a navy blazer outside a management school with a rising chart behind him' },
+]
+
+function Season({ s, moments }: { s: (typeof SEASONS)[number]; moments: Moment[] }) {
   const [active, setActive] = useState(0)
   const refs = useRef<(HTMLLIElement | null)[]>([])
   useEffect(() => {
@@ -259,10 +264,26 @@ export function Journey() {
     refs.current.forEach((r) => r && io.observe(r))
     return () => io.disconnect()
   }, [])
-  const cur = TIMELINE[active]
+  const cur = moments[active]
   return (
-    <section id="journey" className="sec journey">
-      <SectionHead kicker="Career timeline" title="The path so far" sub="Dates are from my CV and documents." />
+    <div className="season">
+      <header className="season-head">
+        <figure className="poster">
+          <img src={s.poster} alt={s.alt} width={482} height={647} loading="lazy" />
+          <figcaption>Illustrative visual</figcaption>
+        </figure>
+        <div className="season-copy">
+          <p className="kicker">Season {s.n} · {moments.length} episodes</p>
+          <h3>{s.title}</h3>
+          <p className="lede">{s.line}, {s.span}.</p>
+          {s.wide && (
+            <figure className="wide">
+              <img src={s.wide} alt={s.wideAlt} width={1200} height={930} loading="lazy" />
+              <figcaption>Illustrative visual</figcaption>
+            </figure>
+          )}
+        </div>
+      </header>
       <div className="j-grid">
         <div className="j-left" aria-hidden="true">
           <div className="j-sticky">
@@ -271,17 +292,32 @@ export function Journey() {
           </div>
         </div>
         <ol className="j-list">
-          {TIMELINE.map((m, i) => (
-            <li key={i} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
+          {moments.map((m, i) => (
+            <li key={`${m.when}-${m.title}`} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
               <p className="kicker">{m.when} · {m.kind}</p>
               <h3>{m.title}</h3>
               <p className="org">{m.org}</p>
               <p>{m.text}</p>
+              {m.img && (
+                <figure className="ep-img">
+                  <img src={m.img} alt={m.imgAlt} width={1200} height={800} loading="lazy" />
+                  <figcaption>Illustrative visual</figcaption>
+                </figure>
+              )}
               {m.caseId && <button className="link-btn" onClick={() => go(`#/p/${m.caseId}`)}>Read the case study <ArrowRight size={14} aria-hidden="true" /></button>}
             </li>
           ))}
         </ol>
       </div>
+    </div>
+  )
+}
+
+export function Journey() {
+  return (
+    <section id="journey" className="sec journey">
+      <SectionHead kicker="Career timeline" title="Two seasons, one story" sub="Dates are from my CV and documents. Pictures marked illustrative are generated scenes, not photographs of real events." />
+      {SEASONS.map((s) => <Season key={s.n} s={s} moments={TIMELINE.filter((m) => (Number(m.year) >= 2025 ? 2 : 1) === s.n)} />)}
     </section>
   )
 }

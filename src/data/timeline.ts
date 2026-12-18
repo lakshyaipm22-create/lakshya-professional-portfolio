@@ -1,9 +1,9 @@
-export interface Moment { year: string; when: string; title: string; org: string; kind: string; text: string; caseId?: string }
+export interface Moment { year: string; when: string; title: string; org: string; kind: string; text: string; caseId?: string; img?: string; imgAlt?: string }
 
 export const TIMELINE: Moment[] = [
   { year: '2019', when: '2019', title: 'Class X, 88.2%', org: 'Little Flower School, Churu (CBSE)', kind: 'Education', text: 'School years in Churu, Rajasthan.' },
   { year: '2021', when: '2021', title: 'Class XII Commerce, 92.4%', org: 'Kendriya Vidyalaya Churu (CBSE)', kind: 'Education', text: 'Commerce stream.' },
-  { year: '2022', when: '2022', title: 'Joined IIFT Kakinada', org: 'BBA (Business Analytics), 2022 to 2025', kind: 'Education', text: 'Cleared IPMAT 2022 and scored the 100th percentile in English and General Test in CUET 2022.' },
+  { year: '2022', when: '2022', title: 'Joined IIFT Kakinada', org: 'BBA (Business Analytics), 2022 to 2025', kind: 'Education', text: 'Cleared IPMAT 2022 and scored the 100th percentile in English and General Test in CUET 2022.', img: './visuals/web/iift-study.webp', imgAlt: 'Illustration of Lakshya studying statistics in a university library with a notebook and laptop' },
   { year: '2023', when: 'May to Jun 2023', title: 'Market research and strategy intern', org: 'Capital Investus, Hyderabad', kind: 'Experience', text: 'Led a 7-member team on dragon fruit market research across 20+ states.', caseId: 'capital-investus' },
   { year: '2023', when: 'Aug 2023 to Nov 2024', title: 'Project Manager', org: '180 Degrees Consulting, IIFT', kind: 'Consulting', text: 'Telehealth and behavioural strategy for a healthcare client; directed 12 consultants.', caseId: 'nafc' },
   { year: '2023', when: 'Sep 2023 to Dec 2024', title: 'President', org: 'Financial Management Association, IIFT', kind: 'Leadership', text: 'Led 22 members, delivered 15+ expert sessions, launched FinQuest.', caseId: 'fma' },
