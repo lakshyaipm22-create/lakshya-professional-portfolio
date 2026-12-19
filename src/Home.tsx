@@ -235,7 +235,13 @@ export function IBRoom() {
   const m = c.mandates![i]
   return (
     <section id="room" className="sec room">
-      <SectionHead kicker="Investment banking case-study room" title="Three mandates, one workflow" sub="Anonymised by design: sector and method are shown, client identities and documents are not." />
+      <SectionHead kicker="Core finance project" title="Quest Profin: three live capital-raising mandates" sub="The case study goes deep: ownership boundaries, mandate-by-mandate workstreams, what I did and did not do. Anonymised by design, so sectors and methods are shown and client identities are not." />
+      <ul className="scale-strip room-stats" aria-label="Quest Profin in four figures">
+        <li><b>3</b><span>live mandates</span></li>
+        <li><b>₹100 Cr+</b><span>raises supported, combined</span></li>
+        <li><b>120+</b><span>investors screened, combined</span></li>
+        <li><b>50+</b><span>IM pages contributed, combined</span></li>
+      </ul>
       <ol className="flow" aria-label="Fundraising workflow">
         {c.method.map((s, k) => (<li key={s.t}><span>{k + 1}</span><b>{s.t}</b><small>{s.d}</small></li>))}
       </ol>
@@ -257,7 +263,7 @@ export function IBRoom() {
         <ShieldCheck aria-hidden="true" />
         <p><b>Ownership, stated plainly.</b> The workstreams above were mine. Investor outreach, negotiation and deal decisions belonged to the deal team. I do not claim to have closed any raise.</p>
       </div>
-      <div className="cta"><button className="btn red" onClick={() => go('#/p/ib-internship')}>Open the full case study <ArrowRight size={18} aria-hidden="true" /></button></div>
+      <div className="cta room-cta"><button className="btn red big" onClick={() => go('#/p/ib-internship')}>Open the full case study <ArrowRight size={18} aria-hidden="true" /></button><p className="muted small">Includes ownership boundaries and per-mandate detail</p></div>
     </section>
   )
 }
