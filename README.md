@@ -8,8 +8,9 @@ This repository is independent of any other project of mine.
 
 ## What is in it
 
-- Cinematic opening and "Who's exploring?" profile gate (Finance, Investment Banking, Strategy & Consulting, All Access). A "View" menu switches between six perspectives and reorders rows.
-- Eight horizontal discovery rows (touch, arrows, keyboard), skill universe, investment banking case-study room, sticky-year career timeline, "Beyond the boardroom", evidence gallery with privacy mode, contact section.
+- JAINFLIX opening and "Who's watching?" gate with five choices (Finance, Equity Research, Consulting, Analytics, Complete Profile). A "View" menu switches between perspectives and reorders rows. A short J transition plays between pages and never blocks clicks.
+- Career journey as seasons: Snippets (`#/snippets`), Season 1 (`#/season/1`) and Season 2 (`#/season/2`), each a page of episodes linked to the case studies.
+- Horizontal discovery rows (touch, arrows, keyboard) without repeated items, a Competitions row, skill universe, investment banking project room with a deep-dive case page (ownership, workstream matrix, anonymised mandates), "Beyond the boardroom", grouped evidence gallery with privacy mode, contact section.
 - Eleven case studies at `#/p/<id>` with the twelve required sections, charts built from the source reports, and clear attribution (individual, team, co-authored).
 - CV download (`public/Lakshya_Jain_CV.pdf`, generated from the same data) and a printable CV at `#/cv`.
 - Reduced-motion support, skip link, keyboard-operable tabs and dialogs, Open Graph card, JSON-LD.
@@ -28,7 +29,8 @@ Browser QA and assets (need Python + Playwright and Edge or Chrome installed):
 
 ```bash
 npm run build && npm run preview &
-python scripts/qa.py            # screenshots, console errors, overflow, interactions
+python scripts/qa.py            # screenshots, console errors, overflow, interactions, journey routes
+python scripts/shots_overhaul.py  # gate, intro, transition, journey, IB, competitions, evidence shots to qa-shots/overhaul/
 python scripts/make_assets.py   # regenerates the CV PDF and og.png
 ```
 

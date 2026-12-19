@@ -53,6 +53,23 @@ with sync_playwright() as p:
     for cid in ['ib-internship','cg-power','valuation-dcf','emh-crypto','fintrinsic','cfa-buddy','catalytics','reach','capital-investus','fma','nafc']:
         page.goto(BASE + f'#/p/{cid}'); page.wait_for_selector('.case h1', timeout=4000)
         if page.locator('.case h1').inner_text().strip() == '': problems.append(f'empty case {cid}')
+    # journey pages render
+    for route, sel in [('#/snippets', '.jp'), ('#/season/1', '.jp'), ('#/season/2', '.jp')]:
+        page.goto(BASE + route); page.wait_for_selector(sel, timeout=4000)
+        if page.locator('.jp h1').count() == 0 or page.locator('.jp-rail > *').count() == 0: problems.append(f'journey page empty {route}')
+        w = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
+        if w[0] > w[1] + 1: problems.append(f'{route}: horizontal overflow {w}')
+    # transition overlay never blocks clicks (click straight after a route change)
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(1000)
+    page.evaluate("location.hash = '#/snippets'"); page.wait_for_selector('.jp')
+    if page.locator('.route-veil').count():
+        if page.evaluate("getComputedStyle(document.querySelector('.route-veil')).pointerEvents") != 'none': problems.append('route veil blocks pointer events')
+    page.click('.jp .back'); page.wait_for_selector('.hero', timeout=3000)
+    page.wait_for_timeout(1000)
+    # competitions section and evidence groups
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(300)
+    if page.locator('#competitions .card').count() == 0: problems.append('competitions section has no cards')
+    if page.locator('#evidence .ev-group').count() < 2: problems.append('evidence groups missing')
     # every nav item scrolls
     page.goto(BASE + '#/'); page.wait_for_selector('.hero')
     for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Beyond', 'Skills', 'Evidence', 'Contact']:
