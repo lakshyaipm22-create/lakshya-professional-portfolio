@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Landmark, LineChart, Compass, Layers, BarChart3 } from 'lucide-react'
 import { SITE, type Profile } from './data/profile'
@@ -16,6 +16,8 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
   const reduce = useReducedMotion()
   const [phase, setPhase] = useState<'intro' | 'pick'>(reduce ? 'pick' : 'intro')
   const [chosen, setChosen] = useState<Profile | null>(null)
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => { root.current?.querySelector<HTMLElement>(phase === 'pick' ? '.gate-card' : '.gate-intro')?.focus() }, [phase])
   useEffect(() => {
     if (phase !== 'intro') return
     const t = setTimeout(() => setPhase('pick'), 3100)
@@ -34,7 +36,7 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
     setTimeout(() => onPick(p), reduce ? 0 : 650)
   }
   return (
-    <motion.div className="gate" role="dialog" aria-modal="true" aria-label="Choose how to explore this portfolio" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+    <motion.div ref={root} className="gate" role="dialog" aria-modal="true" aria-label="Choose how to explore this portfolio" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
       <div className="gate-glow" aria-hidden="true" />
       {phase === 'intro' ? (
         <button className="gate-intro" onClick={() => setPhase('pick')} aria-label="Continue">

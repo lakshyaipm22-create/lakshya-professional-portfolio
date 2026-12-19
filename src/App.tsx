@@ -50,14 +50,15 @@ export default function App() {
     } else run()
   }, [home])
   useEffect(() => { if (home) window.scrollTo(0, 0) }, [home])
+  const locked = gate && home
   if (isCv) return <CvPrint />
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <AnimatePresence>{gate && home && <Gate key="gate" onPick={choose} />}</AnimatePresence>
       <Transition routeKey={routeKey(route)} />
-      <Nav profile={profile} onProfile={choose} onSection={toSection} home={home} />
-      <main id="main" tabIndex={-1}>
+      <div inert={locked}><Nav profile={profile} onProfile={choose} onSection={toSection} home={home} /></div>
+      <main id="main" tabIndex={-1} inert={locked}>
         <AnimatePresence mode="wait">
           {c ? (
             <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><CaseStudy c={c} /></motion.div>

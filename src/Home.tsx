@@ -52,7 +52,7 @@ export function Hero({ profile }: { profile: Profile }) {
           </div>
         </div>
         <motion.div className="portrait" style={{ y: y2 }}>
-          <Tilt>
+          <Tilt max={3.5}>
             <div className="frame">
               {SITE.photo ? <img src={SITE.photo} alt="Lakshya Jain" width={420} height={520} /> : <div className="mono" aria-hidden="true">LJ</div>}
               <div className="frame-cap"><strong>Lakshya Jain</strong><span>Pune, India</span></div>
@@ -248,11 +248,18 @@ export function IBRoom() {
       <div className="room-grid">
         <div className="tabs" role="tablist" aria-label="Mandates">
           {c.mandates!.map((x, k) => (
-            <button key={x.sector} role="tab" aria-selected={k === i} className={k === i ? 'on' : ''} onClick={() => setI(k)}><small>Mandate {k + 1}</small>{x.sector}</button>
+            <button key={x.sector} role="tab" id={`mandate-tab-${k}`} aria-selected={k === i} aria-controls="mandate-panel" tabIndex={k === i ? 0 : -1} className={k === i ? 'on' : ''} onClick={() => setI(k)} onKeyDown={(e) => {
+              const last = c.mandates!.length - 1
+              const n = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i === last ? 0 : i + 1) : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i === 0 ? last : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1
+              if (n < 0) return
+              e.preventDefault()
+              setI(n)
+              setTimeout(() => document.getElementById(`mandate-tab-${n}`)?.focus(), 0)
+            }}><small>Mandate {k + 1}</small>{x.sector}</button>
           ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={i} className="panel" role="tabpanel" initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+          <motion.div key={i} id="mandate-panel" className="panel" role="tabpanel" aria-labelledby={`mandate-tab-${i}`} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
             <p className="lede-sm">{m.summary}</p>
             <h4>What I did</h4>
             <ul className="ticks">{m.did.map((d) => <li key={d}>{d}</li>)}</ul>

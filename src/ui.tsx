@@ -20,18 +20,16 @@ export function Count({ value }: { value: string }) {
   return <span ref={ref} aria-label={value}>{text}</span>
 }
 
-/** 3D tilt wrapper. Disabled for coarse pointers and reduced motion. */
-export function Tilt({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** 3D tilt wrapper. Only active for a precise hovering pointer and without reduced motion. */
+export function Tilt({ children, className = '', max = 9 }: { children: ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const move = (e: MouseEvent) => {
-    if (reduce || !ref.current || window.matchMedia('(pointer: coarse)').matches) return
+    if (reduce || !ref.current || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const r = ref.current.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width - 0.5
     const y = (e.clientY - r.top) / r.height - 0.5
-    ref.current.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg) translateZ(0)`
-    ref.current.style.setProperty('--mx', `${(x + 0.5) * 100}%`)
-    ref.current.style.setProperty('--my', `${(y + 0.5) * 100}%`)
+    ref.current.style.transform = `perspective(900px) rotateY(${x * max}deg) rotateX(${-y * max}deg) translateZ(0)`
   }
   const leave = () => { if (ref.current) ref.current.style.transform = '' }
   return <div ref={ref} className={`tilt ${className}`} onMouseMove={move} onMouseLeave={leave}>{children}</div>
