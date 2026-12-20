@@ -552,7 +552,7 @@ export const CASES: Case[] = [
     role: 'Project Manager',
     scope: 'Team',
     scopeNote: 'I led a 3-member project team and directed a 12-member consulting team.',
-    context: 'A healthcare-sector client of 180 Degrees Consulting, the world\'s largest student-led consultancy for non-profit organisations, referred to here as NAFC as in the engagement.',
+    context: 'NAFC (the National Association for Continence), a healthcare-sector client of 180 Degrees Consulting, the world\'s largest student-led consultancy for non-profit organisations.',
     problem: 'Which telehealth and behavioural strategy, partnerships and growth avenues fit the client?',
     objective: 'Deliver a strategy with partnership recommendations and growth avenues.',
     responsibilities: [
