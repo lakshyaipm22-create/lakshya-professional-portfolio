@@ -39,13 +39,23 @@ export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
   iift: [LOGOS.iift],
   'sports-comm': [LOGOS.sports],
 }
-/** First matching organisation logo for a timeline moment's title and organisation text. */
-export function logoForMoment(title: string, org: string): OrgLogo | undefined {
+/** Every matching organisation logo for a timeline moment's title and organisation text, client first. */
+export function logosForMoment(title: string, org: string): OrgLogo[] {
   const t = `${title} ${org}`
-  if (/180 Degrees/i.test(t)) return LOGOS.dc180
-  if (/Financial Management Association|\bFMA\b/.test(t)) return LOGOS.fma
-  if (/Quest Profin/i.test(t)) return LOGOS.quest
-  if (/SCMHRD/.test(t)) return LOGOS.scmhrd
-  if (/IIFT/.test(t)) return LOGOS.iift
-  return undefined
+  const out: OrgLogo[] = []
+  if (/\bNAFC\b|National Association for Continence/i.test(t)) out.push(LOGOS.nafc)
+  if (/180 Degrees/i.test(t)) out.push(LOGOS.dc180)
+  if (/Financial Management Association|\bFMA\b/.test(t)) out.push(LOGOS.fma)
+  if (/Quest Profin/i.test(t)) out.push(LOGOS.quest)
+  if (/SCMHRD/.test(t)) out.push(LOGOS.scmhrd)
+  if (/IIFT/.test(t)) out.push(LOGOS.iift)
+  if (/Capital Investus/i.test(t)) out.push(LOGOS.capinv)
+  if (/Reach Career Mentoring/i.test(t)) out.push(LOGOS.reach)
+  if (/Catalytics Datum/i.test(t)) out.push(LOGOS.catalytics)
+  if (/CG Power/i.test(t)) out.push(LOGOS.cgPower)
+  return out
+}
+/** First matching organisation logo, kept for callers that only show one mark. */
+export function logoForMoment(title: string, org: string): OrgLogo | undefined {
+  return logosForMoment(title, org)[0]
 }

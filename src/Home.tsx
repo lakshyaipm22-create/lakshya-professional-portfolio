@@ -9,7 +9,7 @@ import { COMPETITIONS } from './data/competitions'
 import { EVIDENCE, EVIDENCE_GROUPS } from './data/evidence'
 import { caseById } from './data/cases'
 import { OrgLogos } from './OrgLogos'
-import { LOGOS, ITEM_LOGOS, logoForMoment } from './data/logos'
+import { LOGOS, ITEM_LOGOS, logosForMoment } from './data/logos'
 import { V } from './data/visuals'
 import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
 
@@ -318,7 +318,7 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
             <li key={`${m.when}-${m.title}`} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
               <p className="kicker">{m.when} · {m.kind}</p>
               <h3>{m.title}</h3>
-              {(() => { const lg = logoForMoment(m.title, m.org); return lg ? <div className="org-line"><OrgLogos logos={[lg]} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
+              {(() => { const lg = logosForMoment(m.title, m.org); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
               <p>{m.text}</p>
               {m.img && (
                 <figure className="ep-img">
