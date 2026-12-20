@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Mail, ShieldCheck, Users, User } from 'lucide-re
 import { CASES, type Case } from './data/cases'
 import { mailto } from './data/profile'
 import { Count, EvidenceSlot, go } from './ui'
+import { OrgLogos } from './OrgLogos'
+import { CASE_LOGOS } from './data/logos'
 
 const Chart = lazy(() => import('./Charts'))
 
@@ -37,6 +39,7 @@ export default function CaseStudy({ c }: { c: Case }) {
     <article className="case">
       <header className="case-hero">
         <button className="back" onClick={() => go('#/')}><ArrowLeft size={16} aria-hidden="true" /> All work</button>
+        {CASE_LOGOS[c.id] && <OrgLogos logos={CASE_LOGOS[c.id]} />}
         <p className="kicker">{c.kicker}</p>
         <h1>{c.title}</h1>
         <dl className="meta-strip">

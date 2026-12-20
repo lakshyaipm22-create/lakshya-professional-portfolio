@@ -351,3 +351,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .detail[open]::backdrop { animation: detail-fade .18s ease-out; }
 @keyframes detail-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 @keyframes detail-fade { from { opacity: 0; } }
+/* Organisation logo chips: same chip as .logo-chip, width follows the logo's shape */
+.logo-chip.org-chip { width: auto; min-width: 56px; max-width: 224px; }
+.logo-chip.org-chip img { height: auto; width: auto; max-height: 40px; max-width: 200px; }
+.org-logos { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.case-hero > .org-logos { display: flex; margin: 18px 0 14px; }
+.org-line { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; } .org-line .org { margin: 0; } .org-line .logo-chip { height: 44px; min-width: 44px; padding: 6px; } .org-line .logo-chip img { max-height: 32px; max-width: 120px; }
+.room > .org-logos { margin-bottom: 14px; }
+.detail-in > .org-logos { margin-bottom: 12px; }

@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { TIMELINE, ERAS, eraOf, type Era } from './data/timeline'
 import { byId } from './data/items'
 import { go } from './ui'
+import { OrgLogos } from './OrgLogos'
+import { logoForMoment } from './data/logos'
 
 const NAV: Record<Era, string> = { 0: '#/snippets', 1: '#/season/1', 2: '#/season/2' }
 
@@ -37,7 +39,7 @@ export default function JourneyPage({ era }: { era: Era }) {
               <div className="jp-body">
                 <p className="kicker">Episode {i + 1} · {m.when} · {m.kind}</p>
                 <h2>{m.title}</h2>
-                <p className="org">{m.org}</p>
+                {(() => { const lg = logoForMoment(m.title, m.org); return lg ? <div className="org-line"><OrgLogos logos={[lg]} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
                 <p>{m.text}</p>
                 {it?.stat && <p className="detail-stat"><b>{it.stat.v}</b> {it.stat.l}</p>}
                 {facts.length > 0 && <ul className="ticks">{facts.map((f) => <li key={f}>{f}</li>)}</ul>}

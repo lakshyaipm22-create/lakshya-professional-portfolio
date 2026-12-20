@@ -8,6 +8,8 @@ import { TIMELINE, ERAS, eraOf, type Moment, type EraDef } from './data/timeline
 import { COMPETITIONS } from './data/competitions'
 import { EVIDENCE, EVIDENCE_GROUPS } from './data/evidence'
 import { caseById } from './data/cases'
+import { OrgLogos } from './OrgLogos'
+import { LOGOS, ITEM_LOGOS, logoForMoment } from './data/logos'
 import { V } from './data/visuals'
 import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
 
@@ -172,6 +174,7 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
       {item && (
         <div className="detail-in">
           <button className="x" onClick={onClose} aria-label="Close"><X /></button>
+          {ITEM_LOGOS[item.id] && <OrgLogos logos={ITEM_LOGOS[item.id]} />}
           <p className="kicker">{item.meta}</p>
           <h3 id="detail-title">{item.title}</h3>
           <p className="muted">{item.sub}</p>
@@ -235,6 +238,7 @@ export function IBRoom() {
   const m = c.mandates![i]
   return (
     <section id="room" className="sec room">
+      <OrgLogos logos={[LOGOS.quest]} />
       <SectionHead kicker="Core finance project" title="Quest Profin: three live capital-raising mandates" sub="The case study goes deep: ownership boundaries, mandate-by-mandate workstreams, what I did and did not do. Anonymised by design, so sectors and methods are shown and client identities are not." />
       <ul className="scale-strip room-stats" aria-label="Quest Profin in four figures">
         <li><b>3</b><span>live mandates</span></li>
@@ -314,7 +318,7 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
             <li key={`${m.when}-${m.title}`} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
               <p className="kicker">{m.when} · {m.kind}</p>
               <h3>{m.title}</h3>
-              <p className="org">{m.org}</p>
+              {(() => { const lg = logoForMoment(m.title, m.org); return lg ? <div className="org-line"><OrgLogos logos={[lg]} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
               <p>{m.text}</p>
               {m.img && (
                 <figure className="ep-img">
