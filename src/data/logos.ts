@@ -8,7 +8,6 @@ export interface OrgLogo { src: string; alt: string }
 const L = (file: string, alt: string): OrgLogo => ({ src: `./logos/${file}`, alt })
 export const LOGOS = {
   dc180: L('180dc.png', '180 Degrees Consulting logo'),
-  nafc: L('nafc.png', 'National Association for Continence logo'),
   quest: L('quest-profin.png', 'Quest Profin Advisor logo'),
   capinv: L('capital-investus.png', 'Capital Investus logo'),
   catalytics: L('catalytics.png', 'Catalytics Datum logo'),
@@ -28,7 +27,7 @@ export const CASE_LOGOS: Record<string, OrgLogo[]> = {
   reach: [LOGOS.reach],
   'capital-investus': [LOGOS.capinv],
   fma: [LOGOS.fma],
-  nafc: [LOGOS.nafc, LOGOS.dc180],
+  nafc: [LOGOS.dc180],
 }
 /** Logos for the item detail dialog. */
 export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
