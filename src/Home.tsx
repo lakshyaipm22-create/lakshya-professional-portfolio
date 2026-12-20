@@ -311,6 +311,7 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
           <div className="j-sticky">
             <AnimatePresence mode="popLayout"><motion.div key={cur.year} className="j-year" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.3 }}>{cur.year}</motion.div></AnimatePresence>
             <p>{cur.when}</p>
+            <div className="j-rail">{moments.map((m, i) => <span key={`${m.when}-${m.title}`} className={i <= active ? 'on' : ''} />)}</div>
           </div>
         </div>
         <ol className="j-list">
@@ -318,7 +319,7 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
             <li key={`${m.when}-${m.title}`} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
               <p className="kicker">{m.when} · {m.kind}</p>
               <h3>{m.title}</h3>
-              {(() => { const lg = logosForMoment(m.title, m.org); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
+              {(() => { const lg = m.logos ?? logosForMoment(m.title, m.org, m.text); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
               <p>{m.text}</p>
               {m.img && (
                 <figure className="ep-img">

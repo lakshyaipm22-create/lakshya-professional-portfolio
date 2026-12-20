@@ -173,6 +173,9 @@ main:focus { outline: none; }
 .j-sticky { position: sticky; top: 120px; }
 .j-year { font: 400 clamp(6rem, 16vw, 14rem)/.85 var(--display); color: var(--red); }
 .j-sticky p { color: var(--muted); font-size: 1.1rem; }
+.j-rail { display: flex; gap: 4px; margin-top: 28px; max-width: 260px; }
+.j-rail span { flex: 1; height: 3px; border-radius: 2px; background: var(--line); transition: background .3s; }
+.j-rail span.on { background: var(--red); }
 .j-list li { padding: 34px 0 34px 26px; border-left: 2px solid var(--line); opacity: .45; transition: opacity .3s, border-color .3s; min-height: 160px; }
 .j-list li.on { opacity: 1; border-left-color: var(--red); }
 .j-list h3 { font: 400 clamp(1.8rem, 3vw, 2.5rem)/1.05 var(--display); letter-spacing: .02em; margin: 6px 0 2px; } .org { color: var(--red2); font-weight: 600; margin-bottom: 6px; }
@@ -257,7 +260,7 @@ main:focus { outline: none; }
   .u-list { grid-auto-flow: column; overflow-x: auto; grid-auto-columns: max-content; } .u-list button { border-left: 0; border-bottom: 3px solid transparent; gap: 8px; } .u-list button.on { border-bottom-color: var(--red); }
   .tabs { grid-auto-flow: row; }
   .j-sticky { position: sticky; top: 64px; z-index: 5; background: var(--bg); padding: 8px 0; display: flex; gap: 14px; align-items: baseline; } .j-year { font-size: 4.2rem; }
-  .j-list li { min-height: 0; padding-block: 22px; } .j-left { display: block; }
+  .j-list li { min-height: 0; padding-block: 22px; } .j-left { display: block; } .j-rail { display: none; }
   .view-btn { max-width: 190px; } .strip li { flex-basis: 78vw; } .pn { grid-template-columns: 1fr; } .name { font-size: clamp(4.4rem, 22vw, 8rem); }
 }
 @media (max-width: 520px) { .gate-cards { gap: 10px; } .gc-line { font-size: .8rem; } .gc-title { font-size: 1.35rem; } .gate-all .gc-ava { width: 64px; } .gate-all .gc-title { font-size: 1.7rem; } .gate-all .gc-line { font-size: .85rem; } .numbers, .sport-grid, .stats { grid-template-columns: 1fr 1fr; } .numbers { grid-template-columns: 1fr; } .meta-strip { grid-template-columns: 1fr; } .brand { font-size: 1.7rem; } .view-label { max-width: 110px; } }

@@ -39,7 +39,7 @@ export default function JourneyPage({ era }: { era: Era }) {
               <div className="jp-body">
                 <p className="kicker">Episode {i + 1} · {m.when} · {m.kind}</p>
                 <h2>{m.title}</h2>
-                {(() => { const lg = logosForMoment(m.title, m.org); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
+                {(() => { const lg = m.logos ?? logosForMoment(m.title, m.org, m.text); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
                 <p>{m.text}</p>
                 {it?.stat && <p className="detail-stat"><b>{it.stat.v}</b> {it.stat.l}</p>}
                 {facts.length > 0 && <ul className="ticks">{facts.map((f) => <li key={f}>{f}</li>)}</ul>}

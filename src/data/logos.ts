@@ -1,7 +1,8 @@
 /**
  * Organisation and client logos, shown beside the organisation name for identification.
  * Files live under public/logos/. Trademarks belong to their owners.
- * Sources: logo files supplied by the site owner (2026).
+ * Sources: logo files supplied by the site owner (2026), including ndim.png (NDIM Anusandhaan).
+ * Competition and CFA logos (tvs, lnt, iitb, reliance, cfa) are the files sourced in competitions.ts.
  * The FMA mark used is the IIFT chapter badge ("Financial Management Association, Indian Institute of Foreign Trade").
  */
 export interface OrgLogo { src: string; alt: string }
@@ -18,6 +19,12 @@ export const LOGOS = {
   scmhrd: L('scmhrd.png', 'SCMHRD, Pune logo'),
   sports: L('sports-committee.png', 'SCMHRD Sports Committee logo'),
   reach: L('reach.png', 'Reach Career Mentoring logo'),
+  ndim: L('ndim.png', 'NDIM Anusandhaan logo'),
+  tvs: L('tvs.svg', 'TVS Credit logo'),
+  lnt: L('lnt.svg', 'Larsen & Toubro logo'),
+  iitb: L('iitb.svg', 'IIT Bombay logo'),
+  reliance: L('reliance.png', 'Reliance Industries logo'),
+  cfa: L('cfa.svg', 'CFA Institute logo'),
 }
 /** Logos for each case study header, client first. */
 export const CASE_LOGOS: Record<string, OrgLogo[]> = {
@@ -29,6 +36,7 @@ export const CASE_LOGOS: Record<string, OrgLogo[]> = {
   'capital-investus': [LOGOS.capinv],
   fma: [LOGOS.fma],
   nafc: [LOGOS.nafc, LOGOS.dc180],
+  'emh-crypto': [LOGOS.ndim],
 }
 /** Logos for the item detail dialog. */
 export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
@@ -39,10 +47,11 @@ export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
   iift: [LOGOS.iift],
   'sports-comm': [LOGOS.sports],
 }
-/** Every matching organisation logo for a timeline moment's title and organisation text, client first. */
-export function logosForMoment(title: string, org: string): OrgLogo[] {
-  const t = `${title} ${org}`
+/** Every matching organisation logo for a timeline moment's title, organisation and body text, client first. */
+export function logosForMoment(title: string, org: string, text = ''): OrgLogo[] {
+  const t = `${title} ${org} ${text}`
   const out: OrgLogo[] = []
+  if (/CG Power/i.test(t)) out.push(LOGOS.cgPower)
   if (/\bNAFC\b|National Association for Continence/i.test(t)) out.push(LOGOS.nafc)
   if (/180 Degrees/i.test(t)) out.push(LOGOS.dc180)
   if (/Financial Management Association|\bFMA\b/.test(t)) out.push(LOGOS.fma)
@@ -52,10 +61,11 @@ export function logosForMoment(title: string, org: string): OrgLogo[] {
   if (/Capital Investus/i.test(t)) out.push(LOGOS.capinv)
   if (/Reach Career Mentoring/i.test(t)) out.push(LOGOS.reach)
   if (/Catalytics Datum/i.test(t)) out.push(LOGOS.catalytics)
-  if (/CG Power/i.test(t)) out.push(LOGOS.cgPower)
+  if (/CFA Institute|CFA Research Challenge/.test(t)) out.push(LOGOS.cfa)
+  if (/NDIM/.test(t)) out.push(LOGOS.ndim)
   return out
 }
 /** First matching organisation logo, kept for callers that only show one mark. */
-export function logoForMoment(title: string, org: string): OrgLogo | undefined {
-  return logosForMoment(title, org)[0]
+export function logoForMoment(title: string, org: string, text = ''): OrgLogo | undefined {
+  return logosForMoment(title, org, text)[0]
 }
