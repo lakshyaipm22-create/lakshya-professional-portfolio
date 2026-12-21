@@ -376,7 +376,7 @@ export const CASES: Case[] = [
     role: 'Product owner and builder, directing AI coding agents',
     scope: 'Individual',
     scopeNote: `Built while preparing for CFA Level I, which I passed in August 2026 with a score of ${CFA_SCORE}.`,
-    context: 'Level I candidates juggle question banks, flashcards, formula sheets and revision plans across separate tools.',
+    context: 'CFA Level I candidates usually split their study across question banks, flashcards, formula sheets and revision plans in separate tools. CFA Buddy puts these in one app, with every one of its 1,500+ questions tagged High, Medium or Low confidence.',
     problem: 'Study time is lost to switching tools and to not knowing which topics are weak.',
     objective: 'One app for practice, confidence tracking, mock exams, spaced repetition and revision planning.',
     responsibilities: [

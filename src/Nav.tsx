@@ -8,8 +8,8 @@ export const SECTIONS = [
   { id: 'journey', label: 'Journey' },
   { id: 'competitions', label: 'Competitions' },
   { id: 'beyond', label: 'Beyond' },
-  { id: 'skills', label: 'Skills' },
   { id: 'evidence', label: 'Evidence' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -51,7 +51,7 @@ export default function Nav({ profile, onProfile, onSection, home }: { profile: 
   return (
     <header className="nav">
       <div className="progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
-      <a className="brand" href="#/" onClick={(e) => { e.preventDefault(); pick('top') }} aria-label="Lakshya Jain, home">LJ<span>.</span></a>
+      <a className="brand" href="#/" onClick={(e) => { e.preventDefault(); pick('top') }} aria-label="JAINFLIX, Lakshya Jain, home">JAINFLIX</a>
       <nav className={`nav-links ${open ? 'open' : ''}`} aria-label="Primary">
         {SECTIONS.map((s) => (
           <button key={s.id} className={active === s.id ? 'on' : ''} onClick={() => pick(s.id)} aria-current={active === s.id ? 'true' : undefined}>{s.label}</button>
