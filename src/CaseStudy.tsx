@@ -5,6 +5,7 @@ import { mailto } from './data/profile'
 import { Count, EvidenceSlot, go } from './ui'
 import { OrgLogos } from './OrgLogos'
 import { CASE_LOGOS } from './data/logos'
+import CaseLab, { LAB } from './CaseLab'
 
 const Chart = lazy(() => import('./Charts'))
 
@@ -35,6 +36,19 @@ export default function CaseStudy({ c }: { c: Case }) {
       </figure>
     )
   }
+  const foot = (
+    <>
+        {c.confidential && <p className="conf"><ShieldCheck size={18} aria-hidden="true" /> {c.confidential}</p>}
+    
+        <div className="case-cta">
+          <a className="btn red" href={mailto(`About: ${c.title}`)}><Mail size={18} aria-hidden="true" /> Discuss this work</a>
+        </div>
+        <div className="pn">
+          <button onClick={() => go(`#/p/${prev.id}`)}><small>Previous</small>{prev.title}</button>
+          <button onClick={() => go(`#/p/${next.id}`)} className="r"><small>Next</small>{next.title} <ArrowRight size={16} aria-hidden="true" /></button>
+        </div>
+    </>
+  )
   return (
     <article className="case">
       <header className="case-hero">
@@ -51,6 +65,7 @@ export default function CaseStudy({ c }: { c: Case }) {
         <p className="scope-note">{c.scopeNote}</p>
       </header>
 
+      {LAB.has(c.id) ? <CaseLab c={c} fig={fig} foot={foot} /> : (
       <div className="case-body">
         <nav className="toc" aria-label="Case study sections">
           {TOC.map(([id, l]) => <button key={id} onClick={() => jump(id)}>{l}</button>)}
@@ -142,17 +157,10 @@ export default function CaseStudy({ c }: { c: Case }) {
 
           <section id="s-learnings"><h2>Key learnings</h2><ul className="ticks">{c.learnings.map((l) => <li key={l}>{l}</li>)}</ul></section>
 
-          {c.confidential && <p className="conf"><ShieldCheck size={18} aria-hidden="true" /> {c.confidential}</p>}
-
-          <div className="case-cta">
-            <a className="btn red" href={mailto(`About: ${c.title}`)}><Mail size={18} aria-hidden="true" /> Discuss this work</a>
-          </div>
-          <div className="pn">
-            <button onClick={() => go(`#/p/${prev.id}`)}><small>Previous</small>{prev.title}</button>
-            <button onClick={() => go(`#/p/${next.id}`)} className="r"><small>Next</small>{next.title} <ArrowRight size={16} aria-hidden="true" /></button>
-          </div>
+          {foot}
         </div>
       </div>
+      )}
     </article>
   )
 }
