@@ -16,7 +16,7 @@ const base: Evidence[] = [
   { id: 'snap', title: 'SNAP 2024 score card: 99.5914 percentile', issuer: 'Symbiosis International', date: 'Dec 2024', kind: 'Score card', note: 'Overall percentile 99.5914.' },
   { id: 'emh', title: 'Analyzing Efficient Market Hypothesis in Crypto Currency Market', issuer: 'NDIM Anusandhaan', date: 'Dec 2024', kind: 'Publication', note: 'Full text on request.' },
   { id: 'cg', title: 'Equity Research Report: CG Power & Industrial Solutions', issuer: 'SCMHRD team of five', date: '23 Jul 2026', kind: 'Report', note: 'Built from public information; full report on request.' },
-  { id: 'cfa', title: 'CFA Level I result', issuer: 'CFA Institute', date: 'Aug 2026', kind: 'Certificate', note: `Score: ${CFA_SCORE}. Verifiable with the CFA Institute on request.` },
+  { id: 'cfa', title: 'CFA Level I result', issuer: 'CFA Institute', date: 'Aug 2026', kind: 'Certificate', note: `Score: ${CFA_SCORE}. Exact score line masked in the image; verifiable with the CFA Institute on request.` },
 ]
 
 export const EVIDENCE: Evidence[] = base.map((e) => ({ ...e, src: byName[e.id] }))

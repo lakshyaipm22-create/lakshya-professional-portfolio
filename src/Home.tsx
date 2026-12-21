@@ -403,7 +403,7 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
 export function EvidenceGallery() {
   return (
     <section id="evidence" className="sec">
-      <SectionHead kicker="Evidence" title="Certificates and publications" sub="The documents themselves, shown as issued. ID numbers, serial numbers, e-mail addresses and a parent's name are masked." />
+      <SectionHead kicker="Evidence" title="Certificates and publications" sub="The documents themselves, shown as issued. ID numbers, serial numbers, the exact CFA score line, e-mail addresses and a parent's name are masked." />
 
       {EVIDENCE_GROUPS.map((g, gi) => (
         <div key={g.id} className="ev-group">

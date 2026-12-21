@@ -11,6 +11,7 @@ import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, E
 import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
 import type { Item } from './data/items'
+import { PROFILES } from './data/profile'
 import type { Profile } from './data/profile'
 const read = <T,>(k: string, d: T) => { try { return (localStorage.getItem(k) as T) || d } catch { return d } }
 function useRoute() {
@@ -24,7 +25,7 @@ function useRoute() {
 }
 export default function App() {
   const hash = useRoute()
-  const [profile, setProfile] = useState<Profile>(() => read<Profile>('lj-profile', 'ib'))
+  const [profile, setProfile] = useState<Profile>(() => { const v = read<string>('lj-profile', 'ib'); return PROFILES.some((p) => p.id === v) ? (v as Profile) : 'ib' })
   const [gate, setGate] = useState(() => !sessionStorage.getItem('lj-gate') && parseRoute(window.location.hash).name === 'home')
   const [cat, setCat] = useState('ib')
   const [item, setItem] = useState<Item | null>(null)

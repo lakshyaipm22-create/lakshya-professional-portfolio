@@ -427,3 +427,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .tp-step button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-weight: 600; } .tp-step button:disabled { opacity: .35; } .tp-step span { color: var(--muted); font-size: .9rem; }
 .tp-cta { margin-top: 48px; }
 @media (max-width: 760px) { .tp-stats { grid-template-columns: 1fr; } .tp-blocks { grid-template-columns: 1fr; } .tp-step button { padding: 0 10px; font-size: .88rem; } }
+
+/* Touch targets: at least 44px tall on touch screens */
+@media (pointer: coarse), (max-width: 600px) {
+  .back, .link-btn, .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+}
