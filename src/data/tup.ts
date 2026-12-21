@@ -154,7 +154,7 @@ export const TUP_PITCH: PitchSection[] = [
       { v: '₹69.3 lakh', l: 'year 1 revenue (projected)' },
       { v: '₹20.2 crore', l: 'year 5 revenue (projected)' },
       { v: '~40 months', l: 'payback period per machine, or about 3 years 4 months' },
-      { v: '₹1.59 crore', l: 'total NPV at 12% (1,59,15,62,626)' },
+      { v: '₹159 crore', l: 'total NPV at 12% (1,59,15,62,626)' },
     ],
     blocks: [
       { title: 'Revenue model, year 1', items: ['Monitoring and extraction revenue of ₹56,16,000 and biomass monetisation of ₹13,15,200, which together equal the ₹69,31,200 shown as year 1 revenue in the projections.', 'Pricing: monitoring ₹3,000 plus cleaning ₹6,000 per acre a month, assuming six cycles a year; algae sold at ₹4 per kg.', 'Effort-based pricing uses an Extraction Difficulty Index of biomass thickness, accessibility and safety, assumed at 2.'] },
