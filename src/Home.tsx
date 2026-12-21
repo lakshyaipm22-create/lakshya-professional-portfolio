@@ -12,7 +12,7 @@ import { caseById } from './data/cases'
 import { OrgLogos } from './OrgLogos'
 import { LOGOS, ITEM_LOGOS, logosForMoment } from './data/logos'
 import { V } from './data/visuals'
-import { Count, Tilt, SectionHead, go, EvidenceSlot } from './ui'
+import { Count, Tilt, SectionHead, go, EvidenceSlot, Lightbox } from './ui'
 
 const PITCH: Record<Profile, string> = {
   ib: 'Valuation, peer benchmarking and investor targeting for private capital raises.',
@@ -24,10 +24,10 @@ const PITCH: Record<Profile, string> = {
 }
 
 const STATS = [
-  { v: '3', l: 'PE fundraising mandates', n: '₹100 Cr+ combined' },
+  { v: '3', l: 'PE fundraising mandates', n: '₹100 Cr+ combined', proof: 'Read the case', to: '#/p/ib-internship' },
   { v: '120+', l: 'investors screened', n: 'combined across mandates' },
   { v: '10+', l: 'peers benchmarked', n: 'growth, margins, multiples' },
-  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900 max' },
+  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900 max', proof: 'See the result', to: 'ev-cfa' },
 ]
 
 /* ------------------------------------------------------------------ Hero */
@@ -66,7 +66,7 @@ export function Hero({ profile }: { profile: Profile }) {
       <ul className="stats" aria-label="Verified career statistics">
         {STATS.map((s, i) => (
           <motion.li key={s.l} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-            <b><Count value={s.v} /></b><span>{s.l}</span><small>{s.n}</small>
+            <b><Count value={s.v} /></b><span>{s.l}</span><small>{s.n}</small>{s.proof && s.to && <a className="proof" href={s.to.startsWith('#') ? s.to : '#evidence'} onClick={(e) => { e.preventDefault(); if (s.to!.startsWith('#')) go(s.to!); else document.getElementById(s.to!)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>{s.proof} <ArrowRight size={13} aria-hidden="true" /></a>}
           </motion.li>
         ))}
       </ul>
@@ -401,6 +401,9 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
 
 /* ------------------------------------------------------------------ Evidence */
 export function EvidenceGallery() {
+  const [lb, setLb] = useState<number | null>(null)
+  const docs = EVIDENCE_GROUPS.flatMap((g) => g.ids).map((id) => EVIDENCE.find((x) => x.id === id)!).filter((e) => e.src)
+  const lbItems = docs.map((e) => ({ src: e.src!, title: e.title, sub: `${e.issuer} · ${e.date}` }))
   return (
     <section id="evidence" className="sec">
       <SectionHead kicker="Evidence" title="Certificates and publications" sub="The documents themselves, shown as issued. ID numbers, serial numbers, the exact CFA score line, e-mail addresses and a parent's name are masked." />
@@ -410,17 +413,18 @@ export function EvidenceGallery() {
           <div className="row-head ev-head"><div><p className="kicker">{String(gi + 1).padStart(2, '0')}</p><h3>{g.title}</h3></div></div>
           <ul className="ev-grid pair">
             {g.ids.map((id) => EVIDENCE.find((x) => x.id === id)!).map((e) => (
-              <li key={e.id} className="ev">
-                {e.src ? <a className="ev-img" href={e.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${e.title}`}><img src={e.src} alt={e.title} loading="lazy" /></a> : <EvidenceSlot label={e.kind} note={e.date} />}
+              <li key={e.id} id={`ev-${e.id}`} className="ev">
+                {e.src ? <button type="button" className="ev-img" onClick={() => setLb(docs.findIndex((d) => d.id === e.id))} aria-label={`View larger: ${e.title}`}><img src={e.src} alt={e.title} loading="lazy" /></button> : <EvidenceSlot label={e.kind} note={e.date} />}
                 <h4>{e.title}</h4>
                 <p className="muted small">{e.issuer} · {e.date}</p>
                 <p className="small">{e.note}</p>
-                {e.src ? <a className="link-btn" href={e.src} target="_blank" rel="noopener noreferrer">Open full size <ArrowUpRight size={14} aria-hidden="true" /></a> : <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>}
+                {e.src ? <button type="button" className="link-btn" onClick={() => setLb(docs.findIndex((d) => d.id === e.id))}>View larger <ArrowUpRight size={14} aria-hidden="true" /></button> : <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>}
               </li>
             ))}
           </ul>
         </div>
       ))}
+      <Lightbox items={lbItems} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
     </section>
   )
 }
@@ -447,6 +451,7 @@ export function Contact() {
         ))}
       </ul>
       <p className="muted small" role="status">{copied ? 'Copied to clipboard' : ''}</p>
+      <p className="muted small verify">Verify any claim: every document is under <a href="#evidence" onClick={(e) => { e.preventDefault(); document.getElementById('evidence')?.scrollIntoView({ behavior: 'smooth' }) }}>Evidence</a>, with IDs masked. Originals, the CFA result link and referee contacts are available on request.</p>
     </section>
   )
 }

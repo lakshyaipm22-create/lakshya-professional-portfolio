@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { animate, useInView, useReducedMotion } from 'motion/react'
 
 /** Animated counter that keeps prefix and suffix, e.g. "₹100 Cr+" or "32K+". */
@@ -56,3 +57,64 @@ export function SectionHead({ kicker, title, sub }: { kicker: string; title: str
 }
 
 export const go = (hash: string) => { window.location.hash = hash }
+
+/** Modal viewer for evidence documents: Esc closes, arrows move, focus returns to the opener. */
+export interface LightboxItem { src: string; title: string; sub: string }
+export function Lightbox({ items, index, onIndex, onClose }: { items: LightboxItem[]; index: number | null; onIndex: (i: number) => void; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const open = index !== null
+  useEffect(() => {
+    if (!open) return
+    const opener = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev; opener?.focus?.() }
+  }, [open])
+  useEffect(() => {
+    if (index === null) return
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight') onIndex((index + 1) % items.length)
+      else if (e.key === 'ArrowLeft') onIndex((index - 1 + items.length) % items.length)
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [index, items.length, onIndex, onClose])
+  if (index === null) return null
+  const it = items[index]
+  return createPortal(
+    <div className="lb" role="dialog" aria-modal="true" aria-label={it.title} onClick={onClose}>
+      <div className="lb-box" onClick={(e) => e.stopPropagation()}>
+        <div className="lb-top">
+          <div><strong>{it.title}</strong><span>{it.sub}</span></div>
+          <div className="lb-actions">
+            <a href={it.src} target="_blank" rel="noopener noreferrer">Open original</a>
+            <button ref={closeRef} onClick={onClose} aria-label="Close viewer">Close</button>
+          </div>
+        </div>
+        <div className="lb-stage"><img src={it.src} alt={it.title} /></div>
+        {items.length > 1 && (
+          <div className="lb-nav">
+            <button onClick={() => onIndex((index - 1 + items.length) % items.length)} aria-label="Previous document">Previous</button>
+            <span>{index + 1} / {items.length}</span>
+            <button onClick={() => onIndex((index + 1) % items.length)} aria-label="Next document">Next</button>
+          </div>
+        )}
+      </div>
+    </div>
+  , document.body)
+}
+
+/** Floating button that appears after the first screen and scrolls to the top. */
+export function BackToTop() {
+  const [show, setShow] = useState(false)
+  const reduce = useReducedMotion()
+  useEffect(() => {
+    const f = () => setShow(window.scrollY > window.innerHeight * 1.2)
+    f(); window.addEventListener('scroll', f, { passive: true })
+    return () => window.removeEventListener('scroll', f)
+  }, [])
+  if (!show) return null
+  return <button className="to-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}>Top</button>
+}

@@ -142,9 +142,9 @@ describe('timeline eras', () => {
 })
 
 describe('evidence groups', () => {
-  it('lists all six evidence ids exactly once, in the fixed order', () => {
-    expect(EVIDENCE_GROUPS.map((g) => g.title)).toEqual(['Academics', 'Equity Research', 'Sports'])
-    expect(EVIDENCE_GROUPS.flatMap((g) => g.ids)).toEqual(['snap', 'cfa', 'emh', 'cg', 'cricket', 'vb'])
+  it('lists all nine evidence ids exactly once, in the fixed order', () => {
+    expect(EVIDENCE_GROUPS.map((g) => g.title)).toEqual(['Academics and credentials', 'Research and publications', 'Experience and sport'])
+    expect(EVIDENCE_GROUPS.flatMap((g) => g.ids)).toEqual(['snap', 'cfa', 'lss', 'cg', 'emh', 'iim', 'intern', 'cricket', 'vb'])
     expect(new Set(EVIDENCE.map((e) => e.id))).toEqual(new Set(EVIDENCE_GROUPS.flatMap((g) => g.ids)))
   })
   it('shows the CFA score on the CFA evidence note', () => {

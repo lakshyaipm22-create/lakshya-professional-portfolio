@@ -17,13 +17,16 @@ const base: Evidence[] = [
   { id: 'emh', title: 'Analyzing Efficient Market Hypothesis in Crypto Currency Market', issuer: 'NDIM Anusandhaan', date: 'Dec 2024', kind: 'Publication', note: 'Full text on request.' },
   { id: 'cg', title: 'Equity Research Report: CG Power & Industrial Solutions', issuer: 'SCMHRD team of five', date: '23 Jul 2026', kind: 'Report', note: 'Built from public information; full report on request.' },
   { id: 'cfa', title: 'CFA Level I result', issuer: 'CFA Institute', date: 'Aug 2026', kind: 'Certificate', note: `Score: ${CFA_SCORE}. Exact score line masked in the image; verifiable with the CFA Institute on request.` },
+  { id: 'lss', title: 'Lean Six Sigma Green Belt Certification', issuer: 'Grant Thornton Bharat', date: '16 to 19 Feb 2026', kind: 'Certificate', note: 'Signed by a Grant Thornton Bharat partner. Certification ID masked.' },
+  { id: 'intern', title: 'Certificate of Internship: Live Project Internship', issuer: 'Capital InvestUs', date: '18 May to 4 Jul 2023', kind: 'Certificate', note: 'Signed by the Founder and CEO. Certificate ID masked.' },
+  { id: 'iim', title: 'Article placed second and published in Kaizen magazine', issuer: 'IIM Rohtak', date: '13 Jul 2025', kind: 'Certificate', note: 'Article: How Quick Commerce is Disrupting Traditional Supply Chains, June 2025 edition.' },
 ]
 
 export const EVIDENCE: Evidence[] = base.map((e) => ({ ...e, src: byName[e.id] }))
 
 /** Display groups for the evidence section. Order and members are fixed. */
 export const EVIDENCE_GROUPS: { id: string; title: string; ids: string[] }[] = [
-  { id: 'academics', title: 'Academics', ids: ['snap', 'cfa'] },
-  { id: 'equity-research', title: 'Equity Research', ids: ['emh', 'cg'] },
-  { id: 'sports', title: 'Sports', ids: ['cricket', 'vb'] },
+  { id: 'academics', title: 'Academics and credentials', ids: ['snap', 'cfa', 'lss'] },
+  { id: 'research', title: 'Research and publications', ids: ['cg', 'emh', 'iim'] },
+  { id: 'experience', title: 'Experience and sport', ids: ['intern', 'cricket', 'vb'] },
 ]
