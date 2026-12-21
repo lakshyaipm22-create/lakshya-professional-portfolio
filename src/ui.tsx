@@ -118,3 +118,48 @@ export function BackToTop() {
   if (!show) return null
   return <button className="to-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}>Top</button>
 }
+/** Home-page backdrop: faint grid and two soft glows that drift with scroll, tinted by the section in view,
+ *  plus a slim side index. Fixed, behind content, ignores pointer events, static under reduced motion. */
+const AMBIENT: { id: string; label: string; accent: string }[] = [
+  { id: 'top', label: 'Intro', accent: '#e50914' },
+  { id: 'rows', label: 'Work', accent: '#e50914' },
+  { id: 'room', label: 'IB project', accent: '#5b7ea8' },
+  { id: 'journey', label: 'Journey', accent: '#e50914' },
+  { id: 'competitions', label: 'Competitions', accent: '#d9a441' },
+  { id: 'beyond', label: 'Beyond', accent: '#e50914' },
+  { id: 'evidence', label: 'Evidence', accent: '#5b7ea8' },
+  { id: 'skills', label: 'Skills', accent: '#d9a441' },
+  { id: 'contact', label: 'Contact', accent: '#e50914' },
+]
+export function Ambient() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [cur, setCur] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    const paint = () => {
+      raf = 0
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight)
+      const p = Math.min(1, Math.max(0, scrollY / max))
+      el.style.setProperty('--sp', p.toFixed(4))
+      el.style.setProperty('--sy', reduce ? '0' : String(Math.round(scrollY)))
+      const mid = innerHeight * 0.45
+      let idx = 0
+      AMBIENT.forEach((s, i) => { const n = document.getElementById(s.id); if (n && n.getBoundingClientRect().top <= mid) idx = i })
+      setCur((c) => (c === idx ? c : idx))
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(paint) }
+    paint()
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on)
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); if (raf) cancelAnimationFrame(raf) }
+  }, [])
+  const s = AMBIENT[cur]
+  return (
+    <div className="ambient" ref={ref} style={{ ['--accent' as string]: s.accent }} aria-hidden="true">
+      <i className="amb-grid" /><i className="amb-glow a" /><i className="amb-glow b" />
+      <div className="amb-index"><span className="amb-line"><i /></span><b>{String(cur + 1).padStart(2, '0')}</b><span>{s.label}</span></div>
+    </div>
+  )
+}

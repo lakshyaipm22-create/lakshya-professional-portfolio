@@ -7,7 +7,7 @@ import CvPrint from './CvPrint'
 import JourneyPage from './JourneyPage'
 import TupPage from './TupPage'
 import Transition from './Transition'
-import { BackToTop } from './ui'
+import { BackToTop, Ambient } from './ui'
 import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
 import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
@@ -62,6 +62,7 @@ export default function App() {
       <AnimatePresence>{gate && home && <Gate key="gate" onPick={choose} />}</AnimatePresence>
       <Transition routeKey={routeKey(route)} />
       <div inert={locked}><Nav profile={profile} onProfile={choose} onSection={toSection} home={home} /></div>
+      {home && <Ambient />}
       <main id="main" tabIndex={-1} inert={locked}>
         <AnimatePresence mode="wait">
           {c ? (

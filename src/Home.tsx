@@ -381,7 +381,7 @@ const NUMBERS = [
   { v: '~20%', l: 'under budget across 180DC engagements' },
   { v: '21,000+', l: 'registrations in the Reliance pitch competition; People\u2019s Choice winner' },
 ]
-const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration' }
+const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration', 'sports-comm': 'sport-committee' }
 export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
   const sport = ['vb', 'cricket', 'aikyam-win', 'sports-comm'].map(byId)
   return (

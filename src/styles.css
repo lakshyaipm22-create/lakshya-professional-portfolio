@@ -458,3 +458,21 @@ button.ev-img:focus-visible, .lb button:focus-visible, .to-top:focus-visible, .p
 .verify { max-width: 640px; margin-top: 18px; } .verify a { color: var(--red2); }
 @media (pointer: coarse), (max-width: 600px) { .foot a { min-width: 44px; justify-content: center; } }
 .lb-stage img { max-height: calc(100vh - 190px); width: auto; object-fit: contain; }
+
+/* Ambient backdrop (home only) */
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #e50914; }
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: --accent 1.4s ease; --sp: 0; --sy: 0; }
+.amb-grid { position: absolute; inset: -80px 0; background-image: linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px); background-size: 84px 84px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 15%, transparent 78%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 15%, transparent 78%); transform: translate3d(0, calc(var(--sy) * -.12px), 0); }
+.amb-glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; filter: blur(8px); }
+.amb-glow.a { left: -22vmax; top: -18vmax; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 62%); transform: translate3d(calc(var(--sp) * 62vw), calc(var(--sp) * 40vh), 0); }
+.amb-glow.b { right: -26vmax; bottom: -30vmax; width: 60vmax; height: 60vmax; background: radial-gradient(circle, color-mix(in srgb, #5b7ea8 22%, transparent), transparent 64%); transform: translate3d(calc(var(--sp) * -58vw), calc(var(--sp) * -34vh), 0); }
+.amb-index { position: fixed; left: 14px; top: 50%; display: none; flex-direction: column; align-items: center; gap: 10px; transform: translateY(-50%); color: var(--muted); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; }
+.amb-index > span:last-child { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.amb-index b { font: 400 1.05rem/1 var(--display); color: var(--accent); letter-spacing: .06em; transition: color 1.4s ease; }
+.amb-line { width: 1px; height: 84px; background: var(--line); position: relative; display: block; overflow: hidden; }
+.amb-line i { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--sp) * 100%); background: var(--accent); }
+@media (min-width: 1360px) { .amb-index { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .amb-glow { transform: none !important; } .ambient { transition: none; } }
+/* let the backdrop show through the alternating bands */
+.room, .journey, #evidence { background: rgba(17, 17, 19, .66); box-shadow: 0 0 0 100vmax rgba(17, 17, 19, .66); }
+.journey .j-sticky { background: rgba(17, 17, 19, .94); backdrop-filter: blur(6px); }
