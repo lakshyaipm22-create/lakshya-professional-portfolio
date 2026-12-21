@@ -10,7 +10,7 @@ import { TUP_HASH, TUP_ITEM_IDS, TUP_PHOTOS } from './data/tup'
 import { EVIDENCE, EVIDENCE_GROUPS } from './data/evidence'
 import { caseById } from './data/cases'
 import { OrgLogos } from './OrgLogos'
-import { LOGOS, ITEM_LOGOS, logosForMoment } from './data/logos'
+import { LOGOS, ITEM_LOGOS, ROW_LOGOS, logosForMoment } from './data/logos'
 import { V } from './data/visuals'
 import { Count, Tilt, SectionHead, go, EvidenceSlot, Lightbox } from './ui'
 
@@ -109,7 +109,7 @@ function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: 
         {cards.map((c) => (
           <li key={c.key} className={c.lead ? 'lead' : undefined}>
             <button className={`card hue-${c.hue} ${c.match ? 'match' : ''}`} onClick={c.open} aria-label={`${c.title}. ${c.cta}`}>
-              {(c.logo || c.wordmark) && <span className="logo-chip">{c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span className="wm">{c.wordmark}</span>}</span>}
+              {(c.logo || c.wordmark) && <span className={c.logo ? 'logo-chip org-chip' : 'logo-chip'}>{c.logo ? <img src={c.logo} alt="" loading="lazy" /> : <span className="wm">{c.wordmark}</span>}</span>}
               <span className="card-top"><span className="meta">{c.meta}</span>{c.match && <span className="badge">Top match</span>}{c.badge && <span className="badge">{c.badge}</span>}</span>
               <span className="card-title">{c.title}</span>
               <span className="card-sub">{c.sub}</span>
@@ -128,6 +128,7 @@ function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: 
 
 export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i: Item) => void }) {
   const toCard = (i: Item): RowCard => ({
+    logo: COMPETITIONS.find((k) => k.itemId === i.id)?.logo ?? ROW_LOGOS[i.id]?.src, wordmark: COMPETITIONS.find((k) => k.itemId === i.id)?.wordmark,
     key: i.id, title: i.title, sub: i.sub, meta: i.meta, blurb: i.blurb, stat: i.stat, hue: i.hue,
     match: profile !== 'all' && i.tags[0] === profile, cta: i.caseId ? 'Case study' : 'Details',
     open: () => (TUP_ITEM_IDS.includes(i.id) ? go(TUP_HASH) : i.caseId ? go(`#/p/${i.caseId}`) : onOpenItem(i)),

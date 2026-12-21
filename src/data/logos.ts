@@ -38,6 +38,12 @@ export const CASE_LOGOS: Record<string, OrgLogo[]> = {
   nafc: [LOGOS.nafc, LOGOS.dc180],
   'emh-crypto': [LOGOS.ndim],
 }
+/** One logo per homepage row card, by item id. Items without an entry show no logo. Competition items use competitions.ts. */
+export const ROW_LOGOS: Record<string, OrgLogo> = {
+  ib: LOGOS.quest, cg: LOGOS.cgPower, val: LOGOS.iift, emh: LOGOS.ndim, catalytics: LOGOS.catalytics, nafc: LOGOS.nafc,
+  reach: LOGOS.reach, capinv: LOGOS.capinv, fma: LOGOS.fma, finquest: LOGOS.fma, 'sports-comm': LOGOS.sports,
+  scmhrd: LOGOS.scmhrd, iift: LOGOS.iift, cfa: LOGOS.cfa,
+}
 /** Logos for the item detail dialog. */
 export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
   nafc: [LOGOS.nafc, LOGOS.dc180],
