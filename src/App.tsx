@@ -5,6 +5,7 @@ import Nav from './Nav'
 import CaseStudy from './CaseStudy'
 import CvPrint from './CvPrint'
 import JourneyPage from './JourneyPage'
+import TupPage from './TupPage'
 import Transition from './Transition'
 import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
 import { parseRoute, routeKey } from './route'
@@ -35,8 +36,9 @@ export default function App() {
   const route = parseRoute(hash)
   const c = route.name === 'case' ? caseById(route.id) : undefined
   const isCv = route.name === 'cv'
+  const isTup = route.name === 'tup'
   const era = route.name === 'snippets' ? 0 : route.name === 'season' ? route.n : null
-  const home = !c && !isCv && era === null
+  const home = !c && !isCv && !isTup && era === null
   const toSection = useCallback((id: string) => {
     const run = () => (id === 'top' ? window.scrollTo({ top: 0 }) : document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
     if (!home) {
@@ -62,6 +64,8 @@ export default function App() {
         <AnimatePresence mode="wait">
           {c ? (
             <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><CaseStudy c={c} /></motion.div>
+          ) : isTup ? (
+            <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><TupPage /></motion.div>
           ) : era !== null ? (
             <motion.div key={routeKey(route)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}><JourneyPage era={era} /></motion.div>
           ) : (
@@ -72,8 +76,8 @@ export default function App() {
               <Journey />
               <CaseCompetitions onOpenItem={setItem} />
               <Beyond onOpenItem={setItem} />
-              <SkillUniverse cat={cat} onCat={setCat} />
               <EvidenceGallery />
+              <SkillUniverse cat={cat} onCat={setCat} />
               <Contact />
             </motion.div>
           )}

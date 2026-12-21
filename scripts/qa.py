@@ -30,7 +30,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(600)
         page.screenshot(path=f'{OUT}/{name}-3-hero.png')
         check_overflow(page, f'{name} home')
-        for sec in ['rows', 'room', 'journey', 'competitions', 'beyond', 'skills', 'evidence', 'contact']:
+        for sec in ['rows', 'room', 'journey', 'competitions', 'beyond', 'evidence', 'skills', 'contact']:
             page.evaluate(f"document.getElementById('{sec}').scrollIntoView()")
             page.wait_for_timeout(500)
             page.screenshot(path=f'{OUT}/{name}-4-{sec}.png')
@@ -53,7 +53,53 @@ with sync_playwright() as p:
     for cid in ['ib-internship','cg-power','valuation-dcf','emh-crypto','fintrinsic','cfa-buddy','catalytics','reach','capital-investus','fma','nafc']:
         page.goto(BASE + f'#/p/{cid}'); page.wait_for_selector('.case h1', timeout=4000)
         if page.locator('.case h1').inner_text().strip() == '': problems.append(f'empty case {cid}')
-    # journey pages render
+    # interactive case layouts (tabs, step-through, mandates)
+    for cid in ['ib-internship', 'fma']:
+        page.goto(BASE + f'#/p/{cid}'); page.wait_for_selector('.lab-tabs [role=tab]', timeout=4000); page.wait_for_timeout(700)
+        n = page.locator('.lab-tabs [role=tab]').count()
+        if n < 5: problems.append(f'{cid}: expected 5+ tabs, got {n}')
+        page.locator('.lab-tabs [role=tab]').first.focus(); page.keyboard.press('ArrowRight')
+        if page.locator('.lab-tabs [role=tab][aria-selected=true]').inner_text().strip().endswith('Overview'): problems.append(f'{cid}: arrow key did not move tab')
+        for k in range(n):
+            page.locator('.lab-tabs [role=tab]').nth(k).click(); page.wait_for_timeout(120)
+            if page.locator('.lab-body').inner_text().strip() == '': problems.append(f'{cid}: tab {k} empty')
+            w = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
+            if w[0] > w[1] + 1: problems.append(f'{cid} tab {k}: horizontal overflow {w}')
+        page.get_by_role('tab', name='Approach').click(); page.get_by_role('button', name='Next step').click()
+        if 'step 2' not in page.locator('.lab-step').inner_text().lower(): problems.append(f'{cid}: step-through did not advance')
+    page.goto(BASE + '#/p/ib-internship'); page.wait_for_selector('.lab-tabs')
+    page.get_by_role('tab', name='Mandates').click(); page.locator('.lab-pills [role=tab]').nth(1).click()
+    if 'mandate 2' not in page.locator('#mandate-panel').inner_text().lower(): problems.append('mandate picker did not switch')
+    # TUP page: direct route, circuit button, and Reliance cards in the sliding rows
+    page.goto(BASE + '#/competition/tup'); page.wait_for_selector('.tp h1', timeout=4000)
+    if 'Reliance' not in page.locator('.tp h1').inner_text(): problems.append('TUP page heading wrong')
+    if page.locator('.tp-photos img').count() != 2: problems.append('TUP page should show two photos')
+    for k in range(page.locator('.tp-tabs [role=tab]').count()):
+        page.locator('.tp-tabs [role=tab]').nth(k).click(); page.wait_for_timeout(100)
+        if page.locator('.tp-panel').inner_text().strip() == '': problems.append(f'TUP tab {k} empty')
+    w = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
+    if w[0] > w[1] + 1: problems.append(f'TUP page: horizontal overflow {w}')
+    if 'pending' in page.locator('.tp').inner_text().lower(): problems.append('TUP page has a pending note')
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(300)
+    page.locator('#competitions .tup-strip-copy .btn').click(); page.wait_for_selector('.tp h1', timeout=4000)
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(300)
+    rel = page.locator('.strip .card', has_text='Reliance The Ultimate Pitch XI'); rc = rel.count()
+    if rc < 1: problems.append('no Reliance cards in rows')
+    for k in range(rc):
+        page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(200)
+        c = page.locator('.strip .card', has_text='Reliance The Ultimate Pitch XI').nth(k); c.scroll_into_view_if_needed(); c.click(force=True)
+        page.wait_for_selector('.tp h1', timeout=4000)
+    print('reliance cards opening TUP page:', rc)
+    # evidence shows real documents; brand reads JAINFLIX
+    page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(300)
+    for k in range(page.locator('#evidence img').count()):
+        page.locator('#evidence img').nth(k).scroll_into_view_if_needed(); page.wait_for_timeout(500)
+    page.wait_for_timeout(800)
+    imgs = page.evaluate("[...document.querySelectorAll('#evidence img')].map(i => i.complete && i.naturalWidth > 0)")
+    if len(imgs) != 6 or not all(imgs): problems.append(f'evidence images not all loaded: {imgs}')
+    if page.locator('.brand').inner_text().strip() != 'JAINFLIX': problems.append('brand is not JAINFLIX')
+    ids = page.evaluate("[...document.querySelectorAll('main > div > section, main > div > div')].map(e => e.id).filter(Boolean)")
+    if ids.index('evidence') > ids.index('skills'): problems.append(f'Skills should sit below Evidence: {ids}')    # journey pages render
     for route, sel in [('#/snippets', '.jp'), ('#/season/1', '.jp'), ('#/season/2', '.jp')]:
         page.goto(BASE + route); page.wait_for_selector(sel, timeout=4000)
         if page.locator('.jp h1').count() == 0 or page.locator('.jp-rail > *').count() == 0: problems.append(f'journey page empty {route}')
@@ -72,7 +118,7 @@ with sync_playwright() as p:
     if page.locator('#evidence .ev-group').count() < 2: problems.append('evidence groups missing')
     # every nav item scrolls
     page.goto(BASE + '#/'); page.wait_for_selector('.hero')
-    for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Beyond', 'Skills', 'Evidence', 'Contact']:
+    for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Beyond', 'Evidence', 'Skills', 'Contact']:
         page.click(f'.nav-links >> text="{label}"'); page.wait_for_timeout(900)
     # every row card works
     cards = page.locator('.strip .card'); n = cards.count()

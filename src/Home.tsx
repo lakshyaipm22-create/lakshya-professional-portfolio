@@ -6,6 +6,7 @@ import { viewRows, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
 import { TIMELINE, ERAS, eraOf, type Moment, type EraDef } from './data/timeline'
 import { COMPETITIONS } from './data/competitions'
+import { TUP_HASH, TUP_ITEM_IDS, TUP_PHOTOS } from './data/tup'
 import { EVIDENCE, EVIDENCE_GROUPS } from './data/evidence'
 import { caseById } from './data/cases'
 import { OrgLogos } from './OrgLogos'
@@ -129,7 +130,7 @@ export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i
   const toCard = (i: Item): RowCard => ({
     key: i.id, title: i.title, sub: i.sub, meta: i.meta, blurb: i.blurb, stat: i.stat, hue: i.hue,
     match: profile !== 'all' && i.tags[0] === profile, cta: i.caseId ? 'Case study' : 'Details',
-    open: () => (i.caseId ? go(`#/p/${i.caseId}`) : onOpenItem(i)),
+    open: () => (TUP_ITEM_IDS.includes(i.id) ? go(TUP_HASH) : i.caseId ? go(`#/p/${i.caseId}`) : onOpenItem(i)),
   })
   return (
     <div id="rows" className="rows">
@@ -148,7 +149,7 @@ export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void
     const i = byId(k.itemId)
     return {
       key: k.id, title: k.name, sub: i.sub, meta: i.meta, blurb: k.note ?? i.blurb, stat: i.stat, hue: i.hue, match: false,
-      cta: k.caseId ? 'Case study' : 'Details', open: () => (k.caseId ? go(`#/p/${k.caseId}`) : onOpenItem(i)),
+      cta: k.caseId ? 'Case study' : 'Details', open: () => (TUP_ITEM_IDS.includes(k.itemId) ? go(TUP_HASH) : k.caseId ? go(`#/p/${k.caseId}`) : onOpenItem(i)),
       logo: k.logo, wordmark: k.wordmark, lead: k.lead, badge: k.badge,
     }
   })
@@ -156,6 +157,17 @@ export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void
     <section id="competitions" className="sec comp">
       <SectionHead kicker="Case competitions" title="Competing at national level" sub="Six competitions entered and one that I organised." />
       <Row id="competitions" title="Results" kicker="Entered and organised" cards={cards} />
+      <div className="tup-strip">
+        <ul className="tup-photos" aria-label="Photos from Reliance The Ultimate Pitch">
+          {TUP_PHOTOS.map((p) => <li key={p.src}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" /></li>)}
+        </ul>
+        <div className="tup-strip-copy">
+          <p className="kicker">TUP finals</p>
+          <h3>Reliance The Ultimate Pitch XI</h3>
+          <p className="muted">People&rsquo;s Choice Award winner and National Finalist, from 21,000+ registrations. See the finals pitch and the photos from the stage.</p>
+          <button className="btn red sm" onClick={() => go(TUP_HASH)}>Open the TUP page <ArrowRight size={16} aria-hidden="true" /></button>
+        </div>
+      </div>
     </section>
   )
 }
@@ -389,25 +401,21 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
 
 /* ------------------------------------------------------------------ Evidence */
 export function EvidenceGallery() {
-  const hasImages = EVIDENCE.some((e) => e.src)
-  const [priv, setPriv] = useState(false)
   return (
     <section id="evidence" className="sec">
-      <SectionHead kicker="Evidence" title="Certificates and publications" sub="Originals carry personal identifiers, so they are shared on request instead of being posted publicly." />
-      {hasImages && (
-        <label className="switch"><input type="checkbox" checked={priv} onChange={(e) => setPriv(e.target.checked)} /> Privacy mode (blur scans)</label>
-      )}
+      <SectionHead kicker="Evidence" title="Certificates and publications" sub="The documents themselves, shown as issued. ID numbers, serial numbers, e-mail addresses and a parent's name are masked." />
+
       {EVIDENCE_GROUPS.map((g, gi) => (
         <div key={g.id} className="ev-group">
           <div className="row-head ev-head"><div><p className="kicker">{String(gi + 1).padStart(2, '0')}</p><h3>{g.title}</h3></div></div>
           <ul className="ev-grid pair">
             {g.ids.map((id) => EVIDENCE.find((x) => x.id === id)!).map((e) => (
-              <li key={e.id} className={`ev ${priv ? 'priv' : ''}`}>
-                {e.src ? <img src={e.src} alt={e.title} loading="lazy" width={400} height={280} /> : <EvidenceSlot label={e.kind} note={e.date} />}
+              <li key={e.id} className="ev">
+                {e.src ? <a className="ev-img" href={e.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full size: ${e.title}`}><img src={e.src} alt={e.title} loading="lazy" /></a> : <EvidenceSlot label={e.kind} note={e.date} />}
                 <h4>{e.title}</h4>
                 <p className="muted small">{e.issuer} · {e.date}</p>
                 <p className="small">{e.note}</p>
-                <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>
+                {e.src ? <a className="link-btn" href={e.src} target="_blank" rel="noopener noreferrer">Open full size <ArrowUpRight size={14} aria-hidden="true" /></a> : <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>}
               </li>
             ))}
           </ul>
