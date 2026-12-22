@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Phone, MapPin } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Phone, MapPin, Rocket, TrendingUp, Users, Crown, Wallet, Trophy, type LucideIcon } from 'lucide-react'
 import { SITE, mailto, type Profile } from './data/profile'
 import { viewRows, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
@@ -410,13 +410,13 @@ export function Journey() {
   )
 }
 /* ------------------------------------------------------------------ Beyond the boardroom */
-const NUMBERS = [
-  { v: '300+', l: 'teams in FinQuest, the case competition I launched' },
-  { v: '38%', l: 'female sports participation at Aikyam, up from 10%' },
-  { v: '560+', l: 'participants in a business case competition I organised' },
-  { v: '22', l: 'members led as FMA President' },
-  { v: '~20%', l: 'under budget across 180DC engagements' },
-  { v: '21,000+', l: 'registrations in the Reliance pitch competition; People\u2019s Choice winner' },
+const NUMBERS: { v: string; l: string; tag: string; Icon: LucideIcon }[] = [
+  { v: '300+', l: 'teams in FinQuest, the case competition I launched', tag: 'Founded', Icon: Rocket },
+  { v: '38%', l: 'female sports participation at Aikyam, up from 10%', tag: 'Grew', Icon: TrendingUp },
+  { v: '560+', l: 'participants in a business case competition I organised', tag: 'Organised', Icon: Users },
+  { v: '22', l: 'members led as FMA President', tag: 'Led', Icon: Crown },
+  { v: '~20%', l: 'under budget across 180DC engagements', tag: 'Delivered', Icon: Wallet },
+  { v: '21,000+', l: 'registrations in the Reliance pitch competition; People\u2019s Choice winner', tag: 'Won', Icon: Trophy },
 ]
 const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration', 'sports-comm': 'sport-committee' }
 export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
@@ -425,17 +425,23 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
     <section id="beyond" className="sec beyond">
       <SectionHead kicker="Beyond the boardroom" title="Competing and leading" sub="Team sport and campus leadership are where I learned to run people, events and budgets." />
       <ul className="numbers">
-        {NUMBERS.map((n) => (<li key={n.l}><b><Count value={n.v} /></b><span>{n.l}</span></li>))}
+        {NUMBERS.map((n, i) => (
+          <motion.li key={n.l} className={i === 0 ? 'lead' : ''} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.45, delay: i * 0.06 }}>
+            <span className="num-tag"><n.Icon size={15} aria-hidden="true" />{n.tag}</span>
+            <b><Count value={n.v} /></b>
+            <span className="num-l">{n.l}</span>
+          </motion.li>
+        ))}
       </ul>
+      <div className="row-head ev-head"><div><p className="kicker">On the field</p><h3>Team sport and leadership</h3></div></div>
       <ul className="sport-grid">
-        {sport.map((s) => (
-          <li key={s.id}><Tilt><button className={`sport ${SPORT_IMG[s.id] ? 'has-img' : ''}`} style={SPORT_IMG[s.id] ? { backgroundImage: `linear-gradient(180deg, #0b0b0c10 25%, #0b0b0cf0), url(${V[SPORT_IMG[s.id]].src})` } : undefined} onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span></button></Tilt></li>
+        {sport.map((s, i) => (
+          <li key={s.id} className={i === 0 ? 'wide-1' : ''}><Tilt max={5}><button className={`sport ${SPORT_IMG[s.id] ? 'has-img' : ''}`} style={SPORT_IMG[s.id] ? ({ '--img': `url(${new URL(V[SPORT_IMG[s.id]].src, document.baseURI).href})` } as CSSProperties) : undefined} onClick={() => onOpenItem(s)}><small>{s.meta}</small><b>{s.title}</b><span>{s.sub}</span><i className="sport-go" aria-hidden="true"><ArrowUpRight size={18} /></i></button></Tilt></li>
         ))}
       </ul>
     </section>
   )
 }
-
 /* ------------------------------------------------------------------ Evidence */
 export function EvidenceGallery() {
   const [lb, setLb] = useState<number | null>(null)
