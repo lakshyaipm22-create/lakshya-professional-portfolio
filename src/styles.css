@@ -481,3 +481,17 @@ button.ev-img:focus-visible, .lb button:focus-visible, .to-top:focus-visible, .p
 .card .logo-chip.org-chip { width: 100%; max-width: none; height: 64px; padding: 8px 14px; }
 .card .logo-chip.org-chip img { max-height: 46px; max-width: 92%; width: auto; height: auto; object-fit: contain; }
 .stats li { align-content: start; }
+
+/* Hero cut-out portrait: large, bottom-anchored, glowing, dissolving into the stats row */
+.hero .portrait { position: relative; z-index: 0; width: min(80%, 340px); margin: 8px auto -10px; pointer-events: none; }
+.hero .portrait .cutout { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 1px #ffffff66) drop-shadow(0 24px 50px #000b); -webkit-mask-image: linear-gradient(#000 80%, transparent 100%); mask-image: linear-gradient(#000 80%, transparent 100%); position: relative; }
+.portrait-glow { position: absolute; left: 50%; top: 44%; width: 135%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 50% 40%, #ffffff17 0%, transparent 42%), radial-gradient(circle, #e5091466 0%, #e5091420 40%, transparent 68%); filter: blur(8px); }
+.portrait-tag { position: absolute; left: 2%; bottom: 20%; display: grid; padding: 4px 0 4px 12px; border-left: 3px solid var(--red); text-shadow: 0 2px 12px #000; }
+.portrait-tag span { color: var(--muted); font-size: .85rem; }
+@media (min-width: 901px) {
+  .hero-grid { grid-template-columns: 1fr; position: static; }
+  .hero-copy { position: relative; z-index: 1; max-width: min(100%, 760px); }
+  .hero .portrait { position: absolute; right: clamp(8px, 4vw, 90px); bottom: 0; width: auto; height: min(92%, 1040px); aspect-ratio: 789 / 1150; margin: 0; }
+  .hero .portrait .cutout { height: 100%; object-fit: contain; object-position: bottom; }
+  .stats { z-index: 2; }
+}

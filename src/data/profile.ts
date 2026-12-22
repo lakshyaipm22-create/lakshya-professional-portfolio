@@ -15,6 +15,8 @@ export const SITE = {
   github: '',
   /** Put a portrait at public/photo.jpg and set this to './photo.jpg'. Empty shows the monogram. */
   photo: './photo.jpeg',
+  /** Transparent cut-out of the portrait for the hero. */
+  photoCutout: './photo-cutout.webp',
   /** Employer name is shown (Quest Profin). Client and investor names are never shown. */
   showEmployerName: true,
   availability: 'MBA completes March 2027, open to opportunities before and after',

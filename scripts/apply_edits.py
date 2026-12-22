@@ -7,23 +7,16 @@ def edit(path, pairs):
         s = s.replace(a, b)
     io.open(path, 'w', encoding='utf8', newline='').write(s)
 
-edit('src/data/items.ts', [
-    ("sub: 'Third position (People\\'s Choice Award), National Finalist'", "sub: 'Winner, People\\'s Choice Award, National Finalist'"),
-    ("blurb: 'Secured third position (the People\\'s Choice Award) and a national finalist place among 21,000+ registrations.'",
-     "blurb: 'Winner of the People\\'s Choice Award and a national finalist, from 21,000+ registrations.'"),
-    ("facts: ['Third position, the People\\'s Choice Award, and National Finalist.'", "facts: ['Winner, People\\'s Choice Award, and National Finalist.'"),
-])
-edit('src/data/cv.ts', [('"Third position (People\'s Choice Award) and National Finalist, Reliance', '"Winner, People\'s Choice Award and National Finalist, Reliance')])
-edit('src/data/timeline.ts', [("third position (People\\'s Choice Award) and National Finalist.", "People\\'s Choice Award winner and National Finalist.")])
-edit('src/data/tup.ts', [("third position via the People's Choice Award, National Finalist", "People's Choice Award winner, National Finalist")])
-edit('src/TupPage.tsx', [
-    ("'Third position, People\\'s Choice Award'", "'Winner, People\\'s Choice Award'"),
-    ("{ v: '3rd', l: 'position, People\\'s Choice Award' }", "{ v: 'Winner', l: 'People\\'s Choice Award' }"),
-    ("and secured third position, the People&rsquo;s Choice Award.", "and won the People&rsquo;s Choice Award."),
-])
-edit('src/Home.tsx', [
-    ("Third position (People&rsquo;s Choice Award) and National Finalist, from 21,000+ registrations.", "Winner of the People&rsquo;s Choice Award and National Finalist, from 21,000+ registrations."),
-    ("registrations in the Reliance pitch competition; third position (People\\u2019s Choice Award)", "registrations in the Reliance pitch competition; People\\u2019s Choice winner"),
-    ("{ v: '3rd', l: 'position, Reliance TUP', n: 'People\\u2019s Choice Award · 21,000+ registrations'", "{ v: 'Winner', l: 'People\\u2019s Choice Award', n: 'Reliance TUP · 21,000+ registrations'"),
-])
-print('done')
+edit('src/data/profile.ts', [("  photo: './photo.jpeg',", "  photo: './photo.jpeg',\n  /** Transparent cut-out of the portrait for the hero. */\n  photoCutout: './photo-cutout.webp',")])
+
+s = io.open('src/Home.tsx', encoding='utf8', newline='').read()
+a = s.index('        <motion.div className="portrait"')
+b = s.index('</motion.div>', a) + len('</motion.div>')
+new = '''        <motion.div className="portrait" style={{ y: y2 }}>
+          <i className="portrait-glow" aria-hidden="true" />
+          {SITE.photoCutout ? <img className="cutout" src={SITE.photoCutout} alt="Lakshya Jain" width={789} height={1150} fetchPriority="high" /> : SITE.photo ? <img className="cutout" src={SITE.photo} alt="Lakshya Jain" width={420} height={520} /> : <div className="mono" aria-hidden="true">LJ</div>}
+          <div className="portrait-tag"><strong>Lakshya Jain</strong><span>Pune, India</span></div>
+        </motion.div>'''
+s = s[:a] + new + s[b:]
+io.open('src/Home.tsx', 'w', encoding='utf8', newline='').write(s)
+print('ok')
