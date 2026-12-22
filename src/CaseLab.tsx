@@ -5,8 +5,8 @@ import { Count, EvidenceSlot } from './ui'
 
 const Chart = lazy(() => import('./Charts'))
 
-/** Cases that use the tabbed, step-through layout. Every other case keeps the long-scroll page. */
-export const LAB = new Set(['ib-internship', 'fma'])
+/** Cases that use the tabbed, step-through layout. */
+export const LAB = new Set(['ib-internship', 'cg-power', 'valuation-dcf', 'emh-crypto', 'fintrinsic', 'cfa-buddy', 'catalytics', 'reach', 'capital-investus', 'fma', 'nafc'])
 
 type Fig = (k: string) => ReactNode
 interface Tab { id: string; label: string; hint: string; body: ReactNode }

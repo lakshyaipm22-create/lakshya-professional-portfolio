@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { Download } from 'lucide-react'
+import { SITE } from './data/profile'
 import { animate, useInView, useReducedMotion } from 'motion/react'
 
 /** Animated counter that keeps prefix and suffix, e.g. "₹100 Cr+" or "32K+". */
@@ -117,6 +119,10 @@ export function BackToTop() {
   }, [])
   if (!show) return null
   return <button className="to-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}>Top</button>
+}
+/** Mobile-only pill that keeps the CV one tap away on every page. */
+export function CvFab() {
+  return <a className="cv-fab" href={SITE.cv} download aria-label="Download CV (PDF)"><Download size={18} aria-hidden="true" /> Download CV</a>
 }
 /** Home-page backdrop: faint grid and two soft glows that drift with scroll, tinted by the section in view,
  *  plus a slim side index. Fixed, behind content, ignores pointer events, static under reduced motion. */

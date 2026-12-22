@@ -7,7 +7,7 @@ import CvPrint from './CvPrint'
 import JourneyPage from './JourneyPage'
 import TupPage from './TupPage'
 import Transition from './Transition'
-import { BackToTop, Ambient } from './ui'
+import { BackToTop, Ambient, CvFab } from './ui'
 import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
 import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
@@ -88,6 +88,7 @@ export default function App() {
       </main>
       <Footer />
           <BackToTop />
+          <CvFab />
       <Detail item={item} onClose={() => setItem(null)} />
     </MotionConfig>
   )

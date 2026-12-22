@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Search } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Phone, MapPin } from 'lucide-react'
 import { SITE, mailto, type Profile } from './data/profile'
 import { viewRows, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
@@ -199,18 +199,13 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
 /* ------------------------------------------------------------------ Skill universe */
 ﻿export function SkillUniverse({ cat, onCat }: { cat: string; onCat: (id: string) => void }) {
   const reduce = useReducedMotion()
-  const [q, setQ] = useState('')
   const [hover, setHover] = useState<string | null>(null)
   const cur = SKILL_CATS.find((c) => c.id === cat) ?? SKILL_CATS[0]
-  const query = q.trim().toLowerCase()
-  const total = new Set(SKILL_CATS.flatMap((c) => c.skills.map((s) => s.n.toLowerCase()))).size
-  const proven = new Set(SKILL_CATS.flatMap((c) => c.skills.filter((s) => s.e).map((s) => s.n.toLowerCase()))).size
   // Geometry: categories sit on a ring around the centre. Edges join categories that share a skill.
   const W = 920, H = 660, CX = W / 2, CY = H / 2, R = 226
   const nodes = SKILL_CATS.map((c, i) => {
     const a = -Math.PI / 2 + (i / SKILL_CATS.length) * Math.PI * 2
-    const hits = query ? c.skills.filter((s) => `${s.n} ${s.e ?? ''}`.toLowerCase().includes(query)).length : 0
-    return { c, a, x: CX + Math.cos(a) * R, y: CY + Math.sin(a) * R, r: 26 + c.skills.length * 1.4, hits, used: c.skills.filter((s) => s.e).length }
+    return { c, a, x: CX + Math.cos(a) * R, y: CY + Math.sin(a) * R, r: 26 + c.skills.length * 1.4, used: c.skills.filter((s) => s.e).length }
   })
   const edges: { a: number; b: number; n: number }[] = []
   for (let i = 0; i < SKILL_CATS.length; i++) for (let j = i + 1; j < SKILL_CATS.length; j++) {
@@ -220,19 +215,10 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
   }
   const active = hover ?? cur.id
   const activeIdx = SKILL_CATS.findIndex((c) => c.id === active)
-  const matches = query ? SKILL_CATS.flatMap((c) => c.skills.filter((s) => `${s.n} ${s.e ?? ''}`.toLowerCase().includes(query)).map((s) => ({ ...s, cat: c }))) : []
   const select = (id: string) => { onCat(id) }
   return (
     <section id="skills" className="sec">
       <SectionHead kicker="Skill universe" title="What I work with" sub="Every skill appears on my CV or in a project on this site. Lines join categories that share a skill; red marks skills I can point to evidence for." />
-      <div className="uni-top">
-        <div className="uni-stats" aria-label="Skill totals">
-          <span><b><Count value={String(total)} /></b> skills</span>
-          <span><b><Count value={String(SKILL_CATS.length)} /></b> disciplines</span>
-          <span className="red"><b><Count value={String(proven)} /></b> with proof</span>
-        </div>
-        <label className="uni-search"><Search size={16} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search: DCF, Power BI, Python" aria-label="Search skills" />{q && <button type="button" onClick={() => setQ('')} aria-label="Clear search"><X size={14} /></button>}</label>
-      </div>
       <div className="uni2">
         <div className="uni-map">
           <div className="uni-chips" role="group" aria-label="Skill disciplines">{SKILL_CATS.map((c) => <button key={c.id} type="button" aria-pressed={c.id === cur.id} className={c.id === cur.id ? 'on' : ''} onClick={() => select(c.id)}>{c.label} <small>{c.skills.length}</small></button>)}</div>
@@ -255,39 +241,27 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
             })}
             <circle cx={CX} cy={CY} r={62} fill="url(#uni-core)" className={reduce ? '' : 'uni-pulse'} />
             <text x={CX} y={CY + 2} textAnchor="middle" className="uni-core-t">LJ</text>
-            <text x={CX} y={CY + 24} textAnchor="middle" className="uni-core-s">{total} skills</text>
             {nodes.map((n) => {
               const dx = Math.cos(n.a), dy = Math.sin(n.a)
               const lx = n.x + dx * (n.r + 12), ly = n.y + dy * (n.r + 12) + (Math.abs(dx) < 0.25 ? (dy < 0 ? -2 : 12) : 5)
               const anchor = dx > 0.25 ? 'start' : dx < -0.25 ? 'end' : 'middle'
               const sel = n.c.id === cur.id
-              const dim = query && !n.hits
               return (
-                <g key={n.c.id} role="button" tabIndex={0} aria-pressed={sel} aria-label={`${n.c.label}, ${n.c.skills.length} skills`} className={`uni-node ${sel ? 'sel' : ''} ${dim ? 'dim' : ''} ${query && n.hits ? 'hit' : ''}`}
+                <g key={n.c.id} role="button" tabIndex={0} aria-pressed={sel} aria-label={`${n.c.label}, ${n.c.skills.length} skills`} className={`uni-node ${sel ? 'sel' : ''}`}
                   onClick={() => select(n.c.id)} onMouseEnter={() => setHover(n.c.id)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(n.c.id)} onBlur={() => setHover(null)}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(n.c.id) } }}>
                   <circle cx={n.x} cy={n.y} r={n.r + 8} className="uni-glow" />
                   <circle cx={n.x} cy={n.y} r={n.r} className="uni-disc" />
                   {n.used > 0 && <circle cx={n.x} cy={n.y} r={n.r - 4} className="uni-used" pathLength={100} strokeDasharray={`${(n.used / n.c.skills.length) * 100} 100`} transform={`rotate(-90 ${n.x} ${n.y})`} />}
-                  <text x={n.x} y={n.y + 5} textAnchor="middle" className="uni-n">{query ? n.hits : n.c.skills.length}</text>
+                  <text x={n.x} y={n.y + 5} textAnchor="middle" className="uni-n">{n.c.skills.length}</text>
                   <text x={lx} y={ly} textAnchor={anchor} className="uni-l">{n.c.label}</text>
                 </g>
               )
             })}
           </svg>
-          <p className="uni-hint">Select a discipline. The ring inside each node shows how much of it is backed by a project.</p>
         </div>
         <div className="u-panel" id="u-panel" aria-live="polite">
           <AnimatePresence mode="wait">
-            {query ? (
-              <motion.div key={'q' + query} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-                <h3>{matches.length ? `${matches.length} match${matches.length === 1 ? '' : 'es'}` : 'No match'}</h3>
-                <p className="muted">{matches.length ? `Skills containing "${q.trim()}" across all disciplines.` : 'Try a tool name or a method, such as DCF or Python.'}</p>
-                <ul className="skill-grid">
-                  {matches.map((s) => <li key={s.cat.id + s.n} className={s.e ? 'used' : ''}><b>{s.n}</b>{s.e && <small>{s.e}</small>}<em>{s.cat.label}</em></li>)}
-                </ul>
-              </motion.div>
-            ) : (
               <motion.div key={cur.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
                 <p className="kicker">{cur.skills.filter((s) => s.e).length} of {cur.skills.length} backed by a project</p>
                 <h3>{cur.label}</h3>
@@ -300,7 +274,6 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
                   ))}
                 </ul>
               </motion.div>
-            )}
           </AnimatePresence>
         </div>
       </div>
@@ -497,29 +470,53 @@ export function EvidenceGallery() {
 export function Contact() {
   const [copied, setCopied] = useState('')
   const copy = async (t: string) => { try { await navigator.clipboard.writeText(t); setCopied(t); setTimeout(() => setCopied(''), 1800) } catch { /* clipboard unavailable */ } }
+  const reduce = useReducedMotion()
+  const LI = <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z" /></svg>
+  const FACTS = ['CFA Level I passed', 'CMA Intermediate Group II', 'Lean Six Sigma Green Belt', 'SNAP 2024: 99.59 percentile', '\u20b9100 Cr+ across 3 PE mandates', '120+ investors screened', 'Reliance TUP: People\u2019s Choice Award winner', 'CFA Research Challenge: 2nd runner-up', 'FinTrinsic: 9,000+ companies covered']
+  const fade = (i: number) => reduce ? {} : { initial: { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-8%' }, transition: { delay: i * 0.08, duration: 0.5 } }
   return (
-    <section id="contact" className="sec contact" style={{ ['--cbg' as string]: `url(${V['contact-skyline'].src})` }}>
-      <p className="kicker">Let&rsquo;s talk</p>
-      <h2 className="big">If this looks useful for your team, I would like to hear from you.</h2>
-      <p className="lede">{SITE.availability}. Based in {SITE.city}, open to relocation across India.</p>
-      <div className="cta">
-        <a className="btn red" href={mailto('Opportunity for Lakshya')}><Mail size={18} aria-hidden="true" /> {SITE.emails.primary}</a>
-        <a className="btn light" href={SITE.linkedin} target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> LinkedIn</a>
-        <a className="btn ghost" href={SITE.cv} download><Download size={18} aria-hidden="true" /> Download CV</a>
-        <a className="btn ghost" href={`tel:${SITE.phone.tel}`}>{SITE.phone.display}</a>
-        {SITE.github && <a className="btn ghost" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+    <section id="contact" className="sec contact c2" style={{ ['--cbg' as string]: `url(${V['contact-skyline'].src})` }}>
+      <div className="c2-orb" aria-hidden="true"><i /><i /></div>
+      <div className="c2-head">
+        <p className="kicker">Let&rsquo;s talk</p>
+        <h2 className="big">If this looks useful for your team, I would like to hear from you.</h2>
+        <p className="lede"><span className="c2-live" aria-hidden="true" />{SITE.availability}. Based in {SITE.city}, open to relocation across India.</p>
+        <ul className="c2-roles" aria-label="Roles I am looking at">
+          {['Investment banking', 'Equity research', 'Strategy & consulting', 'Analytics'].map((r) => <li key={r}>{r}</li>)}
+        </ul>
       </div>
-      <ul className="mails">
-        {[SITE.emails.primary, SITE.emails.institute].map((m) => (
-          <li key={m}><a href={`mailto:${m}`}>{m}</a><button onClick={() => copy(m)} aria-label={`Copy ${m}`}>{copied === m ? <Check size={16} /> : <Copy size={16} />}</button></li>
-        ))}
-      </ul>
+      <div className="c2-grid">
+        <motion.div className="c2-card c2-main" {...fade(0)}>
+          <a className="c2-hit" href={mailto('Opportunity for Lakshya')} aria-label={`Email ${SITE.emails.primary}`} />
+          <span className="c2-ic"><Mail size={22} aria-hidden="true" /></span>
+          <small>Fastest way to reach me</small>
+          <b>{SITE.emails.primary}</b>
+          <span className="c2-go">Write an email <ArrowUpRight size={16} aria-hidden="true" /></span>
+          <button type="button" className="c2-copy" onClick={() => copy(SITE.emails.primary)} aria-label={`Copy ${SITE.emails.primary}`}>{copied === SITE.emails.primary ? <><Check size={15} /> Copied</> : <><Copy size={15} /> Copy</>}</button>
+        </motion.div>
+        <motion.a className="c2-card" href={SITE.linkedin} target="_blank" rel="noopener noreferrer" {...fade(1)}>
+          <span className="c2-ic">{LI}</span><small>LinkedIn</small><b>Connect with me</b><span className="c2-go">Open profile <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </motion.a>
+        <motion.a className="c2-card" href={`tel:${SITE.phone.tel}`} {...fade(2)}>
+          <span className="c2-ic"><Phone size={22} aria-hidden="true" /></span><small>Call or WhatsApp</small><b>{SITE.phone.display}</b><span className="c2-go">Call now <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </motion.a>
+        <motion.a className="c2-card c2-cv" href={SITE.cv} download {...fade(3)}>
+          <span className="c2-ic"><Download size={22} aria-hidden="true" /></span><small>One page, PDF</small><b>Download my CV</b><span className="c2-go">Get the CV <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </motion.a>
+        <motion.div className="c2-card c2-where" {...fade(4)}>
+          <span className="c2-ic"><MapPin size={22} aria-hidden="true" /></span><small>Where and when</small><b>{SITE.city}</b><span className="c2-note">MBA completes March 2027. Open to relocation across India.</span>
+        </motion.div>
+      </div>
+      <div className="c2-marquee" aria-label="Credentials at a glance">
+        <div className={`c2-track ${reduce ? 'still' : ''}`}>
+          {[0, 1].map((k) => <ul key={k} aria-hidden={k === 1}>{FACTS.map((f) => <li key={f}>{f}</li>)}</ul>)}
+        </div>
+      </div>
       <p className="muted small" role="status">{copied ? 'Copied to clipboard' : ''}</p>
       <p className="muted small verify">Verify any claim: every document is under <a href="#evidence" onClick={(e) => { e.preventDefault(); document.getElementById('evidence')?.scrollIntoView({ behavior: 'smooth' }) }}>Evidence</a>, with IDs masked. Originals, the CFA result link and referee contacts are available on request.</p>
     </section>
   )
 }
-
 export function Footer() {
   return (
     <footer className="foot">
