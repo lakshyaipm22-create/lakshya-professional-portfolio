@@ -623,3 +623,12 @@ button.ev-img:focus-visible, .lb button:focus-visible, .to-top:focus-visible, .p
 .sport.has-img small { color: #fff; opacity: .92; text-shadow: 0 1px 8px #000; } .sport.has-img b { text-shadow: 0 2px 14px #000; }
 @media (max-width: 900px) { .sport-grid > li:nth-child(4) { grid-column: span 2; } }
 @media (max-width: 520px) { .sport-grid > li:nth-child(4) { grid-column: span 1; } }
+
+/* seamless section transitions: no hard borders or solid bands; tinted bands fade in and out */
+.room, #skills, .journey, .beyond, #evidence, .comp { border-top: 0; box-shadow: none; background: none; position: relative; isolation: isolate; clip-path: inset(0 -100vmax); }
+.room::before, .journey::before, #evidence::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vmax; right: -100vmax; pointer-events: none; background: linear-gradient(180deg, rgba(17,17,19,0) 0, rgba(17,17,19,.7) clamp(90px, 14vw, 200px), rgba(17,17,19,.7) calc(100% - clamp(90px, 14vw, 200px)), rgba(17,17,19,0) 100%); }
+.journey .j-sticky { background: linear-gradient(180deg, #111113f2, #111113e6); }
+.contact { border-top: 1px solid var(--line); }
+.room, #skills, .journey, .beyond, #evidence { padding-block: clamp(56px, 7.5vw, 104px); }
+@media (max-width: 760px) { .room, #skills, .journey, .beyond, #evidence { padding-block: 64px; } }
+html, body { overflow-x: clip; }
