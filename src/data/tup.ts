@@ -1,6 +1,6 @@
 /**
  * Content for the dedicated TUP page (#/competition/tup).
- * Result facts (2026, 21,000+ registrations, third position via the People's Choice Award, National Finalist) come from items.ts.
+ * Result facts (2026, 21,000+ registrations, People's Choice Award winner, National Finalist) come from items.ts.
  * The pitch content is taken from the finals deck of the idea presented, BioBloom
  * (source: BioBloom_SCMHRD_Finals_compressed.pdf, 10 slides). Figures are the deck's own claims and projections,
  * reproduced as presented and not independently verified. The deck names no individual team members, so none are listed.
