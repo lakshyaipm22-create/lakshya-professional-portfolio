@@ -491,7 +491,8 @@ button.ev-img:focus-visible, .lb button:focus-visible, .to-top:focus-visible, .p
 @media (min-width: 901px) {
   .hero-grid { grid-template-columns: 1fr; position: relative; }
   .hero-copy { position: relative; z-index: 1; max-width: min(100%, 760px); }
-  .hero .portrait { position: absolute; right: clamp(8px, 5vw, 110px); bottom: calc(-1 * clamp(32px, 6vw, 72px)); width: auto; height: min(80%, 640px); aspect-ratio: 789 / 1150; margin: 0; }
+  .hero .portrait { position: absolute; right: clamp(8px, 5vw, 110px); bottom: calc(-1 * clamp(32px, 6vw, 72px)); width: auto; top: 84px; height: auto; aspect-ratio: 789 / 1150; margin: 0; }
   .hero .portrait .cutout { height: 100%; object-fit: contain; object-position: bottom; }
   .stats { z-index: 2; }
 }
+@media (min-width: 901px) and (max-width: 1180px) { .hero .portrait { top: auto; height: min(62%, 460px); } }
