@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Phone, MapPin, Rocket, TrendingUp, Users, Crown, Wallet, Trophy, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Mail, Copy, Check, X, ArrowUpRight, ShieldCheck, Phone, MapPin, Rocket, TrendingUp, Users, Crown, Wallet, Trophy, Compass, Scale, PenLine, Target, Handshake, type LucideIcon } from 'lucide-react'
 import { SITE, mailto, type Profile } from './data/profile'
 import { viewRows, byId, type Item } from './data/items'
 import { SKILL_CATS } from './data/skills'
@@ -16,7 +16,7 @@ import { Count, Tilt, SectionHead, go, EvidenceSlot, Lightbox } from './ui'
 
 const PITCH: Record<Profile, string> = {
   ib: 'Valuation, peer benchmarking and investor targeting for private capital raises.',
-  finance: 'DCF, comps and sum-of-the-parts research, with earnings-quality checks and CFA Level I passed (1,700+ of 1,900 max).',
+  finance: 'DCF, comps and sum-of-the-parts research, with earnings-quality checks and CFA Level I passed (1,700+ of 1,900).',
   consulting: 'Market sizing, go-to-market research and consulting project leadership.',
   analytics: 'Python, SQL and Power BI analysis, plus finance products built end to end.',
   leadership: 'Led 22-member and 12-member teams; national-level competitor in volleyball and case competitions.',
@@ -24,7 +24,7 @@ const PITCH: Record<Profile, string> = {
 }
 
 const STATS = [
-  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900 max', proof: 'See the result', to: 'ev-cfa' },
+  { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900', proof: 'See the result', to: 'ev-cfa' },
   { v: '₹100 Cr+', l: 'raised across 3 PE mandates', n: 'supported, combined', proof: 'Read the case', to: '#/p/ib-internship' },
   { v: '120+', l: 'investors screened', n: 'combined across mandates' },
   { v: 'Winner', l: 'People\u2019s Choice Award', n: 'Reliance TUP · 21,000+ registrations', proof: 'See the finals page', to: '#/competition/tup' },
@@ -281,6 +281,13 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
   )
 }
 /* ------------------------------------------------------------------ IB room */
+const ROOM_STATS = [
+  { v: '3', l: 'live mandates', s: 'run in parallel' },
+  { v: '\u20b9100 Cr+', l: 'raises supported', s: 'combined' },
+  { v: '120+', l: 'investors screened', s: 'combined' },
+  { v: '50+', l: 'IM pages contributed', s: 'combined' },
+]
+const STEP_ICONS: LucideIcon[] = [Compass, Scale, PenLine, Target, Handshake]
 export function IBRoom() {
   const c = caseById('ib-internship')!
   const [i, setI] = useState(0)
@@ -289,14 +296,28 @@ export function IBRoom() {
     <section id="room" className="sec room">
       <OrgLogos logos={[LOGOS.quest]} />
       <SectionHead kicker="Core finance project" title="Quest Profin: three live capital-raising mandates" sub="The case study goes deep: ownership boundaries, mandate-by-mandate workstreams, what I did and did not do. Anonymised by design, so sectors and methods are shown and client identities are not." />
-      <ul className="scale-strip room-stats" aria-label="Quest Profin in four figures">
-        <li><b>3</b><span>live mandates</span></li>
-        <li><b>₹100 Cr+</b><span>raises supported, combined</span></li>
-        <li><b>120+</b><span>investors screened, combined</span></li>
-        <li><b>50+</b><span>IM pages contributed, combined</span></li>
-      </ul>
-      <ol className="flow" aria-label="Fundraising workflow">
-        {c.method.map((s, k) => (<li key={s.t}><span>{k + 1}</span><b>{s.t}</b><small>{s.d}</small></li>))}
+      <div className="rh-wrap">
+        <motion.figure className="rh-fig" initial={{ opacity: 0, scale: 0.97 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6 }}>
+          <img src={V['quest-presenting'].src} alt="Illustration of Lakshya presenting a chart to colleagues in a conference room" width={V['quest-presenting'].w} height={V['quest-presenting'].h} loading="lazy" />
+          <figcaption><span className="rh-live"><i aria-hidden="true" />Investment banking internship</span><b>May to Jul 2026</b><small>Advisory for private capital raising</small></figcaption>
+        </motion.figure>
+        <ul className="rh-stats" aria-label="Quest Profin in four figures">
+          {ROOM_STATS.map((x, k) => (
+            <motion.li key={x.l} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.45, delay: k * 0.08 }}>
+              <b><Count value={x.v} /></b><span>{x.l}</span><small>{x.s}</small>
+            </motion.li>
+          ))}
+        </ul>
+      </div>
+      <p className="rflow-label kicker">How each mandate ran</p>
+      <ol className="rflow" aria-label="Fundraising workflow">
+        {c.method.map((s, k) => { const Ic = STEP_ICONS[k] ?? Compass; return (
+          <motion.li key={s.t} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.45, delay: k * 0.07 }}>
+            <span className="rf-ic"><Ic size={20} aria-hidden="true" /></span>
+            <em aria-hidden="true">{String(k + 1).padStart(2, '0')}</em>
+            <b>{s.t}</b><small>{s.d}</small>
+          </motion.li>
+        ) })}
       </ol>
       <div className="room-grid">
         <div className="tabs" role="tablist" aria-label="Mandates">
@@ -308,14 +329,16 @@ export function IBRoom() {
               e.preventDefault()
               setI(n)
               setTimeout(() => document.getElementById(`mandate-tab-${n}`)?.focus(), 0)
-            }}><small>Mandate {k + 1}</small>{x.sector}</button>
+            }}><em aria-hidden="true">{String(k + 1).padStart(2, '0')}</em><span><small>Mandate {k + 1}</small>{x.sector}</span></button>
           ))}
         </div>
         <AnimatePresence mode="wait">
-          <motion.div key={i} id="mandate-panel" className="panel" role="tabpanel" aria-labelledby={`mandate-tab-${i}`} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+          <motion.div key={i} id="mandate-panel" className="panel mandate-panel" role="tabpanel" aria-labelledby={`mandate-tab-${i}`} initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+            <p className="kicker">Mandate {i + 1} of {c.mandates!.length}</p>
+            <h3 className="mp-title">{m.sector}</h3>
             <p className="lede-sm">{m.summary}</p>
             <h4>What I did</h4>
-            <ul className="ticks">{m.did.map((d) => <li key={d}>{d}</li>)}</ul>
+            <ul className="mp-did">{m.did.map((d) => <li key={d}><Check size={16} aria-hidden="true" /><span>{d}</span></li>)}</ul>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -327,7 +350,6 @@ export function IBRoom() {
     </section>
   )
 }
-
 /* ------------------------------------------------------------------ Timeline */
 function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
   const [active, setActive] = useState(0)

@@ -1,4 +1,4 @@
-﻿/** Single source of truth for contact facts and site-wide switches. Edit here, not in components. */
+/** Single source of truth for contact facts and site-wide switches. Edit here, not in components. */
 export const SITE = {
   name: 'Lakshya Jain',
   tagline: 'Finance | Investment Banking | Strategy | Analytics',
@@ -24,7 +24,7 @@ export const SITE = {
 } as const
 
 /** CFA Level I result, confirmed by the owner. Use this constant wherever the result is stated. */
-export const CFA_SCORE = '1,700+ (out of 1,900 max)'
+export const CFA_SCORE = '1,700+ (out of 1,900)'
 
 export const EMPLOYER = SITE.showEmployerName ? 'Quest Profin Advisor Pvt. Ltd.' : 'Investment Banking Advisory Firm'
 

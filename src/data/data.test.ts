@@ -20,7 +20,7 @@ describe('profile facts', () => {
     expect(SITE.github).toBe('')
   })
   it('states the confirmed CFA score and availability wording', () => {
-    expect(CFA_SCORE).toBe('1,700+ (out of 1,900 max)')
+    expect(CFA_SCORE).toBe('1,700+ (out of 1,900)')
     expect(SITE.availability).toBe('MBA completes March 2027, open to opportunities before and after')
   })
   it('has no retired facts in items, cases, timeline or site data', () => {

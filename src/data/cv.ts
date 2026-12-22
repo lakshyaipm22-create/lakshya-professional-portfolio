@@ -4,7 +4,7 @@ export interface Entry { head: string; role?: string; when: string; bullets: str
 
 export const CV = {
   summary:
-    'MBA (Finance) candidate at SCMHRD, Pune with a BBA in Business Analytics from IIFT. Hands-on DCF, trading-comparables and peer-benchmarking valuation from an investment banking internship (3 private equity mandates, INR 100 Cr+) and equity research projects. CFA Level I passed (score 1,700+ of 1,900 max); CMA Intermediate (Group II). Python, SQL, Power BI, Excel, S&P Capital IQ, Bloomberg and Thomson Reuters.',
+    'MBA (Finance) candidate at SCMHRD, Pune with a BBA in Business Analytics from IIFT. Hands-on DCF, trading-comparables and peer-benchmarking valuation from an investment banking internship (3 private equity mandates, INR 100 Cr+) and equity research projects. CFA Level I passed (score 1,700+ of 1,900); CMA Intermediate (Group II). Python, SQL, Power BI, Excel, S&P Capital IQ, Bloomberg and Thomson Reuters.',
   education: [
     { head: 'Symbiosis Centre for Management and Human Resource Development (SCMHRD), Pune', role: 'MBA (Finance), 75.5% (current). Expected completion March 2027', when: '2025 - 2027', bullets: ['Coursework: Corporate Finance, Financial Management, Investment Analysis, Valuation, Financial Markets, Business Strategy, Analytics'] },
     { head: 'Indian Institute of Foreign Trade (IIFT)', role: 'BBA (Business Analytics), 70.2%', when: '2022 - 2025', bullets: ['Coursework: Quantitative Methods, Statistics, Economics, Market Research, Business Analytics'] },
