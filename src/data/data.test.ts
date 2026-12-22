@@ -71,7 +71,7 @@ describe('cards and rows', () => {
       if (profile === 'all') expect(o).not.toContain('featured')
       else expect(o[0]).toBe('featured')
       expect(new Set(o).size).toBe(o.length)
-      expect(o.length).toBeLessThanOrEqual(profile === 'all' ? 7 : 4)
+      expect(o.length).toBeLessThanOrEqual(profile === 'all' ? 7 : 5)
       for (const r of o) expect(rowIds.has(r)).toBe(true)
       const linked = new Set<string | undefined>(inTimeline)
       if (profile !== 'all') for (const id of FEATURED[profile as keyof typeof FEATURED]) linked.add(ITEMS.find((i) => i.id === id)?.caseId)

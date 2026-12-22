@@ -62,11 +62,11 @@ export const ROWS: RowDef[] = [
 
 /** Row order and the featured row differ by view. */
 export const ROW_ORDER: Record<Profile, string[]> = {
-  ib: ['featured', 'ib', 'projects', 'consulting'],
+  ib: ['featured', 'ib', 'projects', 'consulting', 'education'],
   finance: ['featured', 'ib', 'education', 'projects'],
-  consulting: ['featured', 'consulting', 'ib', 'leadership'],
-  analytics: ['featured', 'projects', 'ib', 'consulting'],
-  leadership: ['featured', 'leadership', 'sports', 'ib'],
+  consulting: ['featured', 'consulting', 'ib', 'leadership', 'education'],
+  analytics: ['featured', 'projects', 'ib', 'consulting', 'education'],
+  leadership: ['featured', 'leadership', 'sports', 'ib', 'education'],
   all: ['ib', 'projects', 'consulting', 'leadership', 'sports', 'education'],
 }
 
@@ -75,11 +75,11 @@ export const ROW_ORDER: Record<Profile, string[]> = {
  * so the featured row never repeats a card. `all` is unused: that view shows every themed row.
  */
 export const FEATURED: Record<Profile, string[]> = {
-  ib: ['tvs', 'fma', 'finquest', 'scmhrd', 'cma', 'snap'],
+  ib: ['tvs', 'lnt', 'fma', 'finquest', 'airtel', 'enviro'],
   finance: ['finquest', 'tvs', 'fma', 'reliance', 'nafc'],
-  consulting: ['tvs', 'lnt', 'airtel', 'enviro', 'scmhrd', 'catalytics'],
-  analytics: ['iift', 'scmhrd', 'snap', 'cma', 'fma', 'tvs'],
-  leadership: ['reliance', 'capinv', 'reach', 'scmhrd', 'lnt', 'enviro'],
+  consulting: ['tvs', 'lnt', 'airtel', 'enviro', 'catalytics'],
+  analytics: ['fma', 'tvs', 'lnt', 'airtel', 'finquest', 'enviro'],
+  leadership: ['reliance', 'capinv', 'reach', 'lnt', 'enviro'],
   all: ['ib', 'cg', 'fintrinsic', 'cfabuddy', 'nafc', 'fma', 'reliance', 'cfa'],
 }
 
@@ -91,7 +91,9 @@ export function viewRows(profile: Profile): RowDef[] {
   const order = ROW_ORDER[profile]
   const themedSeen = new Set<string>()
   const themed = new Map<string, RowDef>()
-  for (const rid of order) {
+  // The education row claims its cards first, so CFA and Lean Six Sigma show there in every view.
+  const claimOrder = order.includes('education') ? ['education', ...order.filter((r) => r !== 'education')] : order
+  for (const rid of claimOrder) {
     if (rid === 'featured') continue
     const def = ROWS.find((r) => r.id === rid)!
     const ids = def.ids.filter((id) => !themedSeen.has(id))
