@@ -58,7 +58,7 @@ export const CV = {
   ] as Entry[],
   certifications: [`CFA Level I Passed, CFA Institute (August 2026), score ${CFA_SCORE}`, 'CMA Intermediate Group II Passed, ICMAI (June 2024); CMA Foundation (330/400)', 'Lean Six Sigma Green Belt, Grant Thornton Bharat (2026)'],
   achievements: [
-    "Winner, People's Choice Award and National Finalist, Reliance The Ultimate Pitch Season XI (21,000+ registrations) (2026)",
+    "Third position (People's Choice Award) and National Finalist, Reliance The Ultimate Pitch Season XI (21,000+ registrations) (2026)",
     '2nd Runner-Up, CFA Research Challenge, SCMHRD College Round (2026)',
     'National Semi-Finalist, TVS Credit E.P.I.C 8.0 Finance (2026)',
     'National Semi-Finalist, L&T OutThink (2026)',

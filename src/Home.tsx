@@ -24,10 +24,10 @@ const PITCH: Record<Profile, string> = {
 }
 
 const STATS = [
-  { v: '3', l: 'PE fundraising mandates', n: '₹100 Cr+ combined', proof: 'Read the case', to: '#/p/ib-internship' },
-  { v: '120+', l: 'investors screened', n: 'combined across mandates' },
-  { v: '10+', l: 'peers benchmarked', n: 'growth, margins, multiples' },
   { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900 max', proof: 'See the result', to: 'ev-cfa' },
+  { v: '₹100 Cr+', l: 'raised across 3 PE mandates', n: 'supported, combined', proof: 'Read the case', to: '#/p/ib-internship' },
+  { v: '120+', l: 'investors screened', n: 'combined across mandates' },
+  { v: '3rd', l: 'position, Reliance TUP', n: 'People\u2019s Choice Award · 21,000+ registrations', proof: 'See the finals page', to: '#/competition/tup' },
 ]
 
 /* ------------------------------------------------------------------ Hero */
@@ -165,7 +165,7 @@ export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void
         <div className="tup-strip-copy">
           <p className="kicker">TUP finals</p>
           <h3>Reliance The Ultimate Pitch XI</h3>
-          <p className="muted">People&rsquo;s Choice Award winner and National Finalist, from 21,000+ registrations. See the finals pitch and the photos from the stage.</p>
+          <p className="muted">Third position (People&rsquo;s Choice Award) and National Finalist, from 21,000+ registrations. See the finals pitch and the photos from the stage.</p>
           <button className="btn red sm" onClick={() => go(TUP_HASH)}>Open the TUP page <ArrowRight size={16} aria-hidden="true" /></button>
         </div>
       </div>
@@ -380,7 +380,7 @@ const NUMBERS = [
   { v: '560+', l: 'participants in a business case competition I organised' },
   { v: '22', l: 'members led as FMA President' },
   { v: '~20%', l: 'under budget across 180DC engagements' },
-  { v: '21,000+', l: 'registrations in the Reliance pitch competition; People\u2019s Choice winner' },
+  { v: '21,000+', l: 'registrations in the Reliance pitch competition; third position (People\u2019s Choice Award)' },
 ]
 const SPORT_IMG: Record<string, string> = { vb: 'sport-volleyball', cricket: 'sport-cricket', 'aikyam-win': 'sport-celebration', 'sports-comm': 'sport-committee' }
 export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {

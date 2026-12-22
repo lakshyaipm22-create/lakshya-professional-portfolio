@@ -32,6 +32,7 @@ export const LOGOS = {
   fintrinsic: L('fintrinsic.svg', 'FinTrinsic wordmark'),
   cfaBuddy: L('cfa-buddy.svg', 'CFA Buddy wordmark'),
   aikyam: L('aikyam.svg', 'Aikyam Club wordmark'),
+  finquest: L('finquest.svg', 'FinQuest wordmark'),
   dca: L('dca-churu.svg', 'District Cricket Association, Churu wordmark'),
 }
 /** Logos for each case study header, client first. */
@@ -49,7 +50,7 @@ export const CASE_LOGOS: Record<string, OrgLogo[]> = {
 /** One logo per homepage row card, by item id. Items without an entry show no logo. Competition items use competitions.ts. */
 export const ROW_LOGOS: Record<string, OrgLogo> = {
   ib: LOGOS.quest, cg: LOGOS.cgPower, val: LOGOS.iift, emh: LOGOS.ndim, catalytics: LOGOS.catalytics, nafc: LOGOS.nafc,
-  reach: LOGOS.reach, capinv: LOGOS.capinv, fma: LOGOS.fma, finquest: LOGOS.fma, 'sports-comm': LOGOS.sports,
+  reach: LOGOS.reach, capinv: LOGOS.capinv, fma: LOGOS.fma, finquest: LOGOS.finquest, 'sports-comm': LOGOS.sports,
   scmhrd: LOGOS.scmhrd, iift: LOGOS.iift, cfa: LOGOS.cfa,
   fintrinsic: LOGOS.fintrinsic, cfabuddy: LOGOS.cfaBuddy, aikyam: LOGOS.aikyam, 'aikyam-win': LOGOS.aikyam,
   vb: LOGOS.iimIndore, cricket: LOGOS.dca, cma: LOGOS.icmai, lss: LOGOS.grantThornton, snap: LOGOS.symbiosis,
@@ -58,7 +59,7 @@ export const ROW_LOGOS: Record<string, OrgLogo> = {
 export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
   nafc: [LOGOS.nafc, LOGOS.dc180],
   fma: [LOGOS.fma],
-  finquest: [LOGOS.fma],
+  finquest: [LOGOS.finquest],
   scmhrd: [LOGOS.scmhrd],
   iift: [LOGOS.iift],
   'sports-comm': [LOGOS.sports],

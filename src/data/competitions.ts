@@ -32,5 +32,5 @@ export const COMPETITIONS: Competition[] = [
   { id: 'airtel', name: 'Airtel iCreate', itemId: 'airtel', logo: './logos/airtel.svg', wordmark: 'Airtel' },
   { id: 'enviro', name: 'Enviropreneur, IIT Bombay', itemId: 'enviro', logo: './logos/iitb.svg', wordmark: 'IIT Bombay' },
   { id: 'cfarc', name: 'CFA Research Challenge', itemId: 'cfarc', logo: './logos/cfa.svg', wordmark: 'CFA Institute', caseId: 'cg-power', note: 'SCMHRD college round' },
-  { id: 'finquest', name: 'FinQuest', itemId: 'finquest', wordmark: 'FinQuest', caseId: 'fma', badge: 'Organised, not entered', note: 'The competition I launched under FMA; 300+ teams.' },
+  { id: 'finquest', name: 'FinQuest', itemId: 'finquest', logo: './logos/finquest.svg', wordmark: 'FinQuest', caseId: 'fma', badge: 'Organised, not entered', note: 'The competition I launched under FMA; 300+ teams.' },
 ]

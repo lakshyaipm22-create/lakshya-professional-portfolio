@@ -7,7 +7,7 @@ import { OrgLogos } from './OrgLogos'
 import { mailto } from './data/profile'
 import { Count, go } from './ui'
 
-const FACTS = ['Winner, People\'s Choice Award', 'National Finalist', '21,000+ registrations', '2026']
+const FACTS = ['Third position, People\'s Choice Award', 'National Finalist', '21,000+ registrations', '2026']
 
 /** Dedicated page for Reliance The Ultimate Pitch XI (TUP). */
 export default function TupPage() {
@@ -30,7 +30,7 @@ export default function TupPage() {
   }
   const stats = [
     { v: '21,000+', l: 'registrations' },
-    { v: 'Winner', l: 'People\'s Choice Award' },
+    { v: '3rd', l: 'position, People\'s Choice Award' },
     { v: 'National', l: 'Finalist, 2026' },
   ]
   return (
@@ -40,7 +40,7 @@ export default function TupPage() {
         <OrgLogos logos={[LOGOS.reliance]} />
         <p className="kicker">Case competition · 2026</p>
         <h1>Reliance The Ultimate Pitch XI</h1>
-        <p className="tp-lede">TUP is short for Reliance The Ultimate Pitch. My team reached the national finals with {TUP_IDEA.name} and won the People&rsquo;s Choice Award.</p>
+        <p className="tp-lede">TUP is short for Reliance The Ultimate Pitch. My team reached the national finals with {TUP_IDEA.name} and secured third position, the People&rsquo;s Choice Award.</p>
         <ul className="tp-facts" aria-label="Result">{FACTS.map((f) => <li key={f}>{f}</li>)}</ul>
         <ul className="tp-stats">
           {stats.map((s) => <li key={s.l}><b><Count value={s.v} /></b><span>{s.l}</span></li>)}
