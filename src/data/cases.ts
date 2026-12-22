@@ -588,6 +588,7 @@ const FIGS: Record<string, Record<string, Fig>> = {
     deliverables: F('quest-pitch-preparation', 'Illustration of Lakshya arranging printed presentation pages beside a laptop'),
     outcomes: F('quest-presenting', 'Illustration of Lakshya presenting a chart to colleagues in a conference room'),
   },
+  'cg-power': { top: F('cg-presentation', 'Illustration of Lakshya presenting the CG Power equity research deck to an SCMHRD audience') },
   reach: { context: F('reach-mentorship', 'Illustration of Lakshya in a mentorship conversation with a colleague who uses a wheelchair') },
   nafc: { method: F('healthcare-research', 'Illustration of Lakshya reading an industry report beside a telehealth diagram') },
   'cfa-buddy': { context: F('cfa-study', 'Illustration of Lakshya solving a problem at a night study desk') },
