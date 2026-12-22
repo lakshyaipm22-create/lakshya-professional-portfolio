@@ -1,14 +1,9 @@
-﻿from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='msedge')
-    for w,h in [(1440,900),(1280,720),(390,844)]:
-        ctx = b.new_context(viewport={'width':w,'height':h})
-        ctx.add_init_script("localStorage.setItem('lj-profile','ib');sessionStorage.setItem('lj-gate','1')")
-        pg = ctx.new_page(); pg.goto('http://localhost:4173/'); pg.wait_for_timeout(2500)
-        pg.screenshot(path=f'qa-shots/hero-{w}.png')
-        if w == 1440:
-            pg.evaluate("scrollTo(0, 420)"); pg.wait_for_timeout(900); pg.screenshot(path='qa-shots/hero-1440b.png')
-        if w == 390:
-            pg.evaluate("document.querySelector('.portrait').scrollIntoView({block:'center',behavior:'instant'})"); pg.wait_for_timeout(900); pg.screenshot(path='qa-shots/hero-390b.png')
-        ctx.close()
-    b.close()
+    b=p.chromium.launch(channel='chrome'); pg=b.new_page(viewport={'width':1440,'height':900},device_scale_factor=2)
+    pg.goto('http://localhost:4173/'); pg.wait_for_timeout(2500)
+    try: pg.click('text=Skip to the default view',timeout=3000)
+    except Exception: pass
+    pg.wait_for_timeout(2500)
+    print(pg.evaluate('[scrollY,document.documentElement.scrollHeight]')); pg.evaluate("window.scrollTo({top:0,behavior:'instant'})"); pg.wait_for_timeout(1500)
+    pg.screenshot(path='qa-shots/hero-hd.png',full_page=False); b.close()
