@@ -54,11 +54,9 @@ export function Hero({ profile }: { profile: Profile }) {
             <a className="btn ghost" href={mailto('Hello from your portfolio')}><Mail size={18} aria-hidden="true" /> Email me</a>
           </div>
         </div>
-        <motion.div className="portrait" style={{ y: y2 }}>
+        <div className="portrait">
           <i className="portrait-glow" aria-hidden="true" />
-          {SITE.photoCutout ? <img className="cutout" src={SITE.photoCutout} alt="Lakshya Jain" width={789} height={1150} fetchPriority="high" /> : SITE.photo ? <img className="cutout" src={SITE.photo} alt="Lakshya Jain" width={420} height={520} /> : <div className="mono" aria-hidden="true">LJ</div>}
-          <div className="portrait-tag"><strong>Lakshya Jain</strong><span>Pune, India</span></div>
-        </motion.div>
+          {SITE.photoCutout ? <img className="cutout" src={SITE.photoCutout} alt="Lakshya Jain" width={789} height={1150} fetchPriority="high" /> : SITE.photo ? <img className="cutout" src={SITE.photo} alt="Lakshya Jain" width={420} height={520} /> : <div className="mono" aria-hidden="true">LJ</div>}        </div>
       </div>
       <ul className="stats" aria-label="Verified career statistics">
         {STATS.map((s, i) => (

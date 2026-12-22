@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome'); pg=b.new_page(viewport={'width':1440,'height':900},device_scale_factor=2)
+    b=p.chromium.launch(channel='chrome'); pg=b.new_page(viewport={'width':1440,'height':1100},device_scale_factor=1)
     pg.goto('http://localhost:4173/'); pg.wait_for_timeout(2500)
     try: pg.click('text=Skip to the default view',timeout=3000)
     except Exception: pass
