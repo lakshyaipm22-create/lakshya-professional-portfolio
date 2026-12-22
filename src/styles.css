@@ -476,3 +476,7 @@ button.ev-img:focus-visible, .lb button:focus-visible, .to-top:focus-visible, .p
 /* let the backdrop show through the alternating bands */
 .room, .journey, #evidence { background: rgba(17, 17, 19, .66); box-shadow: 0 0 0 100vmax rgba(17, 17, 19, .66); }
 .journey .j-sticky { background: rgba(17, 17, 19, .94); backdrop-filter: blur(6px); }
+
+/* Card logos span the full card width */
+.card .logo-chip.org-chip { width: 100%; max-width: none; height: 64px; padding: 8px 14px; }
+.card .logo-chip.org-chip img { max-height: 46px; max-width: 92%; width: auto; height: auto; object-fit: contain; }

@@ -25,6 +25,14 @@ export const LOGOS = {
   iitb: L('iitb.svg', 'IIT Bombay logo'),
   reliance: L('reliance.png', 'Reliance Industries logo'),
   cfa: L('cfa.svg', 'CFA Institute logo'),
+  grantThornton: L('grant-thornton.png', 'Grant Thornton logo'),
+  symbiosis: L('symbiosis.png', 'Symbiosis International logo'),
+  icmai: L('icmai.png', 'ICMAI logo'),
+  iimIndore: L('iim-indore.png', 'IIM Indore logo'),
+  fintrinsic: L('fintrinsic.svg', 'FinTrinsic wordmark'),
+  cfaBuddy: L('cfa-buddy.svg', 'CFA Buddy wordmark'),
+  aikyam: L('aikyam.svg', 'Aikyam Club wordmark'),
+  dca: L('dca-churu.svg', 'District Cricket Association, Churu wordmark'),
 }
 /** Logos for each case study header, client first. */
 export const CASE_LOGOS: Record<string, OrgLogo[]> = {
@@ -43,6 +51,8 @@ export const ROW_LOGOS: Record<string, OrgLogo> = {
   ib: LOGOS.quest, cg: LOGOS.cgPower, val: LOGOS.iift, emh: LOGOS.ndim, catalytics: LOGOS.catalytics, nafc: LOGOS.nafc,
   reach: LOGOS.reach, capinv: LOGOS.capinv, fma: LOGOS.fma, finquest: LOGOS.fma, 'sports-comm': LOGOS.sports,
   scmhrd: LOGOS.scmhrd, iift: LOGOS.iift, cfa: LOGOS.cfa,
+  fintrinsic: LOGOS.fintrinsic, cfabuddy: LOGOS.cfaBuddy, aikyam: LOGOS.aikyam, 'aikyam-win': LOGOS.aikyam,
+  vb: LOGOS.iimIndore, cricket: LOGOS.dca, cma: LOGOS.icmai, lss: LOGOS.grantThornton, snap: LOGOS.symbiosis,
 }
 /** Logos for the item detail dialog. */
 export const ITEM_LOGOS: Record<string, OrgLogo[]> = {
