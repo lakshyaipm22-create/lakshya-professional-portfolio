@@ -122,7 +122,7 @@ export function BackToTop() {
 }
 /** Mobile-only pill that keeps the CV one tap away on every page. */
 export function CvFab() {
-  return <a className="cv-fab" href={SITE.cv} download aria-label="Download CV (PDF)"><Download size={18} aria-hidden="true" /> Download CV</a>
+  return <a className="cv-fab" href={SITE.cv} download aria-label="Download CV (PDF)"><Download size={18} aria-hidden="true" /><span>Download CV</span></a>
 }
 /** Home-page backdrop: faint grid and two soft glows that drift with scroll, tinted by the section in view,
  *  plus a slim side index. Fixed, behind content, ignores pointer events, static under reduced motion. */
