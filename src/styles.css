@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #0b0b0c; --bg2: #111113; --panel: #17171a; --panel2: #1f1f23; --line: #2a2a2f;
   --text: #f4f4f5; --muted: #a6a6ad; --red: #e50914; --red2: #ff3b45; --gold: #d9a441; --steel: #5b7ea8;
   --r: 14px; --r-sm: 8px; --pad: clamp(18px, 4vw, 64px); --maxw: 1320px;
@@ -56,7 +56,7 @@ main:focus { outline: none; }
 
 /* gate */
 .gate { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; overflow: auto; padding: 24px; }
-.gate-glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 40%, #e5091428, transparent 70%); pointer-events: none; }
+.gate-glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 40%, #e5091438, transparent 70%), radial-gradient(40% 40% at 90% 100%, #4a78b020, transparent 70%), radial-gradient(40% 40% at 5% 95%, #34b39c18, transparent 70%); pointer-events: none; }
 .gate-intro { position: relative; text-align: center; padding: 40px; }
 .jfx { position: relative; display: inline-block; }
 .jfx-text { position: relative; font: 400 clamp(3.2rem, 13vw, 11rem)/.9 var(--display); letter-spacing: .06em; color: var(--red); display: block; white-space: nowrap; }
@@ -71,21 +71,31 @@ main:focus { outline: none; }
 .gate-pick h1 { font: 400 clamp(2.6rem, 7vw, 5rem)/1 var(--display); margin-bottom: clamp(24px, 5vw, 48px); }
 .gate-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 28px); margin-bottom: 20px; }
 .gate-all-li { grid-column: 1 / -1; }
-.gate-card { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: none; border: 0; padding: 0; color: inherit; transition: transform .2s; }
-.gc-ava { width: 100%; aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; border: 3px solid transparent; transition: border-color .2s, transform .2s; }
-.gc-ava svg { opacity: .95; }
-.gate-card:focus-visible .gc-ava { border-color: #fff; transform: scale(1.04); }
+.gate-card { --k: var(--red); width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; background: none; border: 0; padding: 0; color: inherit; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.gc-ava { position: relative; overflow: hidden; isolation: isolate; width: 100%; aspect-ratio: 1; border-radius: 16px; display: grid; place-items: center; border: 1px solid #ffffff22; box-shadow: 0 18px 40px #000c, 0 0 0 0 transparent, inset 0 1px 0 #ffffff30, inset 0 -40px 60px #00000055; transition: border-color .3s, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.gc-ava::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 70% at 50% 0%, #ffffff30, transparent 60%), repeating-linear-gradient(135deg, #ffffff08 0 2px, transparent 2px 9px); }
+.gc-ava::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; z-index: -1; background: linear-gradient(100deg, transparent, #ffffff38, transparent); transform: skewX(-18deg); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.gc-ava svg { opacity: .98; width: 46%; height: 46%; color: #fff; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--k) 80%, #fff)) drop-shadow(0 4px 8px #0008); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.gate-card:focus-visible .gc-ava { border-color: #fff; transform: translateY(-6px) scale(1.04); box-shadow: 0 26px 50px #000, 0 0 36px color-mix(in srgb, var(--k) 65%, transparent), inset 0 1px 0 #ffffff50; }
+.gate-card:focus-visible .gc-ava::after { transform: translateX(520%) skewX(-18deg); }
+.gate-card:focus-visible .gc-ava svg { transform: scale(1.1); }
 .gate-card:focus-visible { outline: none; }
-.gc-text { display: grid; gap: 6px; }
-.gc-title { font: 400 clamp(1.5rem, 2.4vw, 2.1rem)/1 var(--display); letter-spacing: .05em; }
-.gc-line { color: var(--muted); font-size: .85rem; line-height: 1.4; }
-.gate-card:focus-visible .gc-title { color: #fff; }
-.g-red .gc-ava { background: linear-gradient(160deg, #e50914, #5a0308); } .g-steel .gc-ava { background: linear-gradient(160deg, #3d5f8a, #121c2b); }
-.g-gold .gc-ava { background: linear-gradient(160deg, #b8862c, #2e2108); } .g-teal .gc-ava { background: linear-gradient(160deg, #2b8a7a, #0b2622); }
-.gate-all { flex-direction: row; justify-content: center; gap: clamp(16px, 3vw, 32px); background: var(--red); border-radius: 16px; padding: clamp(20px, 3vw, 32px); text-align: left; }
-.gate-all:focus-visible { background: var(--red2); transform: scale(1.01); outline: 3px solid #fff; outline-offset: 2px; }
-.gate-all .gc-ava { width: clamp(72px, 9vw, 104px); flex: none; background: #00000040; border-radius: 14px; }
+.gc-text { display: grid; gap: 8px; }
+.gc-title { font: 400 clamp(1.5rem, 2.4vw, 2.1rem)/1 var(--display); letter-spacing: .06em; color: #e8e8ea; transition: color .3s, text-shadow .3s; }
+.gc-title::after { content: ""; display: block; width: 28px; height: 3px; margin: 8px auto 0; border-radius: 2px; background: var(--k); transition: width .3s; }
+.gc-line { color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.gate-card:focus-visible .gc-title { color: #fff; text-shadow: 0 0 24px color-mix(in srgb, var(--k) 70%, transparent); }
+.gate-card:focus-visible .gc-title::after { width: 64px; }
+.g-red { --k: #e50914; } .g-steel { --k: #4a78b0; } .g-gold { --k: #d9a23a; } .g-teal { --k: #34b39c; }
+.g-red .gc-ava { background: linear-gradient(160deg, #f0222c, #6a040a 70%, #2a0104); } .g-steel .gc-ava { background: linear-gradient(160deg, #4a78b0, #1a2b44 70%, #0a111c); }
+.g-gold .gc-ava { background: linear-gradient(160deg, #d9a23a, #6b4a10 70%, #241906); } .g-teal .gc-ava { background: linear-gradient(160deg, #34b39c, #11524a 70%, #06201c); }
+.gate-all { --k: #fff; position: relative; overflow: hidden; flex-direction: row; justify-content: center; gap: clamp(16px, 3vw, 32px); background: linear-gradient(110deg, #ff1f2b, #e50914 40%, #8a0510); border: 1px solid #ffffff30; border-radius: 18px; padding: clamp(20px, 3vw, 32px); text-align: left; box-shadow: 0 18px 44px #e5091440, inset 0 1px 0 #ffffff40; }
+.gate-all::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 120% at 0% 0%, #ffffff26, transparent 60%), repeating-linear-gradient(135deg, #ffffff08 0 2px, transparent 2px 9px); }
+.gate-all:focus-visible { transform: translateY(-3px) scale(1.01); box-shadow: 0 24px 60px #e5091480; outline: 3px solid #fff; outline-offset: 3px; }
+.gate-all .gc-ava { width: clamp(72px, 9vw, 104px); flex: none; background: #0000004d; border-radius: 16px; border-color: #ffffff40; box-shadow: inset 0 1px 0 #ffffff30; }
+.gate-all .gc-text { position: relative; }
 .gate-all .gc-title { font-size: clamp(2rem, 4vw, 3.2rem); color: #fff; }
+.gate-all .gc-title::after { display: none; }
 .gate-all .gc-line { color: #fff; font-size: clamp(.95rem, 1.6vw, 1.15rem); }
 .tilt { transition: transform .15s ease-out; transform-style: preserve-3d; will-change: transform; }
 
@@ -338,9 +348,12 @@ main:focus { outline: none; }
 /* precise-pointer hover effects only (touch gets no sticky hover) */
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); }
-  .gate-card:hover .gc-ava { border-color: #fff; transform: scale(1.04); }
-  .gate-card:hover .gc-title { color: #fff; }
-  .gate-all:hover { background: var(--red2); transform: scale(1.01); }
+  .gate-card:hover .gc-ava { border-color: #fff; transform: translateY(-6px) scale(1.04); box-shadow: 0 26px 50px #000, 0 0 36px color-mix(in srgb, var(--k) 65%, transparent), inset 0 1px 0 #ffffff50; }
+  .gate-card:hover .gc-ava::after { transform: translateX(520%) skewX(-18deg); }
+  .gate-card:hover .gc-ava svg { transform: scale(1.1); }
+  .gate-card:hover .gc-title { color: #fff; text-shadow: 0 0 24px color-mix(in srgb, var(--k) 70%, transparent); }
+  .gate-card:hover .gc-title::after { width: 64px; }
+  .gate-all:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 24px 60px #e5091480; }
   .card:hover { transform: translateY(-6px) scale(1.04); border-color: #ffffff55; box-shadow: 0 28px 60px #000c; z-index: 3; }
   .sport:hover { border-color: #ffffff55; }
   .deeper-card:hover { border-color: #ffffff55; transform: translateY(-3px); }
