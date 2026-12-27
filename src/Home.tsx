@@ -316,9 +316,10 @@ function ProductCard({ p, flip }: { p: Product; flip: boolean }) {
         </div>
       </div>
       <div className="prod-under">
-        <ol className="prod-flow" aria-label={`${p.name} architecture`}>
-          {p.flow.map((n) => <li key={n.n}><b>{n.n}</b><small>{n.s}</small></li>)}
-        </ol>
+        <div className="prod-skills">
+          <div><h4>Finance skills shown</h4><ul>{p.finance.map((s) => <li key={s}>{s}</li>)}</ul></div>
+          <div><h4>AI skills shown</h4><ul>{p.ai.map((s) => <li key={s}>{s}</li>)}</ul></div>
+        </div>
         <ul className="prod-dec">
           {p.decisions.map((d) => <li key={d.t}><b>{d.t}</b><span>{d.d}</span></li>)}
         </ul>
