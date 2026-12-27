@@ -14,7 +14,6 @@ import { LOGOS, ITEM_LOGOS, ROW_LOGOS, logosForMoment } from './data/logos'
 import { V } from './data/visuals'
 import { PRODUCTS, type Product } from './data/products'
 import { Count, Tilt, SectionHead, go, EvidenceSlot, Lightbox } from './ui'
-
 const PITCH: Record<Profile, string> = {
   ib: 'Valuation, peer benchmarking and investor targeting for private capital raises.',
   finance: 'DCF, comps and sum-of-the-parts research, with earnings-quality checks and CFA Level I passed (1,700+ of 1,900).',
@@ -23,14 +22,12 @@ const PITCH: Record<Profile, string> = {
   leadership: 'Led 22-member and 12-member teams; national-level competitor in volleyball and case competitions.',
   all: 'Finance, investment banking, analytics and leadership in one profile.',
 }
-
 const STATS = [
   { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900', proof: 'See the result', to: 'ev-cfa' },
   { v: '₹100 Cr+', l: 'raised across 3 PE mandates', n: 'supported, combined', proof: 'Read the case', to: '#/p/ib-internship' },
   { v: '120+', l: 'investors screened', n: 'combined across mandates', proof: 'Read the internship', to: '#/p/ib-internship' },
   { v: 'Winner', l: 'People\u2019s Choice Award', n: 'Reliance TUP · 21,000+ registrations', proof: 'See the finals page', to: '#/competition/tup' },
 ]
-
 /* ------------------------------------------------------------------ Hero */
 export function Hero({ profile }: { profile: Profile }) {
   const reduce = useReducedMotion()
@@ -81,10 +78,8 @@ export function Hero({ profile }: { profile: Profile }) {
   )
 }
 const TICKER = ['CFA Level I passed', 'SNAP 2024: 99.59 percentile', '3 private-equity mandates, ₹100 Cr+', '120+ investors screened', 'Reliance TUP XI: Winner, People’s Choice Award', 'Fintrinsic: 9,000+ companies covered', 'CFA Buddy: 1,500+ confidence-tagged questions', 'FinQuest: 300+ teams', 'Lean Six Sigma Green Belt']
-
 /* ------------------------------------------------------------------ Rows */
 interface RowCard { key: string; title: string; sub: string; meta: string; blurb: string; stat?: { v: string; l: string }; hue: string; match: boolean; cta: string; open: () => void; logo?: string; wordmark?: string; lead?: boolean; badge?: string }
-
 function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: string; cards: RowCard[] }) {
   const sc = useRef<HTMLUListElement>(null)
   const [edge, setEdge] = useState({ l: true, r: false })
@@ -133,7 +128,6 @@ function Row({ id, title, kicker, cards }: { id: string; title: string; kicker: 
     </section>
   )
 }
-
 export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i: Item) => void }) {
   const toCard = (i: Item): RowCard => ({
     logo: COMPETITIONS.find((k) => k.itemId === i.id)?.logo ?? ROW_LOGOS[i.id]?.src, wordmark: COMPETITIONS.find((k) => k.itemId === i.id)?.wordmark,
@@ -151,7 +145,6 @@ export function Rows({ profile, onOpenItem }: { profile: Profile; onOpenItem: (i
     </div>
   )
 }
-
 /* ------------------------------------------------------------------ Case competitions */
 export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
   const cards: RowCard[] = COMPETITIONS.map((k) => {
@@ -180,7 +173,6 @@ export function CaseCompetitions({ onOpenItem }: { onOpenItem: (i: Item) => void
     </section>
   )
 }
-
 /* ------------------------------------------------------------------ Detail dialog */
 export function Detail({ item, onClose }: { item: Item | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -208,7 +200,6 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
     </dialog>
   )
 }
-
 /* ------------------------------------------------------------------ Skill universe */
 ﻿export function SkillUniverse({ cat, onCat }: { cat: string; onCat: (id: string) => void }) {
   const reduce = useReducedMotion()
@@ -438,9 +429,6 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
           <p className="kicker">Season {s.n} · {moments.length} episodes</p>
           <h3>{s.title}</h3>
           <p className="lede">{s.line}, {s.span}.</p>
-          <ul className="kinds" aria-label="Episodes by type">
-            {Object.entries(moments.reduce<Record<string, number>>((a, m) => { a[m.kind] = (a[m.kind] ?? 0) + 1; return a }, {})).map(([k, n]) => <li key={k} data-kind={k}><b>{n}</b> {k}</li>)}
-          </ul>
           {s.wide && (
             <figure className="wide">
               <img src={s.wide} alt={s.wideAlt} width={1200} height={930} loading="lazy" />
@@ -477,7 +465,6 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
     </div>
   )
 }
-
 export function Journey() {
   const eras = [0, 1, 2] as const
   return (
@@ -646,5 +633,4 @@ export function Footer() {
     </footer>
   )
 }
-
 
