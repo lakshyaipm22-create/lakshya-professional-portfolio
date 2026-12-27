@@ -27,7 +27,7 @@ const PITCH: Record<Profile, string> = {
 const STATS = [
   { v: 'CFA I', l: 'Level I passed', n: 'Aug 2026 · 1,700+ of 1,900', proof: 'See the result', to: 'ev-cfa' },
   { v: '₹100 Cr+', l: 'raised across 3 PE mandates', n: 'supported, combined', proof: 'Read the case', to: '#/p/ib-internship' },
-  { v: '120+', l: 'investors screened', n: 'combined across mandates' },
+  { v: '120+', l: 'investors screened', n: 'combined across mandates', proof: 'Read the internship', to: '#/p/ib-internship' },
   { v: 'Winner', l: 'People\u2019s Choice Award', n: 'Reliance TUP · 21,000+ registrations', proof: 'See the finals page', to: '#/competition/tup' },
 ]
 
@@ -438,6 +438,9 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
           <p className="kicker">Season {s.n} · {moments.length} episodes</p>
           <h3>{s.title}</h3>
           <p className="lede">{s.line}, {s.span}.</p>
+          <ul className="kinds" aria-label="Episodes by type">
+            {Object.entries(moments.reduce<Record<string, number>>((a, m) => { a[m.kind] = (a[m.kind] ?? 0) + 1; return a }, {})).map(([k, n]) => <li key={k} data-kind={k}><b>{n}</b> {k}</li>)}
+          </ul>
           {s.wide && (
             <figure className="wide">
               <img src={s.wide} alt={s.wideAlt} width={1200} height={930} loading="lazy" />
@@ -455,8 +458,9 @@ function Season({ s, moments }: { s: EraDef; moments: Moment[] }) {
         </div>
         <ol className="j-list">
           {moments.map((m, i) => (
-            <li key={`${m.when}-${m.title}`} data-i={i} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : ''}>
-              <p className="kicker">{m.when} · {m.kind}</p>
+            <li key={`${m.when}-${m.title}`} data-i={i} data-kind={m.kind} ref={(el) => { refs.current[i] = el }} className={i === active ? 'on' : i < active ? 'past' : ''}>
+              <span className="j-node" aria-hidden="true" />
+              <p className="kicker"><span className="kind-pill">{m.kind}</span> {m.when}</p>
               <h3>{m.title}</h3>
               {(() => { const lg = m.logos ?? logosForMoment(m.title, m.org, m.text); return lg.length ? <div className="org-line"><OrgLogos logos={lg} /><p className="org">{m.org}</p></div> : <p className="org">{m.org}</p> })()}
               <p>{m.text}</p>

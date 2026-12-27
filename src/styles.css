@@ -808,3 +808,28 @@ html, body { overflow-x: clip; }
 @keyframes ht-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ht-track { animation: none; } .live-dot { animation: none; } }
 
+
+/* journey v2 */
+.journey .j-year { background: linear-gradient(180deg, #ff4650 10%, #e50914 55%, #6e0509); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 34px #e5091466); }
+.journey .j-sticky p { font-weight: 600; color: var(--text); letter-spacing: .04em; }
+.journey .j-rail span { height: 5px; border-radius: 3px; }
+.journey .j-rail span.on { background: linear-gradient(90deg, var(--red), #ff8a3d); box-shadow: 0 0 12px #e5091488; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.kinds li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; font-size: .84rem; font-weight: 600; border: 1px solid color-mix(in srgb, var(--k, var(--red)) 55%, transparent); background: color-mix(in srgb, var(--k, var(--red)) 14%, transparent); }
+.kinds li b { font: 400 1.15rem/1 var(--display); color: var(--k, var(--red2)); }
+[data-kind='Education'] { --k: #5b9bff; } [data-kind='Credential'] { --k: #d9a441; } [data-kind='Experience'] { --k: #e50914; } [data-kind='Consulting'] { --k: #ff8a3d; }
+[data-kind='Leadership'] { --k: #b07cff; } [data-kind='Research'] { --k: #2fbf71; } [data-kind='Product'] { --k: #ff4fa3; } [data-kind='Competition'] { --k: #ffd23f; }
+[data-kind='Sport'] { --k: #4fd1c5; } [data-kind='Next'] { --k: #ffffff; }
+.kind-pill { display: inline-block; padding: 3px 10px; margin-right: 8px; border-radius: 99px; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--k, var(--red)); box-shadow: 0 0 16px color-mix(in srgb, var(--k, var(--red)) 60%, transparent); }
+.j-list li { position: relative; margin-left: 10px; padding: 30px 28px 30px 38px; border-left: 2px solid var(--line); border-radius: 0 18px 18px 0; transition: opacity .35s, background .35s, transform .35s, border-color .35s; }
+.j-list li.past { border-left-color: color-mix(in srgb, var(--red) 55%, transparent); opacity: .6; }
+.j-list li.on { opacity: 1; transform: translateX(6px); border-left-color: var(--k, var(--red)); background: linear-gradient(90deg, color-mix(in srgb, var(--k, var(--red)) 16%, transparent), transparent 70%); box-shadow: inset 0 0 0 1px #ffffff0d; }
+.j-node { position: absolute; left: -9px; top: 38px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: all .35s; }
+.j-list li.past .j-node { background: var(--red); border-color: var(--red); }
+.j-list li.on .j-node { background: var(--k, var(--red)); border-color: #fff; transform: scale(1.35); box-shadow: 0 0 0 6px color-mix(in srgb, var(--k, var(--red)) 30%, transparent), 0 0 24px var(--k, var(--red)); animation: node-ping 2s infinite; }
+@keyframes node-ping { 70% { box-shadow: 0 0 0 14px transparent, 0 0 24px var(--k, var(--red)); } }
+.j-list li.on h3 { text-shadow: 0 0 30px color-mix(in srgb, var(--k, var(--red)) 45%, transparent); }
+.j-list .ep-img img { border-radius: 14px; box-shadow: 0 20px 50px #000a; }
+@media (max-width: 900px) { .j-list li { margin-left: 8px; padding: 22px 16px 22px 28px; } .j-list li.on { transform: none; } .j-node { top: 30px; } }
+@media (prefers-reduced-motion: reduce) { .j-list li.on .j-node { animation: none; } }
+
