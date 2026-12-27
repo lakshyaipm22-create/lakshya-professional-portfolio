@@ -837,3 +837,14 @@ html, body { overflow-x: clip; }
 /* tap targets */
 @media (max-width: 760px) { .live-now a { display: inline-flex; align-items: center; min-height: 36px; } }
 
+
+/* ui-ux polish: nav fit at mid widths */
+.view-btn { max-width: 220px; }
+.nav-links { min-width: 0; }
+@media (max-width: 1500px) and (min-width: 901px) {
+  .nav { gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links button, .nav-links a { padding: 8px 9px; font-size: .88rem; white-space: nowrap; }
+  .hide-md { display: none; }
+  .view-btn { max-width: 190px; }
+}

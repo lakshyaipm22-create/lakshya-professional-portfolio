@@ -77,7 +77,7 @@ export default function Nav({ profile, onProfile, onSection, home }: { profile: 
           )}
         </div>
         <a className="btn ghost sm hide-sm" href={SITE.cv} download><Download size={15} aria-hidden="true" /> CV</a>
-        <a className="btn red sm hide-sm" href={mailto('Hello from your portfolio')}><Mail size={15} aria-hidden="true" /> Contact</a>
+        <a className="btn red sm hide-sm hide-md" href={mailto('Hello from your portfolio')}><Mail size={15} aria-hidden="true" /> Contact</a>
         <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </div>
     </header>
