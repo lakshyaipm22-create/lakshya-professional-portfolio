@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #0b0b0c; --bg2: #111113; --panel: #17171a; --panel2: #1f1f23; --line: #2a2a2f;
   --text: #f4f4f5; --muted: #a6a6ad; --red: #e50914; --red2: #ff3b45; --gold: #d9a441; --steel: #5b7ea8;
   --r: 14px; --r-sm: 8px; --pad: clamp(18px, 4vw, 64px); --maxw: 1320px;
@@ -76,7 +76,7 @@ main:focus { outline: none; }
 .gc-ava::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 70% at 50% 0%, #ffffff30, transparent 60%), repeating-linear-gradient(135deg, #ffffff08 0 2px, transparent 2px 9px); }
 .gc-ava::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; z-index: -1; background: linear-gradient(100deg, transparent, #ffffff38, transparent); transform: skewX(-18deg); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
 .gc-ava svg { opacity: .98; width: 46%; height: 46%; color: #fff; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--k) 80%, #fff)) drop-shadow(0 4px 8px #0008); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-.gate-card:focus-visible .gc-ava { border-color: #fff; transform: translateY(-6px) scale(1.04); box-shadow: 0 26px 50px #000, 0 0 36px color-mix(in srgb, var(--k) 65%, transparent), inset 0 1px 0 #ffffff50; }
+.gate-card:focus-visible .gc-ava { border-color: #fff; outline: 3px solid #fff; outline-offset: 4px; transform: translateY(-6px) scale(1.04); box-shadow: 0 26px 50px #000, 0 0 36px color-mix(in srgb, var(--k) 65%, transparent), inset 0 1px 0 #ffffff50; }
 .gate-card:focus-visible .gc-ava::after { transform: translateX(520%) skewX(-18deg); }
 .gate-card:focus-visible .gc-ava svg { transform: scale(1.1); }
 .gate-card:focus-visible { outline: none; }
