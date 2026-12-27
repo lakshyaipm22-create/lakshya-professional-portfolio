@@ -701,3 +701,15 @@ html, body { overflow-x: clip; }
 .tour-grid button:hover { border-color: #e5091488; transform: translateY(-4px); }
 .tour-grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
 .tour-grid span { display: grid; gap: 4px; padding: 14px 16px; } .tour-grid b { font: 400 1.4rem/1.05 var(--display); letter-spacing: .03em; } .tour-grid small { color: var(--muted); line-height: 1.45; }
+
+.prod-under { grid-column: 1 / -1; display: grid; gap: 18px; margin-top: 6px; }
+.prod-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; counter-reset: s; }
+.prod-flow li { position: relative; display: grid; gap: 3px; padding: 14px 16px; border: 1px solid var(--line); background: var(--panel); }
+.prod-flow li:first-child { border-radius: 12px 0 0 12px; } .prod-flow li:last-child { border-radius: 0 12px 12px 0; } .prod-flow li + li { border-left: 0; }
+.prod-flow li + li::before { content: ''; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; background: var(--panel); border-top: 1px solid #e5091488; border-right: 1px solid #e5091488; transform: translateY(-50%) rotate(45deg); z-index: 1; }
+.prod-flow b { font: 400 1.25rem/1 var(--display); letter-spacing: .04em; } .prod-flow small { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.prod-dec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.prod-dec li { display: grid; gap: 6px; align-content: start; padding: 16px; border-radius: 12px; border: 1px solid var(--line); border-top: 2px solid var(--red); background: linear-gradient(180deg, #ffffff08, transparent); }
+.prod-dec b { font-size: .95rem; line-height: 1.25; } .prod-dec span { color: var(--muted); font-size: .86rem; line-height: 1.5; }
+@media (max-width: 1100px) { .prod-dec { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .prod-flow { grid-auto-flow: row; } .prod-flow li, .prod-flow li:first-child, .prod-flow li:last-child { border-radius: 0; border-left: 1px solid var(--line); } .prod-flow li + li { border-top: 0; } .prod-flow li + li::before { display: none; } .prod-flow li:first-child { border-radius: 12px 12px 0 0; } .prod-flow li:last-child { border-radius: 0 0 12px 12px; } .prod-dec { grid-template-columns: 1fr; } }

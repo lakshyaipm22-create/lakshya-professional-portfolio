@@ -315,6 +315,14 @@ function ProductCard({ p, flip }: { p: Product; flip: boolean }) {
           ))}
         </div>
       </div>
+      <div className="prod-under">
+        <ol className="prod-flow" aria-label={`${p.name} architecture`}>
+          {p.flow.map((n) => <li key={n.n}><b>{n.n}</b><small>{n.s}</small></li>)}
+        </ol>
+        <ul className="prod-dec">
+          {p.decisions.map((d) => <li key={d.t}><b>{d.t}</b><span>{d.d}</span></li>)}
+        </ul>
+      </div>
       <Lightbox items={items} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
     </motion.article>
   )
