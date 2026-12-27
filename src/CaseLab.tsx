@@ -93,7 +93,7 @@ function Tour({ id }: { id: string }) {
       <p><a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a></p>
       <ul className="tour-grid">
         {p.shots.map((x, i) => (
-          <li key={x.src}><button type="button" onClick={() => setLb(i)} aria-label={`View larger: ${x.title}`}><img src={x.src} alt={`${p.name}: ${x.title}`} width={x.w} height={x.h} loading="lazy" /><span><b>{x.title}</b><small>{x.note}</small></span></button></li>
+          <li key={x.src}><button type="button" onClick={() => setLb(i)} aria-label={`View larger: ${x.title}`}><span className="tg-i"><img src={x.src} alt={`${p.name}: ${x.title}`} width={x.w} height={x.h} loading="lazy" /></span><span className="tg-t"><b>{x.title}</b><small>{x.note}</small></span></button></li>
         ))}
       </ul>
       <Lightbox items={items} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
@@ -187,14 +187,14 @@ function tabsFor(c: Case, fig: Fig): Tab[] {
   })
   if (productById(c.id)) tabs.push({ id: 'tour', label: 'Product tour', hint: 'The live app, screen by screen', body: <Tour id={c.id} /> })
   tabs.push({
-    id: 'toolkit', label: 'Toolkit', hint: 'Tools and work samples',
+    id: 'toolkit', label: 'Toolkit', hint: productById(c.id) ? 'Tools and technologies' : 'Tools and work samples',
     body: (
       <>
         <h3>Tools and technologies</h3>
         <ul className="pills">{c.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-        <h3 className="lab-sub">Work samples</h3>
+        {!productById(c.id) && <h3 className="lab-sub">Work samples</h3>}
         {c.chart && <Suspense fallback={<div className="chart-skel" aria-busy="true" />}><Chart kind={c.chart} /></Suspense>}
-        <div className="slots">{c.evidence.map((e) => <EvidenceSlot key={e.label} {...e} />)}</div>
+        {!productById(c.id) && <div className="slots">{c.evidence.map((e) => <EvidenceSlot key={e.label} {...e} />)}</div>}
       </>
     ),
   })

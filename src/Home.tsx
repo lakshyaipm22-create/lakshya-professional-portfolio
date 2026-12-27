@@ -332,7 +332,7 @@ export function Products() {
   return (
     <section id="products" className="sec products">
       <SectionHead kicker="Products I built" title="Finance tools, shipped and live" sub="Two working web apps I specified and built with AI coding agents. Open them, or step through the screens here." />
-      {PRODUCTS.map((p, i) => <ProductCard key={p.id} p={p} flip={i % 2 === 1} />)}
+      {PRODUCTS.map((p, i) => <ProductCard key={p.id} p={p} flip={false} />)}
     </section>
   )
 }

@@ -76,9 +76,9 @@ export default function App() {
               <Hero profile={profile} />
               <Rows profile={profile} onOpenItem={setItem} />
               <IBRoom />
-              <Products />
               <Journey />
               <CaseCompetitions onOpenItem={setItem} />
+              <Products />
               <Beyond onOpenItem={setItem} />
               <EvidenceGallery />
               <SkillUniverse cat={cat} onCat={setCat} />
