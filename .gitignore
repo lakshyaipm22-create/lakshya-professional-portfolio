@@ -12,3 +12,5 @@ private/
 docs-private/
 
 private/
+.vercel
+.env*
