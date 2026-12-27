@@ -582,7 +582,7 @@ export function Contact() {
   const FACTS = ['CFA Level I passed', 'CMA Intermediate Group II', 'Lean Six Sigma Green Belt', 'SNAP 2024: 99.59 percentile', '\u20b9100 Cr+ across 3 PE mandates', '120+ investors screened', 'Reliance TUP: People\u2019s Choice Award winner', 'CFA Research Challenge: 2nd runner-up', 'FinTrinsic: 9,000+ companies covered']
   const fade = (i: number) => reduce ? {} : { initial: { opacity: 0, y: 26 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-8%' }, transition: { delay: i * 0.08, duration: 0.5 } }
   return (
-    <section id="contact" className="sec contact c2" style={{ ['--cbg' as string]: `url(${V['contact-skyline'].src})` }}>
+    <section id="contact" className="sec contact c2" style={{ ['--cbg' as string]: `url(${new URL(V['contact-skyline'].src, document.baseURI).href})` }}>
       <div className="c2-orb" aria-hidden="true"><i /><i /></div>
       <div className="c2-head">
         <p className="kicker">Let&rsquo;s talk</p>
