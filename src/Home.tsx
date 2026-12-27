@@ -38,14 +38,23 @@ export function Hero({ profile }: { profile: Profile }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 120])
   const y2 = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 50])
+  const goProducts = (e: { preventDefault: () => void }) => { e.preventDefault(); document.getElementById('products')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }
   return (
-    <section className="hero" id="top" ref={ref}>
+    <section className="hero" id="top" ref={ref} onMouseMove={reduce ? undefined : (e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`) }}>
       <motion.div className="hero-bg" style={{ y }} aria-hidden="true"><i /><i /><i /></motion.div>
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="chip"><span className="dot" /> {SITE.availability}</p>
           <p className="kicker">MBA Finance · SCMHRD Pune · BBA Business Analytics · IIFT</p>
-          <h1 className="name" aria-label={SITE.name}><span>LAKSHYA</span><span>JAIN</span></h1>
+          <h1 className="name" aria-label={SITE.name}>
+            {['LAKSHYA', 'JAIN'].map((w, wi) => (
+              <span key={w} aria-hidden="true">
+                {w.split('').map((ch, ci) => (
+                  <motion.em key={ci} initial={reduce ? false : { y: '70%', opacity: 0, rotateX: -70 }} animate={{ y: 0, opacity: 1, rotateX: 0 }} transition={{ delay: 0.15 + (wi * 7 + ci) * 0.045, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>{ch}</motion.em>
+                ))}
+              </span>
+            ))}
+          </h1>
           <p className="tag">{SITE.tagline}</p>
           <p className="lede">{SITE.intro}</p>
           <p className="pitch" key={profile}>{PITCH[profile]}</p>
@@ -54,6 +63,7 @@ export function Hero({ profile }: { profile: Profile }) {
             <a className="btn light" href="#rows" onClick={(e) => { e.preventDefault(); document.getElementById('rows')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }}>Explore projects <ArrowRight size={18} aria-hidden="true" /></a>
             <a className="btn ghost" href={mailto('Hello from your portfolio')}><Mail size={18} aria-hidden="true" /> Email me</a>
           </div>
+          <p className="live-now"><span className="live-dot" aria-hidden="true" /> Live now: <a href="#products" onClick={goProducts}>Fintrinsic equity terminal</a> <i aria-hidden="true">·</i> <a href="#products" onClick={goProducts}>CFA Buddy study app</a></p>
         </div>
         <div className="portrait">
           <i className="portrait-glow" aria-hidden="true" />
@@ -66,9 +76,11 @@ export function Hero({ profile }: { profile: Profile }) {
           </motion.li>
         ))}
       </ul>
+      <div className="hero-ticker" aria-hidden="true"><div className="ht-track">{[0, 1].map((k) => <ul key={k}>{TICKER.map((x) => <li key={x}>{x}</li>)}</ul>)}</div></div>
     </section>
   )
 }
+const TICKER = ['CFA Level I passed', 'SNAP 2024: 99.59 percentile', '3 private-equity mandates, ₹100 Cr+', '120+ investors screened', 'Reliance TUP XI: Winner, People’s Choice Award', 'Fintrinsic: 9,000+ companies covered', 'CFA Buddy: 1,500+ confidence-tagged questions', 'FinQuest: 300+ teams', 'Lean Six Sigma Green Belt']
 
 /* ------------------------------------------------------------------ Rows */
 interface RowCard { key: string; title: string; sub: string; meta: string; blurb: string; stat?: { v: string; l: string }; hue: string; match: boolean; cta: string; open: () => void; logo?: string; wordmark?: string; lead?: boolean; badge?: string }
