@@ -1,7 +1,8 @@
 import { Suspense, lazy, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { Case } from './data/cases'
-import { Count, EvidenceSlot } from './ui'
+import { Count, EvidenceSlot, Lightbox } from './ui'
+import { productById } from './data/products'
 
 const Chart = lazy(() => import('./Charts'))
 
@@ -82,6 +83,23 @@ function Mandates({ c, fig }: { c: Case; fig: Fig }) {
   )
 }
 
+function Tour({ id }: { id: string }) {
+  const p = productById(id)!
+  const [lb, setLb] = useState<number | null>(null)
+  const items = p.shots.map((x) => ({ src: x.src, title: `${p.name}: ${x.title}`, sub: x.note }))
+  return (
+    <>
+      <p>{p.blurb}</p>
+      <p><a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a></p>
+      <ul className="tour-grid">
+        {p.shots.map((x, i) => (
+          <li key={x.src}><button type="button" onClick={() => setLb(i)} aria-label={`View larger: ${x.title}`}><img src={x.src} alt={`${p.name}: ${x.title}`} width={x.w} height={x.h} loading="lazy" /><span><b>{x.title}</b><small>{x.note}</small></span></button></li>
+        ))}
+      </ul>
+      <Lightbox items={items} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
+    </>
+  )
+}
 function tabsFor(c: Case, fig: Fig): Tab[] {
   const tabs: Tab[] = []
   tabs.push({
@@ -167,6 +185,7 @@ function tabsFor(c: Case, fig: Fig): Tab[] {
       </>
     ),
   })
+  if (productById(c.id)) tabs.push({ id: 'tour', label: 'Product tour', hint: 'The live app, screen by screen', body: <Tour id={c.id} /> })
   tabs.push({
     id: 'toolkit', label: 'Toolkit', hint: 'Tools and work samples',
     body: (

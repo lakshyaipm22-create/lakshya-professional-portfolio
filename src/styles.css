@@ -669,3 +669,35 @@ html, body { overflow-x: clip; }
 .honest { border-radius: 16px; box-shadow: 0 0 0 1px #d9a44122, 0 20px 50px #0008; }
 @media (max-width: 900px) { .rh-wrap { grid-template-columns: 1fr; } .rh-fig { min-height: 260px; } .rflow { grid-template-columns: 1fr 1fr; } .rflow::before { display: none; } .mp-did { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .rflow { grid-template-columns: 1fr; } .rh-stats li { padding: 16px; } .rh-stats b { font-size: 2.3rem; } }
+
+/* products */
+.products { padding-block: clamp(56px, 7.5vw, 104px); }
+.prod { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: clamp(22px, 4vw, 56px); align-items: center; margin-top: clamp(36px, 5vw, 64px); }
+.prod.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); } .prod.flip .prod-copy { order: 2; }
+.prod-copy h3 { font: 400 clamp(2.6rem, 5vw, 4.2rem)/.95 var(--display); letter-spacing: .03em; margin: 6px 0 10px; }
+.prod-line { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+.prod-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+.prod-facts li { border: 1px solid #e5091466; background: #e5091414; border-radius: 99px; padding: 6px 14px; font-size: .86rem; font-weight: 600; }
+.prod-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.prod-stage { min-width: 0; }
+.browser { border-radius: 14px; overflow: hidden; border: 1px solid #ffffff22; background: #0d1117; box-shadow: 0 40px 90px #000b, 0 0 0 1px #e5091422, 0 0 80px #e5091418; transform: perspective(1600px) rotateY(-3deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.prod.flip .browser { transform: perspective(1600px) rotateY(3deg); } .browser:hover, .prod.flip .browser:hover { transform: none; }
+.b-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #17171a; border-bottom: 1px solid var(--line); }
+.b-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a40; } .b-bar i:nth-child(1) { background: #ff5f57; } .b-bar i:nth-child(2) { background: #febc2e; } .b-bar i:nth-child(3) { background: #28c840; }
+.b-bar span { margin-left: 10px; font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.b-shot { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #0d1117; cursor: zoom-in; overflow: hidden; }
+.b-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.b-zoom { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; font-size: .78rem; font-weight: 600; background: #0b0b0ccc; border: 1px solid #ffffff33; backdrop-filter: blur(6px); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+.b-shot:hover .b-zoom, .b-shot:focus-visible .b-zoom { opacity: 1; transform: none; }
+.prod-cap { margin: 14px 2px 12px; color: var(--muted); min-height: 3em; } .prod-cap b { color: var(--text); }
+.prod-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.prod-thumbs button { aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .55; background: #0d1117; transition: opacity .2s, border-color .2s, transform .2s; padding: 0; }
+.prod-thumbs button:hover { opacity: .9; transform: translateY(-2px); } .prod-thumbs button.on { opacity: 1; border-color: var(--red); }
+.prod-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+@media (max-width: 900px) { .prod, .prod.flip { grid-template-columns: 1fr; } .prod.flip .prod-copy { order: 0; } .browser, .prod.flip .browser { transform: none; } .prod-thumbs { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); } }
+/* case page product tour */
+.tour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+.tour-grid button { text-align: left; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); transition: border-color .2s, transform .25s; }
+.tour-grid button:hover { border-color: #e5091488; transform: translateY(-4px); }
+.tour-grid img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+.tour-grid span { display: grid; gap: 4px; padding: 14px 16px; } .tour-grid b { font: 400 1.4rem/1.05 var(--display); letter-spacing: .03em; } .tour-grid small { color: var(--muted); line-height: 1.45; }

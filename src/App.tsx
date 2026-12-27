@@ -8,7 +8,7 @@ import JourneyPage from './JourneyPage'
 import TupPage from './TupPage'
 import Transition from './Transition'
 import { BackToTop, Ambient, CvFab } from './ui'
-import { Hero, Rows, SkillUniverse, IBRoom, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
+import { Hero, Rows, SkillUniverse, IBRoom, Products, Journey, CaseCompetitions, Beyond, EvidenceGallery, Contact, Footer, Detail } from './Home'
 import { parseRoute, routeKey } from './route'
 import { caseById } from './data/cases'
 import type { Item } from './data/items'
@@ -75,7 +75,7 @@ export default function App() {
             <motion.div key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>
               <Hero profile={profile} />
               <Rows profile={profile} onOpenItem={setItem} />
-              <IBRoom />
+              <IBRoom />`n              <Products />
               <Journey />
               <CaseCompetitions onOpenItem={setItem} />
               <Beyond onOpenItem={setItem} />

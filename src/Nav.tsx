@@ -5,6 +5,7 @@ import { PROFILES, SITE, mailto, type Profile } from './data/profile'
 export const SECTIONS = [
   { id: 'rows', label: 'Explore' },
   { id: 'room', label: 'IB project' },
+  { id: 'products', label: 'Products' },
   { id: 'journey', label: 'Journey' },
   { id: 'competitions', label: 'Competitions' },
   { id: 'beyond', label: 'Beyond' },

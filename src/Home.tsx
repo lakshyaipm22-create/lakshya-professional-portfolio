@@ -12,6 +12,7 @@ import { caseById } from './data/cases'
 import { OrgLogos } from './OrgLogos'
 import { LOGOS, ITEM_LOGOS, ROW_LOGOS, logosForMoment } from './data/logos'
 import { V } from './data/visuals'
+import { PRODUCTS, type Product } from './data/products'
 import { Count, Tilt, SectionHead, go, EvidenceSlot, Lightbox } from './ui'
 
 const PITCH: Record<Profile, string> = {
@@ -277,6 +278,52 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
           </AnimatePresence>
         </div>
       </div>
+    </section>
+  )
+}
+/* ------------------------------------------------------------------ Products */
+function ProductCard({ p, flip }: { p: Product; flip: boolean }) {
+  const [k, setK] = useState(0)
+  const [lb, setLb] = useState<number | null>(null)
+  const s = p.shots[k]
+  const items = p.shots.map((x) => ({ src: x.src, title: `${p.name}: ${x.title}`, sub: x.note }))
+  return (
+    <motion.article className={`prod ${flip ? 'flip' : ''}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}>
+      <div className="prod-copy">
+        <p className="kicker">{p.kicker}</p>
+        <h3>{p.name}</h3>
+        <p className="prod-line">{p.line}</p>
+        <p className="muted">{p.blurb}</p>
+        <ul className="prod-facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+        <div className="prod-cta">
+          <a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <button type="button" className="btn ghost" onClick={() => go(`#/p/${p.caseId}`)}>Read the case study <ArrowRight size={18} aria-hidden="true" /></button>
+        </div>
+      </div>
+      <div className="prod-stage">
+        <div className="browser">
+          <div className="b-bar" aria-hidden="true"><i /><i /><i /><span>{p.name} / {s.title}</span></div>
+          <button type="button" className="b-shot" onClick={() => setLb(k)} aria-label={`View larger: ${s.title}`}>
+            <AnimatePresence mode="wait"><motion.img key={s.src} src={s.src} alt={`${p.name} screenshot: ${s.title}`} width={s.w} height={s.h} loading="lazy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} /></AnimatePresence>
+            <span className="b-zoom" aria-hidden="true"><ArrowUpRight size={16} />View larger</span>
+          </button>
+        </div>
+        <p className="prod-cap" aria-live="polite"><b>{s.title}.</b> {s.note}</p>
+        <div className="prod-thumbs" role="tablist" aria-label={`${p.name} screens`}>
+          {p.shots.map((x, i) => (
+            <button key={x.src} type="button" role="tab" aria-selected={i === k} aria-label={x.title} className={i === k ? 'on' : ''} onClick={() => setK(i)}><img src={x.src} alt="" width={120} height={70} loading="lazy" /></button>
+          ))}
+        </div>
+      </div>
+      <Lightbox items={items} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
+    </motion.article>
+  )
+}
+export function Products() {
+  return (
+    <section id="products" className="sec products">
+      <SectionHead kicker="Products I built" title="Finance tools, shipped and live" sub="Two working web apps I specified and built with AI coding agents. Open them, or step through the screens here." />
+      {PRODUCTS.map((p, i) => <ProductCard key={p.id} p={p} flip={i % 2 === 1} />)}
     </section>
   )
 }
