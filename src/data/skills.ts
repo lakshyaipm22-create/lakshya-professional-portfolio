@@ -33,10 +33,10 @@ export const SKILL_CATS: SkillCat[] = [
     { n: 'SQL' }, { n: 'MySQL' }, { n: 'R' }, { n: 'TypeScript', e: 'CFA Buddy, Fintrinsic' }, { n: 'Next.js and React', e: 'CFA Buddy, Fintrinsic' }, { n: 'FastAPI', e: 'Fintrinsic' },
     { n: 'yfinance', e: 'Fintrinsic' }, { n: 'Prisma and Zod', e: 'CFA Buddy' }, { n: 'OpenAI API', e: 'CFA Buddy' }, { n: 'Automated Testing', e: 'Vitest, Playwright, CFA Buddy' },
     { n: 'Git / GitHub', e: 'This portfolio' } ] },
-  { id: 'ai', label: 'AI and Product Building', blurb: 'I specify the finance and direct AI agents to build it. Two live products show it.', skills: [
+  { id: 'ai', label: 'AI and Product Building', blurb: 'I specify the finance and direct AI agents to build it. Two products show it.', skills: [
     { n: 'Directing AI coding agents', e: 'Fintrinsic, CFA Buddy' }, { n: 'Product specification', e: 'Fintrinsic, CFA Buddy' }, { n: 'Valuation logic specification', e: 'Fintrinsic DCF and comps' },
     { n: 'Traceable, rule-based analytics', e: 'Fintrinsic research summary' }, { n: 'Learning and revision design', e: 'CFA Buddy, spaced repetition' }, { n: 'AI answer explanations', e: 'CFA Buddy, OpenAI API' },
-    { n: 'Reviewing and testing agent output', e: 'CFA Buddy, 39 test files' }, { n: 'Shipping live products', e: 'Fintrinsic, CFA Buddy' }, { n: 'AI-assisted Research and Analysis' }, { n: 'Kiro IDE', e: 'Fintrinsic' }, { n: 'Claude Code' }, { n: 'Cursor' } ] },
+    { n: 'Reviewing and testing agent output', e: 'CFA Buddy, 39 test files' }, { n: 'Shipping working products', e: 'Fintrinsic, CFA Buddy' }, { n: 'AI-assisted Research and Analysis' }, { n: 'Kiro IDE', e: 'Fintrinsic' }, { n: 'Claude Code' }, { n: 'Cursor' } ] },
   { id: 'bi', label: 'Business Intelligence', blurb: 'Dashboards that answer a question.', skills: [
     { n: 'Microsoft Power BI', e: 'Client dashboards' }, { n: 'Power BI DAX', e: 'IB dashboards' }, { n: 'Sales Analytics', e: '8,702 sales records' },
     { n: 'Market-Intelligence Dashboards', e: 'Solar-pump segment' }, { n: 'Tableau' }, { n: 'Power Query' }, { n: 'Power Pivot' }, { n: 'Google Sheets' } ] },

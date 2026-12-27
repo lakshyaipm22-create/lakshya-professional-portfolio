@@ -398,7 +398,7 @@ export const CASES: Case[] = [
       { t: 'Quality', d: 'Vitest, fast-check, Playwright.' },
     ],
     tools: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Prisma', 'Zod', 'OpenAI API', 'Vitest', 'fast-check', 'Playwright'],
-    evidence: [{ label: 'Live app and screenshots', note: 'See the Product tour tab' }],
+    evidence: [{ label: 'App screenshots', note: 'See the Product tour tab' }],
     deliverables: ['Practice and mock exam modules with 1,500+ confidence-tagged questions', 'SM-2 flashcards', 'Formula centre with 130+ formulas', 'Topic performance heatmap, learning-outcome tracker and mistake book', 'Revision planner and exam plan'],
     outcomes: [
       { v: '1,500+', l: 'practice questions with High / Medium / Low confidence tags' },

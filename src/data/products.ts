@@ -1,4 +1,4 @@
-/** Products Lakshya built. `live` is used only as a link target and is never printed on the page. */
+/** Products Lakshya built. `live` is an optional link target, never printed on the page. Leave it out to show no live-app button. */
 export interface Shot { src: string; w: number; h: number; title: string; note: string }
 export interface Product {
   id: 'fintrinsic' | 'cfa-buddy'
@@ -6,7 +6,7 @@ export interface Product {
   kicker: string
   line: string
   blurb: string
-  live: string
+  live?: string
   caseId: string
   facts: string[]
   finance: string[]
@@ -52,7 +52,6 @@ export const PRODUCTS: Product[] = [
     kicker: 'CFA Level I study platform',
     line: 'Practice, track confidence and plan revision in one app.',
     blurb: 'A study companion I built while preparing for CFA Level I: practice questions tagged by confidence, timed mock exams, spaced-repetition flashcards, a formula centre, a learning-outcome tracker and a mistake book.',
-    live: 'https://cfa-buddy.vercel.app',
     caseId: 'cfa-buddy',
     facts: ['1,500+ confidence-tagged questions', 'Spaced-repetition flashcards', 'Timed mock exams', '288 commits'],
     finance: ['CFA Level I curriculum, topic by topic', 'Learning-outcome tracker across all subjects', '130+ formulas with a recall quiz', 'Error analysis: misconception or knowledge gap', 'Spaced repetition for revision timing'],

@@ -60,7 +60,7 @@ export function Hero({ profile }: { profile: Profile }) {
             <a className="btn light" href="#rows" onClick={(e) => { e.preventDefault(); document.getElementById('rows')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }) }}>Explore projects <ArrowRight size={18} aria-hidden="true" /></a>
             <a className="btn ghost" href={mailto('Hello from your portfolio')}><Mail size={18} aria-hidden="true" /> Email me</a>
           </div>
-          <p className="live-now"><span className="live-dot" aria-hidden="true" /> Live now: <a href="#products" onClick={goProducts}>Fintrinsic equity terminal</a> <i aria-hidden="true">·</i> <a href="#products" onClick={goProducts}>CFA Buddy study app</a></p>
+          <p className="live-now"><span className="live-dot" aria-hidden="true" /> Built by me: <a href="#products" onClick={goProducts}>Fintrinsic equity terminal</a> <i aria-hidden="true">·</i> <a href="#products" onClick={goProducts}>CFA Buddy study app</a></p>
         </div>
         <div className="portrait">
           <i className="portrait-glow" aria-hidden="true" />
@@ -299,7 +299,7 @@ function ProductCard({ p, flip }: { p: Product; flip: boolean }) {
         <p className="muted">{p.blurb}</p>
         <ul className="prod-facts">{p.facts.map((f) => <li key={f}>{f}</li>)}</ul>
         <div className="prod-cta">
-          <a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a>
+          {p.live && <a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a>}
           <button type="button" className="btn ghost" onClick={() => go(`#/p/${p.caseId}`)}>Read the case study <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </div>
@@ -334,7 +334,7 @@ function ProductCard({ p, flip }: { p: Product; flip: boolean }) {
 export function Products() {
   return (
     <section id="products" className="sec products">
-      <SectionHead kicker="Products I built" title="Finance tools, shipped and live" sub="Two working web apps I specified and built with AI coding agents. Open them, or step through the screens here." />
+      <SectionHead kicker="Products I built" title="Finance tools I built with AI" sub="Two working web apps I specified and built with AI coding agents. Step through the screens here." />
       {PRODUCTS.map((p, i) => <ProductCard key={p.id} p={p} flip={false} />)}
     </section>
   )

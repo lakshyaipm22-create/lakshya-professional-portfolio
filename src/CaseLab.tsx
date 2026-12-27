@@ -90,7 +90,7 @@ function Tour({ id }: { id: string }) {
   return (
     <>
       <p>{p.blurb}</p>
-      <p><a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a></p>
+      {p.live && <p><a className="btn red" href={p.live} target="_blank" rel="noopener noreferrer" aria-label={`Open the live ${p.name} app in a new tab`}>Open the live app <ArrowUpRight size={18} aria-hidden="true" /></a></p>}
       <ul className="tour-grid">
         {p.shots.map((x, i) => (
           <li key={x.src}><button type="button" onClick={() => setLb(i)} aria-label={`View larger: ${x.title}`}><span className="tg-i"><img src={x.src} alt={`${p.name}: ${x.title}`} width={x.w} height={x.h} loading="lazy" /></span><span className="tg-t"><b>{x.title}</b><small>{x.note}</small></span></button></li>
