@@ -854,3 +854,9 @@ html, body { overflow-x: clip; }
 @media (min-width: 901px) { .foot { padding-right: 96px; } }
 [data-kind='Experience'] .kind-pill, [data-kind='Next'] .kind-pill { color: #fff; }
 [data-kind='Next'] .kind-pill { border: 1px solid #ffffffb0; }
+
+/* ui-ux polish: contact + footer */
+.c2-head .lede { display: flex; align-items: flex-start; gap: 12px; }
+.c2-head .lede .c2-live { flex: none; margin: .55em 0 0; }
+@media (max-width: 560px) { .c2-copy { min-height: 44px; min-width: 44px; } }
+@media (max-width: 760px) { .foot { flex-direction: column; align-items: flex-start; gap: 6px; } .foot a { padding-inline: 0; min-width: 0; justify-content: flex-start; } }
