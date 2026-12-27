@@ -219,7 +219,7 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
   const select = (id: string) => { onCat(id) }
   return (
     <section id="skills" className="sec">
-      <SectionHead kicker="Skill universe" title="What I work with" sub="Every skill appears on my CV or in a project on this site. Lines join categories that share a skill; red marks skills I can point to evidence for." />
+      <SectionHead kicker="Skill universe" title="What I work with" sub="Every skill appears on my CV or in a project on this site. Lines join categories that share a skill; red marks skills I can point to evidence for. The new AI and Product Building ring comes from Fintrinsic and CFA Buddy." />
       <div className="uni2">
         <div className="uni-map">
           <div className="uni-chips" role="group" aria-label="Skill disciplines">{SKILL_CATS.map((c) => <button key={c.id} type="button" aria-pressed={c.id === cur.id} className={c.id === cur.id ? 'on' : ''} onClick={() => select(c.id)}>{c.label} <small>{c.skills.length}</small></button>)}</div>
@@ -270,7 +270,7 @@ export function Detail({ item, onClose }: { item: Item | null; onClose: () => vo
                 <ul className="skill-grid">
                   {[...cur.skills].sort((a, b) => Number(!!b.e) - Number(!!a.e)).map((s, i) => (
                     <motion.li key={s.n} className={s.e ? 'used' : ''} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.025 }}>
-                      <b>{s.n}</b>{s.e && <small>{s.e}</small>}
+                      <b>{s.n}</b>{s.e && <small>{s.e}</small>}{s.e && (/Fintrinsic/.test(s.e) || /CFA Buddy/.test(s.e)) && <span className="ptags">{/Fintrinsic/.test(s.e) && <i>Fintrinsic</i>}{/CFA Buddy/.test(s.e) && <i>CFA Buddy</i>}</span>}
                     </motion.li>
                   ))}
                 </ul>
@@ -521,35 +521,55 @@ export function Beyond({ onOpenItem }: { onOpenItem: (i: Item) => void }) {
   )
 }
 /* ------------------------------------------------------------------ Evidence */
+const EV_ORDER = ['cfa', 'snap', 'cg', 'lss', 'emh', 'iim', 'intern', 'vb', 'cricket']
+const EV_STATS = [
+  { v: '99.59', l: 'percentile', s: 'SNAP 2024' },
+  { v: 'Passed', l: 'CFA Level I', s: 'Aug 2026' },
+  { v: '9', l: 'documents', s: 'shown as issued' },
+  { v: '2nd', l: 'in a national article contest', s: 'IIM Rohtak, Kaizen' },
+]
 export function EvidenceGallery() {
   const [lb, setLb] = useState<number | null>(null)
-  const docs = EVIDENCE_GROUPS.flatMap((g) => g.ids).map((id) => EVIDENCE.find((x) => x.id === id)!).filter((e) => e.src)
+  const [f, setF] = useState('all')
+  const docs = EV_ORDER.map((id) => EVIDENCE.find((x) => x.id === id)!).filter((e) => e && e.src)
   const lbItems = docs.map((e) => ({ src: e.src!, title: e.title, sub: `${e.issuer} · ${e.date}` }))
+  const groupOf = (id: string) => EVIDENCE_GROUPS.find((g) => g.ids.includes(id))?.id ?? 'academics'
+  const shown = docs.filter((e) => f === 'all' || groupOf(e.id) === f)
   return (
-    <section id="evidence" className="sec">
-      <SectionHead kicker="Evidence" title="Certificates and publications" sub="The documents themselves, shown as issued. ID numbers, serial numbers, the exact CFA score line, e-mail addresses and a parent's name are masked." />
-
-      {EVIDENCE_GROUPS.map((g, gi) => (
-        <div key={g.id} className="ev-group">
-          <div className="row-head ev-head"><div><p className="kicker">{String(gi + 1).padStart(2, '0')}</p><h3>{g.title}</h3></div></div>
-          <ul className="ev-grid pair">
-            {g.ids.map((id) => EVIDENCE.find((x) => x.id === id)!).map((e) => (
-              <li key={e.id} id={`ev-${e.id}`} className="ev">
-                {e.src ? <button type="button" className="ev-img" onClick={() => setLb(docs.findIndex((d) => d.id === e.id))} aria-label={`View larger: ${e.title}`}><img src={e.src} alt={e.title} loading="lazy" /></button> : <EvidenceSlot label={e.kind} note={e.date} />}
-                <h4>{e.title}</h4>
-                <p className="muted small">{e.issuer} · {e.date}</p>
-                <p className="small">{e.note}</p>
-                {e.src ? <button type="button" className="link-btn" onClick={() => setLb(docs.findIndex((d) => d.id === e.id))}>View larger <ArrowUpRight size={14} aria-hidden="true" /></button> : <a className="link-btn" href={mailto(`Request: ${e.title}`)}>Request a copy <ArrowUpRight size={14} aria-hidden="true" /></a>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <section id="evidence" className="sec evx">
+      <SectionHead kicker="Evidence" title="Proof, not claims" sub="Real certificates, score cards and publications, shown as issued. Sensitive details (ID numbers, the exact CFA score line, e-mail addresses, a parent's name) are masked." />
+      <ul className="evx-stats">
+        {EV_STATS.map((s) => <li key={s.l}><b><Count value={s.v} /></b><span>{s.l}</span><small>{s.s}</small></li>)}
+      </ul>
+      <div className="evx-filter" role="group" aria-label="Filter documents">
+        {[{ id: 'all', title: 'All' }, ...EVIDENCE_GROUPS].map((g) => (
+          <button key={g.id} type="button" aria-pressed={f === g.id} className={f === g.id ? 'on' : ''} onClick={() => setF(g.id)}>{g.title}<small>{g.id === 'all' ? docs.length : docs.filter((e) => groupOf(e.id) === g.id).length}</small></button>
+        ))}
+      </div>
+      <ul className="evx-wall">
+        <AnimatePresence mode="popLayout">
+          {shown.map((e, i) => (
+            <motion.li key={e.id} id={`ev-${e.id}`} layout initial={{ opacity: 0, scale: 0.94, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.4, delay: Math.min(i * 0.04, 0.3) }} className={`evx-card ${i === 0 && f === 'all' ? 'wide' : ''}`}>
+              <Tilt max={5}>
+                <button type="button" className="evx-img" onClick={() => setLb(docs.findIndex((d) => d.id === e.id))} aria-label={`View larger: ${e.title}`}>
+                  <img src={e.src} alt={e.title} loading="lazy" />
+                  <span className="evx-kind">{e.kind}</span>
+                  <span className="evx-zoom" aria-hidden="true"><ArrowUpRight size={16} /> View larger</span>
+                </button>
+                <div className="evx-meta">
+                  <h4>{e.title}</h4>
+                  <p className="evx-by"><b>{e.issuer}</b><span>{e.date}</span></p>
+                  <p className="small">{e.note}</p>
+                </div>
+              </Tilt>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
       <Lightbox items={lbItems} index={lb} onIndex={setLb} onClose={() => setLb(null)} />
     </section>
   )
 }
-
 /* ------------------------------------------------------------------ Contact */
 export function Contact() {
   const [copied, setCopied] = useState('')

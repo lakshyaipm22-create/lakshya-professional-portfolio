@@ -79,7 +79,7 @@ describe('cards and rows', () => {
       for (const c of CASES) expect(linked.has(c.id)).toBe(true)
     }
   })
-  it('has ten skill categories', () => expect(SKILL_CATS).toHaveLength(10))
+  it('has eleven skill categories', () => expect(SKILL_CATS).toHaveLength(11))
   it('every item without a case study is still shown in some view\u2019s rows or featured list', () => {
     for (const i of ITEMS) {
       if (i.caseId) continue

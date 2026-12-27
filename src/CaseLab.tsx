@@ -108,9 +108,9 @@ function tabsFor(c: Case, fig: Fig): Tab[] {
       <>
         {fig('top')}
         <div className="lab-trio">
-          <div className="panel"><p className="kicker">Business context</p><p>{c.context}</p></div>
-          <div className="panel"><p className="kicker">Problem</p><p>{c.problem}</p></div>
-          <div className="panel"><p className="kicker">Objective</p><p>{c.objective}</p></div>
+          <div className="panel pn-1"><p className="kicker">Business context</p><p>{c.context}</p></div>
+          <div className="panel pn-2"><p className="kicker">Problem</p><p>{c.problem}</p></div>
+          <div className="panel pn-3"><p className="kicker">Objective</p><p>{c.objective}</p></div>
         </div>
         {fig('context')}
       </>
@@ -181,7 +181,7 @@ function tabsFor(c: Case, fig: Fig): Tab[] {
           </>
         )}
         <h3 className="lab-sub">Key learnings</h3>
-        <ul className="ticks">{c.learnings.map((l) => <li key={l}>{l}</li>)}</ul>
+        <ul className="ticks learn">{c.learnings.map((l) => <li key={l}>{l}</li>)}</ul>
       </>
     ),
   })
