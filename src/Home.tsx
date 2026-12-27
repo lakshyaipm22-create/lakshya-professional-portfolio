@@ -69,7 +69,7 @@ export function Hero({ profile }: { profile: Profile }) {
       <ul className="stats" aria-label="Verified career statistics">
         {STATS.map((s, i) => (
           <motion.li key={s.l} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-            <b><Count value={s.v} /></b><span>{s.l}</span><small>{s.n}</small>{s.proof && s.to && <a className="proof" href={s.to.startsWith('#') ? s.to : '#evidence'} onClick={(e) => { e.preventDefault(); if (s.to!.startsWith('#')) go(s.to!); else document.getElementById(s.to!)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>{s.proof} <ArrowRight size={13} aria-hidden="true" /></a>}
+            <b><Count value={s.v} /></b><span>{s.l}</span><small>{s.n}</small>{s.proof && s.to && <a className="proof" href={s.to.startsWith('#') ? s.to : '#evidence'} onClick={(e) => { e.preventDefault(); if (s.to!.startsWith('#')) go(s.to!); else (document.getElementById(s.to!) ?? document.getElementById('evidence'))?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>{s.proof} <ArrowRight size={13} aria-hidden="true" /></a>}
           </motion.li>
         ))}
       </ul>

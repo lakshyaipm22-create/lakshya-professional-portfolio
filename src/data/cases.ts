@@ -393,7 +393,7 @@ export const CASES: Case[] = [
     ],
     method: [
       { t: 'Product', d: 'Learner flows and spaced repetition.' },
-      { t: 'Data', d: '22-model Prisma schema.' },
+      { t: 'Data', d: 'Study data kept in the browser today; a 22-model Prisma schema is ready for a database.' },
       { t: 'API', d: 'Zod-validated routes.' },
       { t: 'Quality', d: 'Vitest, fast-check, Playwright.' },
     ],

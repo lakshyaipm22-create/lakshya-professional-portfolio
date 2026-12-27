@@ -30,14 +30,14 @@ with sync_playwright() as p:
         page.wait_for_timeout(600)
         page.screenshot(path=f'{OUT}/{name}-3-hero.png')
         check_overflow(page, f'{name} home')
-        for sec in ['rows', 'room', 'journey', 'competitions', 'beyond', 'evidence', 'skills', 'contact']:
+        for sec in ['rows', 'room', 'journey', 'competitions', 'products', 'beyond', 'evidence', 'skills', 'contact']:
             page.evaluate(f"document.getElementById('{sec}').scrollIntoView()")
             page.wait_for_timeout(500)
             page.screenshot(path=f'{OUT}/{name}-4-{sec}.png')
         # case study
         page.goto(BASE + '#/p/cg-power'); page.wait_for_selector('.case h1'); page.wait_for_timeout(1200)
         page.screenshot(path=f'{OUT}/{name}-5-case-top.png')
-        page.evaluate("document.getElementById('s-evidence').scrollIntoView()"); page.wait_for_timeout(1500)
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight / 2)"); page.wait_for_timeout(1500)
         page.screenshot(path=f'{OUT}/{name}-6-case-chart.png')
         check_overflow(page, f'{name} case')
         ctx.close()
@@ -97,10 +97,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(800)
     imgs = page.evaluate("[...document.querySelectorAll('#evidence img')].map(i => i.complete && i.naturalWidth > 0)")
     if len(imgs) != 9 or not all(imgs): problems.append(f'evidence images not all loaded: {imgs}')
-    first = page.locator('#evidence button.ev-img').first; first.scroll_into_view_if_needed(); first.click(); page.wait_for_timeout(400)
+    first = page.locator('#evidence button.evx-img').first; first.scroll_into_view_if_needed(); first.click(); page.wait_for_timeout(400)
     if page.locator('.lb').count() != 1: problems.append('lightbox did not open')
     page.keyboard.press('ArrowRight'); page.wait_for_timeout(200)
-    if 'SNAP' in (page.locator('.lb-top strong').inner_text() if page.locator('.lb').count() else ''): problems.append('lightbox arrow key did not advance')
+    if 'CFA' in (page.locator('.lb-top strong').inner_text() if page.locator('.lb').count() else ''): problems.append('lightbox arrow key did not advance')
     page.keyboard.press('Escape'); page.wait_for_timeout(300)
     if page.locator('.lb').count() != 0: problems.append('lightbox did not close on Escape')
     if page.locator('.brand').inner_text().strip() != 'JAINFLIX': problems.append('brand is not JAINFLIX')
@@ -121,10 +121,10 @@ with sync_playwright() as p:
     # competitions section and evidence groups
     page.goto(BASE + '#/'); page.wait_for_selector('.hero'); page.wait_for_timeout(300)
     if page.locator('#competitions .card').count() == 0: problems.append('competitions section has no cards')
-    if page.locator('#evidence .ev-group').count() < 2: problems.append('evidence groups missing')
+    if page.locator('#evidence .evx-filter button').count() < 4: problems.append('evidence filters missing')
     # every nav item scrolls
     page.goto(BASE + '#/'); page.wait_for_selector('.hero')
-    for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Beyond', 'Evidence', 'Skills', 'Contact']:
+    for label in ['Explore', 'IB project', 'Journey', 'Competitions', 'Products', 'Beyond', 'Evidence', 'Skills', 'Contact']:
         page.click(f'.nav-links >> text="{label}"'); page.wait_for_timeout(900)
     # every row card works
     cards = page.locator('.strip .card'); n = cards.count()

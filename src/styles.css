@@ -833,3 +833,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .j-list li { margin-left: 8px; padding: 22px 16px 22px 28px; } .j-list li.on { transform: none; } .j-node { top: 30px; } }
 @media (prefers-reduced-motion: reduce) { .j-list li.on .j-node { animation: none; } }
 
+
+/* tap targets */
+@media (max-width: 760px) { .live-now a { display: inline-flex; align-items: center; min-height: 36px; } }
+
