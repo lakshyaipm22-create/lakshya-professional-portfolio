@@ -8,23 +8,26 @@ type Props = {
   stagger?: number
   delay?: number
   glow?: boolean
-  /** Camera push-in exit (scale up and fade) starting at 2.4 s. Used by the Gate intro. */
+  /** Camera push-in exit (scale up and fade) starting at 1.35 s, plus a landing pulse at the end of the reveal. Used by the Gate intro. */
   pushIn?: boolean
   className?: string
 }
 
 /** Netflix-style red wordmark: per-letter expo-out reveal, glow, one restrained flicker, ribbons, optional push-in. */
-export default function Wordmark({ text, size = 'xl', stagger = 0.11, delay = 0.2, glow = true, pushIn = false, className = '' }: Props) {
+export default function Wordmark({ text, size = 'xl', stagger, delay, glow = true, pushIn = false, className = '' }: Props) {
   const reduce = useReducedMotion()
   const chars = text.split('')
-  const settle = delay + (chars.length - 1) * stagger + 0.55
+  // pushIn (Gate intro) runs a compressed ~1.8 s timeline; other uses keep the original pacing.
+  stagger ??= pushIn ? 0.07 : 0.11
+  delay ??= pushIn ? 0.1 : 0.2
+  const settle = delay + (chars.length - 1) * stagger + (pushIn ? 0.4 : 0.55)
   const ribbons = chars.length > 1
   return (
     <motion.div
       className={`jfx jfx-${size} ${className}`.trim()}
-      initial={false}
+      initial={pushIn && !reduce ? { scale: 1, opacity: 1 } : false}
       animate={pushIn && !reduce ? { scale: [1, 1.9], opacity: [1, 0] } : undefined}
-      transition={{ duration: 0.7, delay: 2.4, ease: [0.55, 0, 1, 0.45] }}
+      transition={{ duration: 0.45, delay: 1.35, ease: [0.55, 0, 1, 0.45] }}
     >
       {ribbons && (
         <span className="jfx-ribbons" aria-hidden="true">
@@ -34,7 +37,7 @@ export default function Wordmark({ text, size = 'xl', stagger = 0.11, delay = 0.
               style={{ height: `${h}%` }}
               initial={reduce ? false : { opacity: 0, scaleX: 1 }}
               animate={reduce ? undefined : { opacity: [0, 0.7, 0.7], scaleX: [1, 1, 3] }}
-              transition={{ delay: 1.7, duration: 1.4, times: [0, 0.2, 1], ease: 'easeOut' }}
+              transition={{ delay: pushIn ? 0.95 : 1.7, duration: pushIn ? 0.8 : 1.4, times: [0, 0.2, 1], ease: 'easeOut' }}
             />
           ))}
         </span>
@@ -43,8 +46,8 @@ export default function Wordmark({ text, size = 'xl', stagger = 0.11, delay = 0.
         className="jfx-text"
         aria-label={text}
         initial={false}
-        animate={reduce ? undefined : { opacity: [1, 0.85, 1] }}
-        transition={{ delay: Math.max(1.9, settle), duration: 0.14 }}
+        animate={reduce ? undefined : pushIn ? { opacity: [1, 0.8, 1], scale: [1, 1.05, 1], textShadow: ['0 0 0px #e5091400', '0 0 60px #e50914', '0 0 0px #e5091400'] } : { opacity: [1, 0.85, 1] }}
+        transition={{ delay: pushIn ? settle : Math.max(1.9, settle), duration: pushIn ? 0.32 : 0.14 }}
       >
         {chars.map((c, i) => (
           <motion.span

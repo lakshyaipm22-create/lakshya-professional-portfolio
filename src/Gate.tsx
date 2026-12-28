@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { Landmark, LineChart, Compass, Layers, BarChart3 } from 'lucide-react'
 import { SITE, type Profile } from './data/profile'
 import Wordmark from './Wordmark'
+import { primeAudio, playLanding } from './sfx'
 
 const CARDS: { id: Profile; title: string; line: string; Icon: typeof Landmark; cls: string }[] = [
   { id: 'ib', title: 'Finance', line: 'Peer comps, pitch material and 120+ investors screened. Spreadsheets are my love language.', Icon: Landmark, cls: 'g-red' },
@@ -16,12 +17,17 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
   const reduce = useReducedMotion()
   const [phase, setPhase] = useState<'intro' | 'pick'>(reduce ? 'pick' : 'intro')
   const [chosen, setChosen] = useState<Profile | null>(null)
+  // Sound is opt-in per visit (not persisted): nothing plays unless the visitor presses the Sound toggle.
+  const [sound, setSound] = useState(false)
+  const landed = useRef(false)
+  const soundOn = useRef(false)
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => { root.current?.querySelector<HTMLElement>(phase === 'pick' ? '.gate-card' : '.gate-intro')?.focus() }, [phase])
   useEffect(() => {
     if (phase !== 'intro') return
-    const t = setTimeout(() => setPhase('pick'), 3100)
-    return () => clearTimeout(t)
+    const land = setTimeout(() => { landed.current = true; if (soundOn.current) playLanding() }, 1060)
+    const t = setTimeout(() => setPhase('pick'), 1900)
+    return () => { clearTimeout(land); clearTimeout(t) }
   }, [phase])
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
@@ -31,6 +37,11 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [phase, onPick])
+  const toggleSound = () => {
+    const on = !sound
+    setSound(on); soundOn.current = on
+    if (on) { primeAudio(); if (landed.current || phase === 'pick') playLanding() }
+  }
   const pick = (p: Profile) => {
     setChosen(p)
     setTimeout(() => onPick(p), reduce ? 0 : 650)
@@ -39,10 +50,13 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
     <motion.div ref={root} className="gate" role="dialog" aria-modal="true" aria-label="Choose how to explore this portfolio" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
       <div className="gate-glow" aria-hidden="true" />
       {phase === 'intro' ? (
+        <>
         <button className="gate-intro" onClick={() => setPhase('pick')} aria-label="Continue">
           <Wordmark text="JAINFLIX." pushIn />
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.3, duration: 0.8 }}>{SITE.tagline}</motion.p>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.5 }}>{SITE.tagline}</motion.p>
         </button>
+        <button className="gate-sound" onClick={toggleSound} aria-pressed={sound}>Sound</button>
+        </>
       ) : (
         <div className="gate-pick">
           <motion.p className="gate-brand" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>WHO&rsquo;S WATCHING?</motion.p>
@@ -61,6 +75,7 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
             ))}
           </ul>
           <button className="link-btn" onClick={() => onPick('ib')}>Skip to the default view</button>
+          <button className="gate-sound" onClick={toggleSound} aria-pressed={sound}>Sound</button>
         </div>
       )}
     </motion.div>
