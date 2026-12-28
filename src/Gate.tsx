@@ -4,6 +4,7 @@ import { Layers } from 'lucide-react'
 import { SITE, type Profile } from './data/profile'
 import Wordmark from './Wordmark'
 import RoleArt, { type Role } from './RoleArt'
+import GateWall from './GateWall'
 
 const CARDS: { id: Role | 'all'; title: string; line: string; cls: string }[] = [
   { id: 'ib', title: 'Finance', line: 'Peer comps, pitch material and 120+ investors screened. Spreadsheets are my love language.', cls: 'g-red' },
@@ -38,6 +39,7 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
   }
   return (
     <motion.div ref={root} className="gate" role="dialog" aria-modal="true" aria-label="Choose how to explore this portfolio" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+      <GateWall />
       <div className="gate-glow" aria-hidden="true" />
       {phase === 'intro' ? (
         <button className="gate-intro" onClick={() => setPhase('pick')} aria-label="Continue">
