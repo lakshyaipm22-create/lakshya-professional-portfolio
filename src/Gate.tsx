@@ -65,7 +65,7 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
             {CARDS.map(({ id, title, line, Icon, cls }, i) => (
               <motion.li key={id} className={id === 'all' ? 'gate-all-li' : undefined} initial={{ opacity: 0, y: 30 }} animate={{ opacity: chosen && chosen !== id ? 0 : 1, y: 0, scale: chosen === id ? 1.06 : 1 }} transition={{ delay: chosen ? 0 : 0.1 + i * 0.09, duration: 0.45 }}>
                 <button className={`gate-card ${cls}${id === 'all' ? ' gate-all' : ''}`} onClick={() => pick(id)} aria-label={`Explore as ${title}: ${line}`}>
-                  <span className="gc-ava"><Icon size={id === 'all' ? 56 : 48} strokeWidth={1.4} aria-hidden="true" /></span>
+                  <span className="gc-ava">{id !== 'all' && <i className="gc-disc" aria-hidden="true" />}<Icon size={id === 'all' ? 56 : 48} strokeWidth={id === 'all' ? 1.4 : 1.9} aria-hidden="true" /></span>
                   <span className="gc-text">
                     <span className="gc-title">{title}</span>
                     <span className="gc-line">{line}</span>
