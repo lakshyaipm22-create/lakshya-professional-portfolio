@@ -19,6 +19,14 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
   const [phase, setPhase] = useState<'intro' | 'pick'>(reduce ? 'pick' : 'intro')
   const [chosen, setChosen] = useState<Profile | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  // Each role illustration plays once when the picker appears; hovering or focusing a tile replays it (remount via key).
+  const [plays, setPlays] = useState<Record<string, number>>({})
+  const shownAt = useRef(0)
+  useEffect(() => { if (phase === 'pick') shownAt.current = performance.now() }, [phase])
+  const replay = (id: string) => {
+    if (performance.now() - shownAt.current < 1600) return
+    setPlays(p => ({ ...p, [id]: (p[id] ?? 0) + 1 }))
+  }
   useEffect(() => { root.current?.querySelector<HTMLElement>(phase === 'pick' ? '.gate-card' : '.gate-intro')?.focus() }, [phase])
   useEffect(() => {
     if (phase !== 'intro') return
@@ -55,8 +63,8 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
           <ul className="gate-cards">
             {CARDS.map(({ id, title, line, cls }, i) => (
               <motion.li key={id} className={id === 'all' ? 'gate-all-li' : undefined} initial={{ opacity: 0, y: 30 }} animate={{ opacity: chosen && chosen !== id ? 0 : 1, y: 0, scale: chosen === id ? 1.06 : 1 }} transition={{ delay: chosen ? 0 : 0.1 + i * 0.09, duration: 0.45 }}>
-                <button className={`gate-card ${cls}${id === 'all' ? ' gate-all' : ''}`} onClick={() => pick(id)} aria-label={`Explore as ${title}: ${line}`}>
-                  <span className="gc-ava">{id === 'all' ? <Layers size={56} strokeWidth={1.4} aria-hidden="true" /> : <RoleArt role={id} />}</span>
+                <button className={`gate-card ${cls}${id === 'all' ? ' gate-all' : ''}`} onClick={() => pick(id)} onMouseEnter={() => replay(id)} onFocus={() => replay(id)} aria-label={`Explore as ${title}: ${line}`}>
+                  <span className="gc-ava">{id === 'all' ? <Layers size={56} strokeWidth={1.4} aria-hidden="true" /> : <RoleArt key={plays[id] ?? 0} role={id} delay={plays[id] ? 0 : 0.45 + i * 0.12} />}</span>
                   <span className="gc-text">
                     <span className="gc-title">{title}</span>
                     <span className="gc-line">{line}</span>
