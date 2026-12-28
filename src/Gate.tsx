@@ -47,6 +47,8 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.5 }}>{SITE.tagline}</motion.p>
         </button>
       ) : (
+        <>
+        <motion.span className="brand gate-logo" aria-hidden="true" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>JAINFLIX</motion.span>
         <div className="gate-pick">
           <motion.p className="gate-brand" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>WHO&rsquo;S WATCHING?</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>Choose your role</motion.h1>
@@ -65,6 +67,7 @@ export default function Gate({ onPick }: { onPick: (p: Profile) => void }) {
           </ul>
           <button className="link-btn" onClick={() => onPick('ib')}>Skip to the default view</button>
         </div>
+        </>
       )}
     </motion.div>
   )

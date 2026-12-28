@@ -79,6 +79,8 @@ main:focus { outline: none; }
 .route-veil { position: fixed; inset: 0; z-index: 300; background: #000; display: grid; place-items: center; pointer-events: none; }
 .gate-intro p { margin-top: 18px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; font-size: clamp(.7rem, 2vw, 1rem); }
 .gate-pick { position: relative; text-align: center; width: 100%; max-width: 1100px; }
+.gate-logo { position: absolute; top: 18px; left: clamp(20px, 4vw, 56px); z-index: 2; font-size: clamp(1.7rem, 2.6vw, 2.5rem); pointer-events: none; }
+@media (max-width: 700px) { .gate-pick { padding-top: 52px; } .gate-logo { top: 12px; font-size: 1.6rem; } }
 .gate-brand { font-size: .9rem; font-weight: 600; color: var(--muted); letter-spacing: .24em; margin-bottom: 8px; }
 .gate-pick h1 { font: 400 clamp(2.6rem, 7vw, 5rem)/1 var(--display); margin-bottom: clamp(24px, 5vw, 48px); }
 .gate-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 28px); margin-bottom: 20px; }
